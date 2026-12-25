@@ -13,12 +13,12 @@
         <div class="brand-icon" aria-hidden="true">☀️</div>
         <div>
           <h1>النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية</h1>
-          <p>قاعدة معرفة إنتاجية IF/THEN + محرك استدلال أمامي + ذاكرة عمل + وحدة تفسير</p>
+          <p>صمّم منظومة شمسية لمنزلك خطوة بخطوة، وافهم سبب كل اختيار بلغة بسيطة</p>
         </div>
       </div>
       <div class="header-badges">
         <span class="hbadge" id="hdr-rules-badge">25 قاعدة إنتاجية</span>
-        <span class="hbadge">استدلال أمامي (Forward Chaining)</span>
+        <span class="hbadge">🌱 طاقة نظيفة ومتجددة</span>
         <span class="hbadge">يعمل 100% محليًا بدون إنترنت</span>
       </div>
     </div>
@@ -35,6 +35,12 @@
       <button type="button" class="btn btn-sm" onclick="window.print()">طباعة</button>
     </section>
 
+    <section class="steps-guide" aria-label="طريقة الاستخدام">
+      <div class="step"><span>1</span><strong>اختر منطقتك</strong><small>حتى نعرف قوة الشمس عندك</small></div>
+      <div class="step"><span>2</span><strong>أضف أجهزة منزلك</strong><small>قدرتها وساعات تشغيلها كل يوم</small></div>
+      <div class="step"><span>3</span><strong>اضغط تشغيل</strong><small>سنقترح الألواح والبطارية والإنفرتر ونشرح السبب</small></div>
+    </section>
+
     <div class="workspace-grid">
       <!-- العمود الأيمن: المدخلات -->
       <aside aria-label="مدخلات المنظومة">
@@ -45,38 +51,38 @@
           <div class="form-grid">
             <div class="field full">
               <label for="regionSelect">المنطقة (لتحديد ساعات الشمس الفعالة PSH)</label>
-              <select id="regionSelect"></select>
+              <select id="regionSelect"></select><small class="hint">اختر أقرب مدينة؛ سنعبّئ ساعات الشمس تلقائياً، ويمكنك تعديلها.</small>
             </div>
             <div class="field">
               <label for="sunHours">ساعات الشمس الفعالة (ساعة/يوم)</label>
-              <input type="number" id="sunHours" min="1" max="12" step="0.1" value="5.8" />
+              <input type="number" id="sunHours" min="1" max="12" step="0.1" value="5.8" /><small class="hint">ليست ساعات النهار كلها، بل الساعات التي تكون فيها الشمس قوية بما يكفي لإنتاج طاقة جيدة.</small>
             </div>
             <div class="field">
               <label for="autonomyDays">أيام الاحتياط (Autonomy)</label>
-              <input type="number" id="autonomyDays" min="0.25" max="7" step="0.25" value="1" />
+              <input type="number" id="autonomyDays" min="0.25" max="7" step="0.25" value="1" /><small class="hint">كم يوماً تريد أن تكفيك البطارية إذا غابت الشمس؟ يوم واحد هو الاختيار الاقتصادي المعتاد.</small>
             </div>
             <div class="field">
               <label for="batteryType">نوع البطارية</label>
               <select id="batteryType">
                 <option value="lithium">ليثيوم (LiFePO4 – DoD 80%)</option>
                 <option value="lead_acid">رصاص حمضي (AGM/Gel – DoD 50%)</option>
-              </select>
+              </select><small class="hint">الليثيوم أغلى أولاً لكنه يعيش أطول. DoD تعني نسبة البطارية التي يمكن استخدامها بأمان.</small>
             </div>
             <div class="field">
               <label for="panelWatts">قدرة اللوح الواحد (واط)</label>
-              <select id="panelWatts"></select>
+              <select id="panelWatts"></select><small class="hint">قدرة اللوح الواحد المكتوبة عليه، مثل 550 واط. كلما كبرت قلّ عدد الألواح.</small>
             </div>
             <div class="field">
               <label for="simultaneityFactor">معامل التزامن (0.3 – 1.0)</label>
-              <input type="number" id="simultaneityFactor" min="0.3" max="1" step="0.05" value="0.85" />
+              <input type="number" id="simultaneityFactor" min="0.3" max="1" step="0.05" value="0.85" /><small class="hint">هل تعمل كل أجهزتك في اللحظة نفسها؟ 0.85 يعني أن 85% منها يعمل معاً عادةً. إن لم تعرف، اتركه كما هو.</small>
             </div>
             <div class="field">
               <label for="availableRoofArea">مساحة السطح المتاحة (م²، اختياري)</label>
-              <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" />
+              <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" /><small class="hint">اختياري. اكتب المساحة الفارغة على السطح بالمتر المربع لنحذّرك إن لم تكفِ الألواح.</small>
             </div>
             <div class="field full">
               <label for="budgetLimitUsd">سقف الميزانية التقريبي (USD، اختياري)</label>
-              <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 3500" />
+              <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 1500" /><small class="hint">اختياري. اكتب أعلى مبلغ تريد دفعه بالدولار، وسننبّهك إن تجاوز التصميم ميزانيتك.</small>
             </div>
           </div>
         </div>
@@ -140,7 +146,7 @@
           <div class="card">
             <div class="card-header">
               <h2 class="card-title">💰 تفصيل الميزانية التقديرية (USD)</h2>
-              <span class="badge badge-cat">أسعار إرشادية مبدئية</span>
+              <span class="badge badge-cat">مرجع أسعار صنعاء — ديسمبر 2026</span>
             </div>
             <div id="costBreakdown"></div>
           </div>
@@ -252,6 +258,20 @@
         </div>
       </section>
     </div>
+
+    <section class="card glossary" aria-label="شرح المصطلحات">
+      <div class="card-header"><h2 class="card-title">📖 كلمات قد لا تعرفها — شرح بسيط</h2></div>
+      <div class="glossary-grid">
+        <div><strong>الواط (W)</strong><p>قدرة الجهاز لحظة تشغيله. مثال: لمبة 12 واط تستهلك قليلاً، ومكيف 1500 واط يستهلك كثيراً.</p></div>
+        <div><strong>الكيلوواط-ساعة (kWh)</strong><p>كمية الكهرباء المستهلكة عبر الوقت. جهاز 1000 واط يعمل ساعة واحدة يستهلك 1kWh.</p></div>
+        <div><strong>الإنفرتر</strong><p>يحوّل كهرباء البطارية والألواح إلى كهرباء منزلية 220 فولت تناسب أجهزتك.</p></div>
+        <div><strong>منظم الشحن MPPT</strong><p>ينظّم شحن البطارية من الألواح ويستخرج منها أكبر طاقة ممكنة بأمان.</p></div>
+        <div><strong>عمق التفريغ DoD</strong><p>النسبة الآمنة من البطارية التي يمكنك استخدامها. الليثيوم 80% والرصاص 50% تقريباً.</p></div>
+        <div><strong>أمبير-ساعة (Ah)</strong><p>حجم خزان البطارية. كلما زاد الرقم خزّنت كهرباء أكثر، ويجب قراءته مع جهد البطارية.</p></div>
+        <div><strong>جهد المنظومة 12/24/48V</strong><p>كلما كبر حمل المنزل احتجنا جهداً أعلى لتقليل التيار وحرارة الأسلاك.</p></div>
+        <div><strong>تيار الإقلاع</strong><p>دفعة كهرباء قوية تحتاجها الثلاجة والمضخة والمكيف لحظة بدء التشغيل فقط.</p></div>
+      </div>
+    </section>
 
     <footer class="app-footer">
       النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية.

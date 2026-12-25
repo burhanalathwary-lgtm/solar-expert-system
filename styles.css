@@ -1033,3 +1033,23 @@ tr:hover td {
   .workspace-grid { grid-template-columns: 1fr; }
   .tab-panel { display: block !important; page-break-inside: avoid; }
 }
+
+/* Solar-friendly comfort design */
+body{background:linear-gradient(180deg,#fff7ed 0,#f0fdf4 320px,#f1f5f9 720px)}
+.app-header{background:linear-gradient(120deg,#14532d 0%,#166534 38%,#0369a1 78%,#f59e0b 135%)}
+.brand-icon{border-radius:50%;background:radial-gradient(circle at 35% 35%,#fef08a,#f59e0b 58%,#ea580c);box-shadow:0 0 0 6px rgba(254,240,138,.18),0 8px 22px rgba(245,158,11,.4)}
+.steps-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.step{background:rgba(255,255,255,.92);border:1px solid #bbf7d0;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;box-shadow:var(--shadow)}
+.step span{grid-row:span 2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#16a34a);color:#fff;font-weight:800;font-size:1.05rem}
+.step small{color:var(--text-muted);line-height:1.45}
+.hint{display:block;color:var(--text-soft);font-size:.8rem;line-height:1.55;margin-top:5px}
+.card{border-radius:18px;border-color:#dbe7dc}
+button,.btn,input,select{min-height:44px}
+input,select{border-radius:12px}
+input:focus,select:focus{outline:3px solid rgba(34,197,94,.25);border-color:#16a34a}
+.tab-btn{border-radius:999px}
+.glossary{margin-top:18px}
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.glossary-grid>div{background:linear-gradient(180deg,#fffbeb,#f0fdf4);border:1px solid #d9f99d;border-radius:14px;padding:13px 15px}
+.glossary-grid p{margin:5px 0 0;color:var(--text-muted);font-size:.9rem}
+@media(max-width:760px){.steps-guide{grid-template-columns:1fr}.brand h1{font-size:1.15rem}.container{padding-inline:12px}}
