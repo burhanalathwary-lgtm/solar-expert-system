@@ -1,0 +1,16 @@
+{
+  "name": "solar-expert-system",
+  "version": "1.0.0",
+  "description": "نظام خبير لتصميم منظومات الطاقة الشمسية المنزلية باستخدام محرك استدلال أمامي وقاعدة معرفة IF/THEN",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "demo": "node src/cli.js",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,7 @@
+node_modules/
+android/build/
+windows/solar-expert-system-linux-check
+*.jks
+*.keystore
+*.log
+.DS_Store

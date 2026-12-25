@@ -1,0 +1,4405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية</title>
+  <style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+  --navy: #0f172a;
+  --navy-soft: #1e293b;
+  --amber: #f59e0b;
+  --amber-dark: #b45309;
+  --amber-bg: #fffbeb;
+  --emerald: #10b981;
+  --emerald-dark: #047857;
+  --emerald-bg: #ecfdf5;
+  --sky: #0284c7;
+  --sky-bg: #f0f9ff;
+  --rose: #e11d48;
+  --rose-bg: #fff1f2;
+  --violet: #6d28d9;
+  --violet-bg: #f5f3ff;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Tajawal", "Cairo", "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0c4a6e 100%);
+  color: #ffffff;
+  padding: 20px 24px 18px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-header::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -60px -60px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+  pointer-events: none;
+}
+
+.header-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.brand > div {
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fbbf24 0%, #ea580c 100%);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+}
+
+.header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hbadge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #f8fafc;
+  white-space: nowrap;
+}
+
+/* Main container */
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 18px 48px;
+}
+
+@media (max-width: 600px) {
+  .app-header { padding: 16px 14px; }
+  .brand h1 { font-size: 1.15rem; }
+  .brand p { font-size: 0.8rem; }
+  .container { padding: 12px 10px 36px; }
+  .card { padding: 13px 12px; }
+}
+
+/* Preset bar */
+.preset-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+}
+
+.preset-label {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-left: 6px;
+}
+
+.btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--sky);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #fff;
+  border-color: #0369a1;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0369a1, #075985);
+}
+
+.btn-amber {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  border-color: #d97706;
+}
+
+.btn-amber:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.84rem;
+}
+
+.btn-danger {
+  color: var(--rose);
+  border-color: #fecdd3;
+  background: var(--rose-bg);
+}
+
+.btn-danger:hover {
+  background: #ffe4e6;
+}
+
+/* Grid layout */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.workspace-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 1080px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Forms */
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  align-items: end;
+}
+
+@media (max-width: 480px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.field input, .field select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field input:focus, .field select:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+/* Appliances list */
+.appliance-add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.appliance-add-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.appliance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-left: 4px;
+}
+
+.app-item {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-item-top {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.app-item-top input[type="text"] {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-weight: 700;
+  background: #fff;
+}
+
+.app-item-nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.app-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-mini-field span {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.app-mini-field input {
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 0.88rem;
+}
+
+.app-item-flags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+}
+
+.app-item-flags label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.app-wh-badge {
+  background: var(--sky-bg);
+  color: var(--sky);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.error-box {
+  background: var(--rose-bg);
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  box-shadow: var(--shadow);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 780px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .kpi-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sky);
+  border-radius: 12px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kpi-card.amber { border-top-color: var(--amber); }
+.kpi-card.emerald { border-top-color: var(--emerald); }
+.kpi-card.violet { border-top-color: var(--violet); }
+.kpi-card.rose { border-top-color: var(--rose); }
+.kpi-card.navy { border-top-color: var(--navy); }
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.kpi-value {
+  font-size: 1.44rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.25;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+.kpi-value.rtl {
+  direction: rtl;
+}
+
+.kpi-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.why-chip {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: none;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.why-chip:hover {
+  background: #bae6fd;
+}
+
+/* Status ribbon */
+.engine-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  background: linear-gradient(90deg, #ecfdf5, #f0f9ff);
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.87rem;
+  color: var(--navy);
+}
+
+.engine-ribbon strong {
+  color: var(--emerald-dark);
+}
+
+/* Alerts & Recommendations */
+.alert-item {
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  border-right: 4px solid;
+  font-size: 0.9rem;
+}
+
+.alert-high {
+  background: var(--rose-bg);
+  border-color: var(--rose);
+  color: #881337;
+}
+
+.alert-medium {
+  background: var(--amber-bg);
+  border-color: var(--amber);
+  color: #78350f;
+}
+
+.alert-low {
+  background: var(--sky-bg);
+  border-color: var(--sky);
+  color: #0c4a6e;
+}
+
+.alert-item .alert-head {
+  font-weight: 800;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rec-list {
+  margin: 0;
+  padding-right: 18px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.rec-list li {
+  margin-bottom: 6px;
+}
+
+/* Rule Badges & Cards */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-fired {
+  background: var(--emerald-bg);
+  color: var(--emerald-dark);
+  border: 1px solid #a7f3d0;
+}
+
+.badge-unfired {
+  background: #f1f5f9;
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+
+.badge-cat {
+  background: var(--violet-bg);
+  color: var(--violet);
+}
+
+.badge-rule {
+  background: #e2e8f0;
+  color: var(--navy);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.filter-bar input, .filter-bar select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.rule-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.rule-card.fired {
+  border-right: 4px solid var(--emerald);
+  background: #fcfefd;
+}
+
+.rule-card.unfired {
+  opacity: 0.85;
+  border-right: 4px solid #cbd5e1;
+}
+
+.rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rule-logic {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  margin: 6px 0;
+}
+
+.rule-logic .kw-if { color: #0369a1; font-weight: 800; }
+.rule-logic .kw-then { color: #047857; font-weight: 800; }
+
+.rule-exp {
+  font-size: 0.85rem;
+  color: #065f46;
+  background: var(--emerald-bg);
+  padding: 6px 10px;
+  border-radius: 7px;
+  margin-top: 6px;
+}
+
+.rule-rationale {
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+/* Trace timeline */
+.trace-item {
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--sky);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.trace-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.trace-step-num {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  padding: 2px 9px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.trace-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.fact-pill {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  color: var(--navy);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th, td {
+  padding: 9px 11px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--surface-alt);
+  color: var(--navy);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+tr:hover td {
+  background: #f8fafc;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+/* SVG Flow Diagram */
+.flow-wrap {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.cost-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cost-row {
+  display: grid;
+  grid-template-columns: 185px 1fr 78px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.86rem;
+}
+
+.cost-track {
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.cost-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: none;
+  place-items: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: grid;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  max-width: 560px;
+  width: 100%;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  margin-top: 24px;
+  padding: 12px;
+}
+
+/* Ask the Expert Q&A */
+.ask-search-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ask-search-box input {
+  flex: 1;
+  min-width: 220px;
+  padding: 11px 14px;
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  font-size: 0.98rem;
+  outline: none;
+  background: #fff;
+}
+
+.ask-search-box input:focus {
+  border-color: var(--sky);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.qa-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.qa-chip:hover {
+  border-color: var(--sky);
+  background: var(--sky-bg);
+  color: #075985;
+}
+
+.qa-chip.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+
+.qa-chip.test-oos {
+  border-color: #fecdd3;
+  background: var(--rose-bg);
+  color: #9f1239;
+}
+
+.qa-answer-card {
+  border: 1px solid #a7f3d0;
+  border-right: 5px solid var(--emerald);
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 45%);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.qa-refusal-card {
+  border: 1px solid #fecdd3;
+  border-right: 5px solid var(--rose);
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.qa-answer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.qa-answer-text {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin: 6px 0 10px;
+}
+
+.qa-tip {
+  background: var(--amber-bg);
+  border: 1px solid #fde68a;
+  color: #78350f;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 0.87rem;
+  margin-bottom: 8px;
+}
+
+.qa-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.qa-kb-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #fff;
+}
+
+.qa-kb-item summary {
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  list-style: none;
+}
+
+.qa-kb-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa-kb-item p {
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+@media print {
+  .preset-bar, .tabs, .appliance-add-row, .btn, .why-chip { display: none !important; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .tab-panel { display: block !important; page-break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">☀️</div>
+        <div>
+          <h1>النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية</h1>
+          <p>مشروع مادة الذكاء الاصطناعي — قاعدة معرفة إنتاجية IF/THEN + محرك استدلال أمامي + ذاكرة عمل + وحدة تفسير</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="hbadge" id="hdr-rules-badge">25 قاعدة إنتاجية</span>
+        <span class="hbadge">استدلال أمامي (Forward Chaining)</span>
+        <span class="hbadge">يعمل 100% محليًا بدون إنترنت</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="preset-bar" aria-label="سيناريوهات جاهزة">
+      <span class="preset-label">⚡ سيناريوهات جاهزة:</span>
+      <button type="button" class="btn btn-amber btn-sm" data-preset="ready_medium">المثال الجاهز (منزل متوسط)</button>
+      <button type="button" class="btn btn-sm" data-preset="small_load">حمل صغير (12V)</button>
+      <button type="button" class="btn btn-sm" data-preset="large_load">حمل كبير (48V)</button>
+      <button type="button" class="btn btn-sm" id="btn-export-json">تصدير JSON</button>
+      <button type="button" class="btn btn-sm" id="btn-export-md">تصدير ملخص التقرير</button>
+      <button type="button" class="btn btn-sm" onclick="window.print()">طباعة</button>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- العمود الأيمن: المدخلات -->
+      <aside aria-label="مدخلات المنظومة">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">⚙️ معلمات المنظومة الشمسية</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="regionSelect">المنطقة (لتحديد ساعات الشمس الفعالة PSH)</label>
+              <select id="regionSelect"></select>
+            </div>
+            <div class="field">
+              <label for="sunHours">ساعات الشمس الفعالة (ساعة/يوم)</label>
+              <input type="number" id="sunHours" min="1" max="12" step="0.1" value="5.8" />
+            </div>
+            <div class="field">
+              <label for="autonomyDays">أيام الاحتياط (Autonomy)</label>
+              <input type="number" id="autonomyDays" min="0.25" max="7" step="0.25" value="1" />
+            </div>
+            <div class="field">
+              <label for="batteryType">نوع البطارية</label>
+              <select id="batteryType">
+                <option value="lithium">ليثيوم (LiFePO4 – DoD 80%)</option>
+                <option value="lead_acid">رصاص حمضي (AGM/Gel – DoD 50%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="panelWatts">قدرة اللوح الواحد (واط)</label>
+              <select id="panelWatts"></select>
+            </div>
+            <div class="field">
+              <label for="simultaneityFactor">معامل التزامن (0.3 – 1.0)</label>
+              <input type="number" id="simultaneityFactor" min="0.3" max="1" step="0.05" value="0.85" />
+            </div>
+            <div class="field">
+              <label for="availableRoofArea">مساحة السطح المتاحة (م²، اختياري)</label>
+              <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" />
+            </div>
+            <div class="field full">
+              <label for="budgetLimitUsd">سقف الميزانية التقريبي (USD، اختياري)</label>
+              <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 3500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🔌 الأجهزة المنزلية والأحمال</h2>
+            <span class="app-wh-badge" id="quick-load-badge">0 W</span>
+          </div>
+          <div class="appliance-add-row">
+            <select id="catalogSelect" aria-label="إضافة جهاز من القائمة"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-catalog">+ إضافة</button>
+          </div>
+          <div id="validationErrors" class="error-box" style="display:none;"></div>
+          <div id="applianceList" class="appliance-list"></div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button type="button" class="btn btn-sm" id="btn-add-custom" style="flex:1;">+ جهاز مخصص</button>
+            <button type="button" class="btn btn-primary" id="btn-run-engine" style="flex:1.4;">▶ تشغيل الاستدلال الخبير</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- العمود الأيسر: النتائج والتفسير -->
+      <section aria-label="نتائج الاستدلال الخبير">
+        <div class="engine-ribbon" id="engineRibbon"></div>
+
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="overview">ملخص التصميم</button>
+          <button type="button" class="tab-btn" data-tab="ask">💬 اسأل الخبير</button>
+          <button type="button" class="tab-btn" data-tab="rules">قاعدة المعرفة (IF/THEN)</button>
+          <button type="button" class="tab-btn" data-tab="trace">محرك الاستدلال والتفسير</button>
+          <button type="button" class="tab-btn" data-tab="memory">ذاكرة العمل (الحقائق)</button>
+          <button type="button" class="tab-btn" data-tab="compare">مقارنة ليثيوم / رصاص</button>
+        </nav>
+
+        <!-- تبويب 1: الملخص -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🔄 مخطط تدفق الطاقة في المنظومة المقترحة</h2>
+            </div>
+            <div class="flow-wrap" id="energyFlowSvg"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚠️ تحذيرات السلامة والمساحة والميزانية</h2>
+            </div>
+            <div id="warningsContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💡 توصيات النظام الخبير</h2>
+            </div>
+            <ul class="rec-list" id="recommendationsList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💰 تفصيل الميزانية التقديرية (USD)</h2>
+              <span class="badge badge-cat">أسعار إرشادية مبدئية</span>
+            </div>
+            <div id="costBreakdown"></div>
+          </div>
+        </div>
+
+        <!-- تبويب: اسأل الخبير -->
+        <div class="tab-panel" id="tab-ask">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💬 اسأل الخبير — قاعدة معرفة الأسئلة والأجوبة</h2>
+              <span id="qaStatsBadge" class="badge badge-fired">46 سؤالًا وإجابة</span>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+              ابحث بالكلمات المفتاحية أو المرادفات حول الألواح والبطاريات والإنفرتر ومنظم الشحن والأسلاك والحمايات والصيانة والأعطال والسلامة.
+              <strong>مبدأ الأمانة المعرفية:</strong> إذا كان سؤالك خارج قاعدة المعرفة فسيخبرك النظام بصراحة أنه لا يعرف ويقترح أقرب موضوع، دون اختلاق أي إجابة.
+            </p>
+            <form id="askForm" class="ask-search-box">
+              <input type="search" id="askInput" placeholder="اكتب سؤالك هنا... مثلاً: ما الفرق بين الليثيوم والرصاص؟ أو لماذا يفصل الإنفرتر؟" autocomplete="off" />
+              <button type="submit" class="btn btn-primary" id="btnAskSubmit">اسأل الآن</button>
+              <button type="button" class="btn btn-sm" id="btnAskClear">مسح</button>
+            </form>
+            <div class="chip-row" id="askQuickChips" aria-label="أسئلة شائعة سريعة"></div>
+            <div id="askResultArea"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📖 تصفح قاعدة الأسئلة والأجوبة حسب الموضوع</h2>
+              <span id="qaBrowseCount" class="badge badge-rule"></span>
+            </div>
+            <div class="chip-row" id="qaCategoryChips"></div>
+            <div id="qaBrowseList"></div>
+          </div>
+        </div>
+
+        <!-- تبويب 2: قاعدة المعرفة -->
+        <div class="tab-panel" id="tab-rules">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📚 قاعدة المعرفة — القواعد الإنتاجية (IF / THEN)</h2>
+              <span id="rulesStatsBadge" class="badge badge-fired"></span>
+            </div>
+            <div class="filter-bar">
+              <input type="text" id="ruleSearch" placeholder="ابحث في القواعد (مثلاً: إنفرتر، 48V، ليثيوم، مساحة)..." />
+              <select id="ruleCategoryFilter">
+                <option value="ALL">كل التصنيفات</option>
+              </select>
+              <select id="ruleStatusFilter">
+                <option value="ALL">الكل (مشتعلة وغير مشتعلة)</option>
+                <option value="FIRED">القواعد التي اشتعلت فقط</option>
+                <option value="UNFIRED">القواعد التي لم تشتعل</option>
+              </select>
+            </div>
+            <div id="rulesList"></div>
+          </div>
+        </div>
+
+        <!-- تبويب 3: محرك الاستدلال والتفسير -->
+        <div class="tab-panel" id="tab-trace">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🧠 سجل اشتعال القواعد (Forward-Chaining Execution Trace)</h2>
+              <span class="badge badge-cat">حل التعارض: الأولوية (Salience) + منع التكرار</span>
+            </div>
+            <p style="font-size:0.87rem; color:var(--text-soft); margin-top:0;">
+              يعرض هذا السجل الترتيب الفعلي لعمل محرك الاستدلال الأمامي في كل دورة:
+              <strong>المطابقة (Match)</strong> ← <strong>حل التعارض (Conflict Resolution)</strong> ← <strong>التنفيذ وإضافة الحقائق (Act)</strong> حتى الوصول إلى نقطة الثبات (Fixpoint).
+            </p>
+            <div id="traceList"></div>
+          </div>
+        </div>
+
+        <!-- تبويب 4: ذاكرة العمل -->
+        <div class="tab-panel" id="tab-memory">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🗃️ ذاكرة العمل (Working Memory / Facts)</h2>
+              <span id="memoryCountBadge" class="badge badge-rule"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المفتاح</th>
+                    <th>الوصف</th>
+                    <th>القيمة</th>
+                    <th>الوحدة</th>
+                    <th>التصنيف</th>
+                    <th>المصدر (إدخال / قاعدة)</th>
+                  </tr>
+                </thead>
+                <tbody id="memoryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 5: مقارنة البطاريات -->
+        <div class="tab-panel" id="tab-compare">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚖️ مقارنة فورية: ليثيوم (LiFePO4) مقابل رصاص حمضي (AGM/Gel)</h2>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+              يُشغّل النظام الخبير محرك الاستدلال مرتين على نفس قائمة الأجهزة والمعلمات لمقارنة الأثر الهندسي والمالي لتقنية البطارية.
+            </p>
+            <div class="table-wrap" id="comparisonTableWrap"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية — نسخة تعليمية وأكاديمية لمادة الذكاء الاصطناعي.
+      الأرقام والتكاليف تقديرية ولا تغني عن المعاينة الهندسية الميدانية قبل الشراء أو التركيب.
+    </footer>
+  </main>
+
+  <!-- نافذة تفسير كيف وصلنا لهذه النتيجة؟ -->
+  <div class="modal-backdrop" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howModalTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 id="howModalTitle">تفسير النتيجة</h3>
+        <button type="button" class="btn btn-sm" id="closeHowModal">إغلاق ✕</button>
+      </div>
+      <div id="howModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+/* === Bundled Solar Expert System (Zero External Dependencies) === */
+
+(function () {
+
+"use strict";
+
+/**
+ * بيانات مرجعية قياسية لمنظومة الطاقة الشمسية المنزلية.
+ * الأسعار والقياسات تقريبية لأغراض التقدير الأكاديمي والهندسي المبدئي.
+ */
+const BATTERY_SPECS = {
+  lithium: {
+    id: 'lithium',
+    label: 'ليثيوم فوسفات الحديد (LiFePO4)',
+    shortLabel: 'ليثيوم (LiFePO4)',
+    dod: 0.80,
+    efficiency: 0.95,
+    chargeEfficiency: 0.96,
+    cycleLife: '4000 – 6000 دورة',
+    expectedYears: 10,
+    costPerKwhUsd: 240,
+    weightPerKwhKg: 9.5,
+    maintenance: 'شبه معدومة (نظام BMS مدمج)',
+    notes: 'كفاءة شحن وتفريغ عالية، عمر افتراضي طويل، يتحمل التفريغ العميق حتى 80%.'
+  },
+  lead_acid: {
+    id: 'lead_acid',
+    label: 'رصاص حمضي / AGM / جل',
+    shortLabel: 'رصاص حمضي (Lead-Acid)',
+    dod: 0.50,
+    efficiency: 0.85,
+    chargeEfficiency: 0.86,
+    cycleLife: '500 – 1200 دورة',
+    expectedYears: 3.5,
+    costPerKwhUsd: 145,
+    weightPerKwhKg: 28,
+    maintenance: 'دورية (فحص التهوية والحرارة وعدم التفريغ الزائد)',
+    notes: 'تكلفة شراء أولية أقل، لكنها أثقل وزنًا وتحتاج سعة اسمية أكبر بسبب عمق التفريغ 50%.'
+  }
+};
+const INVERTER_EFFICIENCY = 0.92;
+const SYSTEM_DERATE_FACTOR = 0.82; // الغبار، الحرارة، الأسلاك، عدم التطابق
+const PANEL_SPACING_MARGIN = 1.20; // هامش 20% للتثبيت والممرات والتهوية
+const INVERTER_SAFETY_MARGIN = 1.25; // هامش 25% للتشغيل المستمر
+const CONTROLLER_SAFETY_MARGIN = 1.25; // هامش 25% لتيار منظم الشحن
+const BOS_PERCENTAGE = 0.18; // كوابل، قواعد، قواطع، تأريض، تركيب
+const STANDARD_INVERTER_SIZES_W = [
+  500, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000
+];
+const STANDARD_CONTROLLER_AMPS = [20, 30, 40, 60, 80, 100, 120, 150, 200];
+const STANDARD_PANEL_WATTS = [150, 200, 330, 450, 550, 600, 650];
+const PSH_REGIONS = [
+  { id: 'yemen_sanaa', label: 'اليمن – صنعاء (5.8 ساعة)', psh: 5.8 },
+  { id: 'yemen_aden', label: 'اليمن – عدن (5.6 ساعة)', psh: 5.6 },
+  { id: 'yemen_taiz', label: 'اليمن – تعز (5.5 ساعة)', psh: 5.5 },
+  { id: 'yemen_hadramout', label: 'اليمن – حضرموت (6.1 ساعة)', psh: 6.1 },
+  { id: 'riyadh', label: 'الرياض (6.0 ساعة)', psh: 6.0 },
+  { id: 'cairo', label: 'القاهرة (5.4 ساعة)', psh: 5.4 },
+  { id: 'amman', label: 'عمّان (5.3 ساعة)', psh: 5.3 },
+  { id: 'custom', label: 'قيمة مخصصة', psh: null }
+];
+const APPLIANCE_CATALOG = [
+  { name: 'إضاءة LED', watts: 12, count: 6, hours: 6, inductive: false, surgeFactor: 1.0, sensitive: false },
+  { name: 'تلفاز LED', watts: 80, count: 1, hours: 5, inductive: false, surgeFactor: 1.0, sensitive: true },
+  { name: 'جهاز راوتر إنترنت', watts: 15, count: 1, hours: 24, inductive: false, surgeFactor: 1.0, sensitive: true },
+  { name: 'مروحة سقف/طاولة', watts: 65, count: 2, hours: 8, inductive: true, surgeFactor: 1.5, sensitive: false },
+  { name: 'شاحن حاسوب محمول', watts: 65, count: 1, hours: 4, inductive: false, surgeFactor: 1.0, sensitive: true },
+  { name: 'ثلاجة منزلية', watts: 180, count: 1, hours: 10, inductive: true, surgeFactor: 3.0, sensitive: false },
+  { name: 'غسالة ملابس', watts: 500, count: 1, hours: 1, inductive: true, surgeFactor: 2.5, sensitive: false },
+  { name: 'مضخة ماء منزلية (0.5 حصان)', watts: 400, count: 1, hours: 1, inductive: true, surgeFactor: 3.5, sensitive: false },
+  { name: 'مضخة ماء كبيرة (1 حصان)', watts: 750, count: 1, hours: 2, inductive: true, surgeFactor: 3.5, sensitive: false },
+  { name: 'مكيف سبليت إنفرتر (1 طن)', watts: 1000, count: 1, hours: 6, inductive: true, surgeFactor: 2.0, sensitive: true },
+  { name: 'مكيف سبليت عادي (1.5 طن)', watts: 1600, count: 1, hours: 6, inductive: true, surgeFactor: 3.0, sensitive: false },
+  { name: 'مكواة أو غلاية كهربائية', watts: 1500, count: 1, hours: 0.5, inductive: false, surgeFactor: 1.0, sensitive: false }
+];
+
+/**
+ * تقدير مساحة اللوح الواحد بالمتر المربع حسب الفئة الشائعة للألواح أحادية البلورة.
+ */
+function estimatePanelAreaM2(panelWatts) {
+  if (panelWatts <= 200) return 1.0;
+  if (panelWatts <= 350) return 1.7;
+  if (panelWatts <= 450) return 2.0;
+  if (panelWatts <= 550) return 2.6;
+  return 3.1;
+}
+
+/**
+ * اختيار أقرب قيمة قياسية أكبر أو تساوي القيمة المطلوبة.
+ */
+function pickStandardValue(required, standards) {
+  for (const size of standards) {
+    if (size >= required) return size;
+  }
+  return Math.ceil(required / 1000) * 1000;
+}
+
+/**
+ * السيناريو الجاهز (المثال الافتراضي) والسيناريوهات السريعة للاختبار والعرض.
+ */
+const PRESET_SCENARIOS = {
+  ready_medium: {
+    id: 'ready_medium',
+    title: 'المثال الجاهز: منزل متوسط (صنعاء)',
+    description: 'شقة أو منزل عائلي متوسط يضم إضاءة وثلاجة وتلفاز ومراوح وراوتر وحاسوب محمول مع بطارية ليثيوم.',
+    input: {
+      regionId: 'yemen_sanaa',
+      sunHours: 5.8,
+      autonomyDays: 1,
+      batteryType: 'lithium',
+      panelWatts: 550,
+      simultaneityFactor: 0.85,
+      availableRoofArea: 25,
+      budgetLimitUsd: 3500,
+      appliances: [
+        { name: 'إضاءة LED', count: 8, watts: 12, hours: 6, inductive: false, surgeFactor: 1.0, sensitive: false },
+        { name: 'ثلاجة منزلية', count: 1, watts: 180, hours: 10, inductive: true, surgeFactor: 3.0, sensitive: false },
+        { name: 'تلفاز LED', count: 1, watts: 85, hours: 5, inductive: false, surgeFactor: 1.0, sensitive: true },
+        { name: 'مروحة سقف', count: 2, watts: 65, hours: 7, inductive: true, surgeFactor: 1.5, sensitive: false },
+        { name: 'راوتر إنترنت', count: 1, watts: 15, hours: 24, inductive: false, surgeFactor: 1.0, sensitive: true },
+        { name: 'شاحن حاسوب محمول', count: 1, watts: 65, hours: 4, inductive: false, surgeFactor: 1.0, sensitive: true },
+        { name: 'غسالة ملابس', count: 1, watts: 450, hours: 1, inductive: true, surgeFactor: 2.5, sensitive: false }
+      ]
+    }
+  },
+  small_load: {
+    id: 'small_load',
+    title: 'حمل صغير: استوديو / غرفة أساسية (12V)',
+    description: 'منظومة صغيرة اقتصادية للإضاءة والإنترنت والتلفاز والمروحة فقط.',
+    input: {
+      regionId: 'yemen_taiz',
+      sunHours: 5.5,
+      autonomyDays: 1,
+      batteryType: 'lead_acid',
+      panelWatts: 450,
+      simultaneityFactor: 0.85,
+      availableRoofArea: 10,
+      budgetLimitUsd: 1200,
+      appliances: [
+        { name: 'إضاءة LED', count: 5, watts: 10, hours: 6, inductive: false, surgeFactor: 1.0, sensitive: false },
+        { name: 'راوتر إنترنت', count: 1, watts: 15, hours: 24, inductive: false, surgeFactor: 1.0, sensitive: true },
+        { name: 'تلفاز صغير', count: 1, watts: 60, hours: 4, inductive: false, surgeFactor: 1.0, sensitive: true },
+        { name: 'مروحة طاولة', count: 1, watts: 50, hours: 6, inductive: true, surgeFactor: 1.5, sensitive: false },
+        { name: 'شواحن هواتف', count: 2, watts: 15, hours: 3, inductive: false, surgeFactor: 1.0, sensitive: true }
+      ]
+    }
+  },
+  large_load: {
+    id: 'large_load',
+    title: 'حمل كبير: منزل كامل مع مكيف ومضخة (48V)',
+    description: 'منظومة عالية القدرة تضم مكيفين وثلاجة ومضخة ماء وغسالة وإنارة كاملة.',
+    input: {
+      regionId: 'yemen_aden',
+      sunHours: 5.6,
+      autonomyDays: 1.5,
+      batteryType: 'lithium',
+      panelWatts: 550,
+      simultaneityFactor: 0.85,
+      availableRoofArea: 30,
+      budgetLimitUsd: 9000,
+      appliances: [
+        { name: 'إضاءة LED', count: 14, watts: 12, hours: 7, inductive: false, surgeFactor: 1.0, sensitive: false },
+        { name: 'مكيف سبليت (1.5 طن)', count: 1, watts: 1500, hours: 6, inductive: true, surgeFactor: 3.0, sensitive: false },
+        { name: 'ثلاجة كبيرة', count: 1, watts: 220, hours: 12, inductive: true, surgeFactor: 3.0, sensitive: false },
+        { name: 'مضخة ماء (1 حصان)', count: 1, watts: 750, hours: 1.5, inductive: true, surgeFactor: 3.5, sensitive: false },
+        { name: 'غسالة ملابس', count: 1, watts: 550, hours: 1.5, inductive: true, surgeFactor: 2.5, sensitive: false },
+        { name: 'تلفاز LED', count: 2, watts: 90, hours: 5, inductive: false, surgeFactor: 1.0, sensitive: true },
+        { name: 'مراوح سقف', count: 3, watts: 65, hours: 8, inductive: true, surgeFactor: 1.5, sensitive: false },
+        { name: 'راوتر إنترنت', count: 1, watts: 15, hours: 24, inductive: false, surgeFactor: 1.0, sensitive: true }
+      ]
+    }
+  }
+};
+
+
+/**
+ * قاعدة المعرفة (Knowledge Base) للنظام الخبير لتصميم منظومة الطاقة الشمسية.
+ * كل قاعدة تمثل قاعدة إنتاجية صريحة (IF / THEN) مع أولوية (Salience) لحل التعارض
+ * وتفسير عربي واضح يوضح لماذا اشتعلت القاعدة وما الحقائق التي استنتجتها.
+ */
+
+const r1 = (n) => Math.round(n * 10) / 10;
+const r2 = (n) => Math.round(n * 100) / 100;
+const KNOWLEDGE_BASE_RULES = [
+  // ── 1. تحليل الأحمال والطاقة ────────────────────────────────────────────────
+  {
+    id: 'R01',
+    name: 'حساب الطاقة اليومية الكلية',
+    category: 'تحليل الأحمال',
+    priority: 100,
+    ifText: 'إذا توفرت قائمة أجهزة منزلية صالحة (عدد ≥ 1 وقدرة > 0)',
+    thenText: 'فاحسب الطاقة اليومية E_daily = Σ(العدد × القدرة × الساعات) بالكيلوواط-ساعة والواط-ساعة',
+    rationale: 'تمثل الطاقة اليومية الأساس الهندسي لتحديد حجم الألواح الشمسية وسعة بنك البطاريات.',
+    condition: (wm) => wm.has('appliances') && wm.getValue('appliances').length > 0 && !wm.has('dailyEnergyWh'),
+    action: (wm) => {
+      const appliances = wm.getValue('appliances');
+      let totalWh = 0;
+      let totalConnectedW = 0;
+      let maxSingleW = 0;
+      let inductiveCount = 0;
+      let sensitiveCount = 0;
+      let maxSurgeAdditionW = 0;
+      let dominantSurgeAppliance = null;
+      let heavyInductiveAppliances = [];
+
+      for (const app of appliances) {
+        const lineW = app.count * app.watts;
+        const lineWh = lineW * app.hours;
+        totalConnectedW += lineW;
+        totalWh += lineWh;
+        if (app.watts > maxSingleW) maxSingleW = app.watts;
+        if (app.inductive) {
+          inductiveCount += app.count;
+          const sf = Number(app.surgeFactor) > 1 ? Number(app.surgeFactor) : 3.0;
+          const surgeAdd = app.watts * (sf - 1);
+          if (surgeAdd > maxSurgeAdditionW) {
+            maxSurgeAdditionW = surgeAdd;
+            dominantSurgeAppliance = `${app.name} (معامل إقلاع ×${sf})`;
+          }
+          if (app.watts >= 400) {
+            heavyInductiveAppliances.push(app.name);
+          }
+        }
+        if (app.sensitive) {
+          sensitiveCount += app.count;
+        }
+      }
+
+      const simFactor = wm.getValue('simultaneityFactor');
+      const peakLoadW = Math.max(maxSingleW, totalConnectedW * simFactor);
+      const dailyKwh = totalWh / 1000;
+
+      return {
+        facts: [
+          { key: 'dailyEnergyWh', label: 'الطاقة اليومية المستهلكة', value: Math.round(totalWh), unit: 'Wh/يوم', category: 'الطاقة' },
+          { key: 'dailyEnergyKwh', label: 'الطاقة اليومية (ك.و.س)', value: r2(dailyKwh), unit: 'kWh/يوم', category: 'الطاقة' },
+          { key: 'connectedLoadW', label: 'مجموع القدرات الموصولة', value: Math.round(totalConnectedW), unit: 'W', category: 'الأحمال' },
+          { key: 'peakLoadW', label: 'أقصى حمل تشغيلي متزامن', value: Math.round(peakLoadW), unit: 'W', category: 'الأحمال' },
+          { key: 'maxSingleApplianceW', label: 'قدرة أكبر جهاز منفرد', value: Math.round(maxSingleW), unit: 'W', category: 'الأحمال' },
+          { key: 'inductiveCount', label: 'عدد الأجهزة الحثية', value: inductiveCount, unit: 'جهاز', category: 'الأحمال' },
+          { key: 'sensitiveCount', label: 'عدد الأجهزة الإلكترونية الحساسة', value: sensitiveCount, unit: 'جهاز', category: 'الأحمال' },
+          { key: 'maxSurgeAdditionW', label: 'أكبر إضافة تيار إقلاع', value: Math.round(maxSurgeAdditionW), unit: 'W', category: 'الأحمال' },
+          { key: 'dominantSurgeAppliance', label: 'الجهاز الأعلى في تيار الإقلاع', value: dominantSurgeAppliance || 'لا يوجد', unit: '', category: 'الأحمال' },
+          { key: 'heavyInductiveAppliances', label: 'أحمال حثية ثقيلة (≥400W)', value: heavyInductiveAppliances, unit: '', category: 'الأحمال' }
+        ],
+        explanation: `تم جمع استهلاك ${appliances.length} بند أجهزة فبلغت الطاقة اليومية ${r2(dailyKwh)} kWh/يوم (${Math.round(totalWh)} Wh)، ومجموع القدرات ${Math.round(totalConnectedW)} W، وأقصى حمل متزامن ${Math.round(peakLoadW)} W عند معامل تزامن ${simFactor}.`
+      };
+    }
+  },
+
+  {
+    id: 'R02',
+    name: 'تصنيف شدة الحمل المنزلي',
+    category: 'تحليل الأحمال',
+    priority: 95,
+    ifText: 'إذا تم حساب الطاقة اليومية وأقصى حمل متزامن',
+    thenText: 'فصنّف المنظومة إلى: صغيرة أو متوسطة أو كبيرة لتوجيه قواعد الجهد والمكونات',
+    rationale: 'تصنيف الحمل يسهّل اختيار فئة الجهد والمعدات والاحتياطات الهندسية المناسبة.',
+    condition: (wm) => wm.has('dailyEnergyWh') && wm.has('peakLoadW') && !wm.has('loadClass'),
+    action: (wm) => {
+      const e = wm.getValue('dailyEnergyWh');
+      const p = wm.getValue('peakLoadW');
+      let loadClass = 'medium';
+      let loadClassAr = 'حمل متوسط';
+      if (p > 3200 || e > 7500) {
+        loadClass = 'large';
+        loadClassAr = 'حمل كبير';
+      } else if (p <= 1200 && e <= 2500) {
+        loadClass = 'small';
+        loadClassAr = 'حمل صغير';
+      }
+      return {
+        facts: [
+          { key: 'loadClass', label: 'فئة الحمل (داخلي)', value: loadClass, unit: '', category: 'الأحمال' },
+          { key: 'loadClassLabel', label: 'تصنيف الحمل المنزلي', value: loadClassAr, unit: '', category: 'الأحمال' }
+        ],
+        explanation: `بناءً على طاقة يومية ${Math.round(e)} Wh وأقصى حمل ${Math.round(p)} W تم تصنيف النظام ضمن فئة «${loadClassAr}».`
+      };
+    }
+  },
+
+  {
+    id: 'R03',
+    name: 'حساب حمل الإقلاع للأحمال الحثية',
+    category: 'تحليل الأحمال',
+    priority: 93,
+    ifText: 'إذا وجدت أجهزة حثية (عددها ≥ 1)',
+    thenText: 'فاحسب حمل الإقلاع P_surge = أقصى حمل متزامن + أكبر دفعة إقلاع (P × (معامل الإقلاع - 1))',
+    rationale: 'المحركات والضواغط (ثلاجة، مضخة، مكيف) تسحب 2 إلى 3.5 أضعاف قدرتها الاسمية لحظة الإقلاع.',
+    condition: (wm) => wm.has('inductiveCount') && wm.getValue('inductiveCount') > 0 && !wm.has('peakSurgeW'),
+    action: (wm) => {
+      const peak = wm.getValue('peakLoadW');
+      const add = wm.getValue('maxSurgeAdditionW');
+      const app = wm.getValue('dominantSurgeAppliance');
+      const surge = peak + add;
+      return {
+        facts: [
+          { key: 'hasInductiveLoads', label: 'وجود أحمال حثية', value: true, unit: '', category: 'الأحمال' },
+          { key: 'peakSurgeW', label: 'حمل الإقلاع الأقصى (Surge)', value: Math.round(surge), unit: 'W', category: 'الأحمال' },
+          { key: 'surgeMarginAddedW', label: 'هامش الإقلاع المضاف', value: Math.round(add), unit: 'W', category: 'الأحمال' }
+        ],
+        explanation: `رُصدت ${wm.getValue('inductiveCount')} أجهزة حثية؛ وأعلى دفعة بدء تشغيل هي من ${app} بقيمة +${Math.round(add)} W، ما رفع قدرة الإقلاع المطلوبة إلى ${Math.round(surge)} W.`
+      };
+    }
+  },
+
+  {
+    id: 'R04',
+    name: 'حمل الإقلاع للأحمال المقاومية فقط',
+    category: 'تحليل الأحمال',
+    priority: 92,
+    ifText: 'إذا لم توجد أي أجهزة حثية (عددها = 0)',
+    thenText: 'فاعتبر حمل الإقلاع مساويًا لأقصى حمل متزامن دون هامش محركات إضافي',
+    rationale: 'الأحمال المقاومية والإلكترونية لا تولّد تيار بدء تشغيل حثي مرتفع.',
+    condition: (wm) => wm.has('inductiveCount') && wm.getValue('inductiveCount') === 0 && !wm.has('peakSurgeW'),
+    action: (wm) => {
+      const peak = wm.getValue('peakLoadW');
+      return {
+        facts: [
+          { key: 'hasInductiveLoads', label: 'وجود أحمال حثية', value: false, unit: '', category: 'الأحمال' },
+          { key: 'peakSurgeW', label: 'حمل الإقلاع الأقصى (Surge)', value: Math.round(peak), unit: 'W', category: 'الأحمال' },
+          { key: 'surgeMarginAddedW', label: 'هامش الإقلاع المضاف', value: 0, unit: 'W', category: 'الأحمال' }
+        ],
+        explanation: `لا توجد أجهزة حثية في القائمة، لذلك يساوي حمل الإقلاع الأقصى حمل التشغيل المتزامن (${Math.round(peak)} W).`
+      };
+    }
+  },
+
+  // ── 2. اختيار جهد المنظومة (12V / 24V / 48V) ─────────────────────────────
+  {
+    id: 'R10',
+    name: 'اختيار جهد المنظومة 48V للأحمال الكبيرة',
+    category: 'جهد المنظومة',
+    priority: 90,
+    ifText: 'إذا كان أقصى حمل > 3200 W أو الطاقة اليومية > 7500 Wh أو حمل الإقلاع > 6000 W',
+    thenText: 'فاختر جهد منظومة 48V لتقليل التيار المستمر والفواقد النحاسية وحجم الكوابل',
+    rationale: 'رفع الجهد إلى 48V يخفض التيار إلى الربع مقارنة بـ 12V مما يقلل الحرارة وتكلفة الكوابل والقواطع.',
+    condition: (wm) =>
+      !wm.has('systemVoltage') &&
+      wm.has('peakSurgeW') &&
+      (wm.getValue('peakLoadW') > 3200 || wm.getValue('dailyEnergyWh') > 7500 || wm.getValue('peakSurgeW') > 6000),
+    action: (wm) => ({
+      facts: [
+        { key: 'systemVoltage', label: 'جهد المنظومة المختار', value: 48, unit: 'V DC', category: 'الجهد' },
+        { key: 'voltageReason', label: 'سبب اختيار الجهد', value: 'حمل كبير أو طاقة يومية مرتفعة تتطلب خفض التيار المستمر', unit: '', category: 'الجهد' }
+      ],
+      explanation: `لأن أقصى حمل (${wm.getValue('peakLoadW')} W) أو الطاقة اليومية (${wm.getValue('dailyEnergyWh')} Wh) أو الإقلاع (${wm.getValue('peakSurgeW')} W) تجاوز عتبة 24V، اختير جهد 48V لضمان كفاءة وأمان التيار المستمر.`
+    })
+  },
+
+  {
+    id: 'R11',
+    name: 'اختيار جهد المنظومة 24V للأحمال المتوسطة',
+    category: 'جهد المنظومة',
+    priority: 85,
+    ifText: 'إذا لم يُختر 48V وكان أقصى حمل > 1200 W أو الطاقة اليومية > 2500 Wh أو حمل الإقلاع > 2400 W',
+    thenText: 'فاختر جهد منظومة 24V لموازنة التكلفة وتقليل التيار المستمر إلى النصف مقارنة بـ 12V',
+    rationale: 'نظام 24V هو الخيار القياسي الأمثل للمنازل المتوسطة دون تعقيد 48V.',
+    condition: (wm) =>
+      !wm.has('systemVoltage') &&
+      wm.has('peakSurgeW') &&
+      (wm.getValue('peakLoadW') > 1200 || wm.getValue('dailyEnergyWh') > 2500 || wm.getValue('peakSurgeW') > 2400),
+    action: (wm) => ({
+      facts: [
+        { key: 'systemVoltage', label: 'جهد المنظومة المختار', value: 24, unit: 'V DC', category: 'الجهد' },
+        { key: 'voltageReason', label: 'سبب اختيار الجهد', value: 'حمل متوسط؛ يوازن 24V بين التكلفة وخفض تيار البطارية', unit: '', category: 'الجهد' }
+      ],
+      explanation: `نظرًا لأن الحمل متوسط (${wm.getValue('peakLoadW')} W، وطاقة ${wm.getValue('dailyEnergyWh')} Wh)، اختير جهد 24V لتخفيض التيار المستمر إلى النصف مقارنة بنظام 12V.`
+    })
+  },
+
+  {
+    id: 'R12',
+    name: 'اختيار جهد المنظومة 12V للأحمال الصغيرة',
+    category: 'جهد المنظومة',
+    priority: 80,
+    ifText: 'إذا لم يُختر 48V أو 24V وكان أقصى حمل ≤ 1200 W والطاقة اليومية ≤ 2500 Wh',
+    thenText: 'فاختر جهد منظومة 12V لسهولة التوسع البسيط وانخفاض تكلفة البدء',
+    rationale: 'للأحمال الخفيفة يكفي نظام 12V باستخدام بطارية واحدة وكوابل قصيرة قياسية.',
+    condition: (wm) =>
+      !wm.has('systemVoltage') &&
+      wm.has('peakSurgeW') &&
+      wm.getValue('peakLoadW') <= 1200 &&
+      wm.getValue('dailyEnergyWh') <= 2500,
+    action: (wm) => ({
+      facts: [
+        { key: 'systemVoltage', label: 'جهد المنظومة المختار', value: 12, unit: 'V DC', category: 'الجهد' },
+        { key: 'voltageReason', label: 'سبب اختيار الجهد', value: 'حمل صغير اقتصادي يناسبه نظام 12V القياسي', unit: '', category: 'الجهد' }
+      ],
+      explanation: `انخفاض الحمل الأقصى (${wm.getValue('peakLoadW')} W) والطاقة اليومية (${wm.getValue('dailyEnergyWh')} Wh) يسمح باعتماد نظام 12V بسيط واقتصادي.`
+    })
+  },
+
+  // ── 3. خصائص البطارية وكفاءة المنظومة ─────────────────────────────────────
+  {
+    id: 'R20',
+    name: 'تطبيق معاملات بطارية الليثيوم (LiFePO4)',
+    category: 'البطارية',
+    priority: 88,
+    ifText: 'إذا كان نوع البطارية المختار هو ليثيوم (LiFePO4)',
+    thenText: 'فاعتمد عمق تفريغ DoD = 80% وكفاءة بطارية 95% وكفاءة شحن 96%',
+    rationale: 'بطاريات LiFePO4 توفر عمرًا تشغيليًا طويلًا وتسمح بتفريغ أعمق بكثير من الرصاص دون تلف سريع.',
+    condition: (wm) => wm.getValue('batteryType') === 'lithium' && !wm.has('batteryDod'),
+    action: () => {
+      const spec = BATTERY_SPECS.lithium;
+      return {
+        facts: [
+          { key: 'batteryLabel', label: 'تقنية البطارية المعتمدة', value: spec.label, unit: '', category: 'البطارية' },
+          { key: 'batteryDod', label: 'عمق التفريغ المسموح (DoD)', value: spec.dod, unit: 'نسبة', category: 'البطارية' },
+          { key: 'batteryEfficiency', label: 'كفاءة التفريغ للبطارية', value: spec.efficiency, unit: 'نسبة', category: 'البطارية' },
+          { key: 'chargeEfficiency', label: 'كفاءة الشحن', value: spec.chargeEfficiency, unit: 'نسبة', category: 'البطارية' },
+          { key: 'batteryCycleLife', label: 'العمر التقديري بالدورات', value: spec.cycleLife, unit: '', category: 'البطارية' },
+          { key: 'batteryCostPerKwh', label: 'سعر الكيلوواط-ساعة التقديري', value: spec.costPerKwhUsd, unit: 'USD/kWh', category: 'البطارية' }
+        ],
+        recommendations: [
+          'استخدم نظام إدارة بطارية (BMS) مدمج مع حماية من الحرارة والشحن الزائد والتفريغ العميق، وتجنب الشحن عند حرارة دون 0°م.'
+        ],
+        explanation: 'تم اختيار تقنية LiFePO4، لذا طُبق عمق تفريغ 80% وكفاءة 95%، مما يقلص السعة الاسمية المطلوبة للبطارية بشكل ملموس.'
+      };
+    }
+  },
+
+  {
+    id: 'R21',
+    name: 'تطبيق معاملات بطارية الرصاص الحمضي (AGM/Gel)',
+    category: 'البطارية',
+    priority: 88,
+    ifText: 'إذا كان نوع البطارية المختار هو رصاص حمضي (AGM/Gel/Lead-Acid)',
+    thenText: 'فاعتمد عمق تفريغ DoD = 50% وكفاءة بطارية 85% وكفاءة شحن 86%',
+    rationale: 'تفريغ بطاريات الرصاص لأكثر من 50% يسرّع التلف والكبرتة ويخفض عدد الدورات بشدة.',
+    condition: (wm) => wm.getValue('batteryType') === 'lead_acid' && !wm.has('batteryDod'),
+    action: () => {
+      const spec = BATTERY_SPECS.lead_acid;
+      return {
+        facts: [
+          { key: 'batteryLabel', label: 'تقنية البطارية المعتمدة', value: spec.label, unit: '', category: 'البطارية' },
+          { key: 'batteryDod', label: 'عمق التفريغ المسموح (DoD)', value: spec.dod, unit: 'نسبة', category: 'البطارية' },
+          { key: 'batteryEfficiency', label: 'كفاءة التفريغ للبطارية', value: spec.efficiency, unit: 'نسبة', category: 'البطارية' },
+          { key: 'chargeEfficiency', label: 'كفاءة الشحن', value: spec.chargeEfficiency, unit: 'نسبة', category: 'البطارية' },
+          { key: 'batteryCycleLife', label: 'العمر التقديري بالدورات', value: spec.cycleLife, unit: '', category: 'البطارية' },
+          { key: 'batteryCostPerKwh', label: 'سعر الكيلوواط-ساعة التقديري', value: spec.costPerKwhUsd, unit: 'USD/kWh', category: 'البطارية' }
+        ],
+        recommendations: [
+          'ضع بطاريات الرصاص في مكان بارد وجيد التهوية وبعيد عن الشمس المباشرة، وحافظ على شحنها الكامل لتفادي الكبرتة.'
+        ],
+        explanation: 'تم اختيار بطارية رصاص حمضي، لذا قُيّد عمق التفريغ عند 50% مع كفاءة 85% لحماية عمر البطارية.'
+      };
+    }
+  },
+
+  {
+    id: 'R22',
+    name: 'تحجيم بنك البطاريات وتوزيع الربط',
+    category: 'البطارية',
+    priority: 74,
+    ifText: 'إذا عُرف جهد المنظومة والطاقة اليومية وأيام الاحتياط وعمق التفريغ وكفاءة البطارية',
+    thenText: 'فاحسب سعة البطارية بالـ kWh والـ Ah واقترح عدد البطاريات تواليًا وتوازيًا',
+    rationale: 'تُضرب الطاقة اليومية في أيام الاحتياط وتُقسم على كفاءة الإنفرتر والبطارية وعمق التفريغ المسموح.',
+    condition: (wm) =>
+      wm.has('systemVoltage') &&
+      wm.has('dailyEnergyWh') &&
+      wm.has('batteryDod') &&
+      wm.has('batteryEfficiency') &&
+      !wm.has('batteryAhRequired'),
+    action: (wm) => {
+      const eDaily = wm.getValue('dailyEnergyWh');
+      const days = wm.getValue('autonomyDays');
+      const vSys = wm.getValue('systemVoltage');
+      const dod = wm.getValue('batteryDod');
+      const effB = wm.getValue('batteryEfficiency');
+      const effInv = INVERTER_EFFICIENCY;
+
+      const requiredNominalWh = (eDaily * days) / (effInv * effB * dod);
+      const requiredAh = requiredNominalWh / vSys;
+
+      const seriesUnits = vSys / 12;
+      const unitAh = requiredAh <= 140 ? 100 : 200;
+      const parallelStrings = Math.max(1, Math.ceil(requiredAh / unitAh));
+      const actualBankAh = parallelStrings * unitAh;
+      const actualBankKwh = (actualBankAh * vSys) / 1000;
+      const total12vUnits = seriesUnits * parallelStrings;
+      const usableBankKwh = actualBankKwh * dod;
+
+      const configText = `${seriesUnits} توالي × ${parallelStrings} توازي (وحدات 12V/${unitAh}Ah) = ${total12vUnits} بطارية`;
+
+      return {
+        facts: [
+          { key: 'inverterEfficiency', label: 'كفاءة الإنفرتر المعتمدة', value: effInv, unit: 'نسبة', category: 'الإنفرتر' },
+          { key: 'batteryWhRequired', label: 'السعة الاسمية المطلوبة للبطارية', value: Math.round(requiredNominalWh), unit: 'Wh', category: 'البطارية' },
+          { key: 'batteryKwhRequired', label: 'السعة الاسمية المطلوبة (ك.و.س)', value: r2(requiredNominalWh / 1000), unit: 'kWh', category: 'البطارية' },
+          { key: 'batteryAhRequired', label: 'السعة المطلوبة عند جهد المنظومة', value: r1(requiredAh), unit: 'Ah', category: 'البطارية' },
+          { key: 'batteryUnitAh', label: 'سعة الوحدة القياسية المقترحة', value: unitAh, unit: 'Ah (12V)', category: 'البطارية' },
+          { key: 'batterySeriesUnits', label: 'عدد البطاريات على التوالي', value: seriesUnits, unit: 'بطارية', category: 'البطارية' },
+          { key: 'batteryParallelStrings', label: 'عدد السلاسل على التوازي', value: parallelStrings, unit: 'سلسلة', category: 'البطارية' },
+          { key: 'batteryTotalUnits', label: 'إجمالي وحدات البطارية (12V)', value: total12vUnits, unit: 'بطارية', category: 'البطارية' },
+          { key: 'batteryActualAh', label: 'السعة الفعلية لبنك البطاريات', value: actualBankAh, unit: 'Ah', category: 'البطارية' },
+          { key: 'batteryActualKwh', label: 'الطاقة الاسمية الفعلية للبنك', value: r2(actualBankKwh), unit: 'kWh', category: 'البطارية' },
+          { key: 'batteryUsableKwh', label: 'الطاقة القابلة للاستخدام فعليًا', value: r2(usableBankKwh), unit: 'kWh', category: 'البطارية' },
+          { key: 'batteryConfigText', label: 'تكوين الربط المقترح', value: configText, unit: '', category: 'البطارية' }
+        ],
+        explanation: `حُسبت السعة الاسمية = (${Math.round(eDaily)} × ${days}) ÷ (${effInv} × ${effB} × ${dod}) = ${r2(requiredNominalWh / 1000)} kWh (${r1(requiredAh)} Ah عند ${vSys}V)، ورُقيت إلى ${actualBankAh} Ah (${configText}).`
+      };
+    }
+  },
+
+  // ── 4. تحجيم الإنفرتر وشكل الموجة ─────────────────────────────────────────
+  {
+    id: 'R30',
+    name: 'تحجيم الإنفرتر مع هامش التشغيل المستمر والإقلاع',
+    category: 'الإنفرتر',
+    priority: 76,
+    ifText: 'إذا تم حساب أقصى حمل متزامن وحمل الإقلاع الأقصى',
+    thenText: 'فاختر قدرة الإنفرتر القياسية الأكبر من max(1.25 × أقصى حمل، حمل الإقلاع ÷ 2)',
+    rationale: 'يحتاج الإنفرتر إلى هامش مستمر 25% لعدم العمل عند الحد الأقصى، كما يجب ألا يتجاوز حمل الإقلاع ضعف قدرته الاسمية.',
+    condition: (wm) => wm.has('peakLoadW') && wm.has('peakSurgeW') && !wm.has('inverterSizeW'),
+    action: (wm) => {
+      const peak = wm.getValue('peakLoadW');
+      const surge = wm.getValue('peakSurgeW');
+      const minByContinuous = peak * INVERTER_SAFETY_MARGIN;
+      const minBySurge = surge / 2;
+      const requiredW = Math.max(minByContinuous, minBySurge);
+      const selectedW = pickStandardValue(requiredW, STANDARD_INVERTER_SIZES_W);
+      const inverterSurgeRatingW = selectedW * 2;
+      const surgeConstrained = minBySurge > minByContinuous;
+
+      return {
+        facts: [
+          { key: 'inverterMinContinuousW', label: 'أدنى قدرة إنفرتر للحمل المستمر', value: Math.round(minByContinuous), unit: 'W', category: 'الإنفرتر' },
+          { key: 'inverterMinBySurgeW', label: 'أدنى قدرة إنفرتر حسب هامش الإقلاع', value: Math.round(minBySurge), unit: 'W', category: 'الإنفرتر' },
+          { key: 'inverterRequiredW', label: 'القدرة الدنيا المطلوبة للإنفرتر', value: Math.round(requiredW), unit: 'W', category: 'الإنفرتر' },
+          { key: 'inverterSizeW', label: 'الإنفرتر القياسي المقترح', value: selectedW, unit: 'W', category: 'الإنفرتر' },
+          { key: 'inverterSurgeRatingW', label: 'قدرة الإقلاع اللحظية للإنفرتر (×2)', value: inverterSurgeRatingW, unit: 'W', category: 'الإنفرتر' },
+          { key: 'inverterSizingDriver', label: 'العامل الحاكم لحجم الإنفرتر', value: surgeConstrained ? 'هامش إقلاع الأحمال الحثية' : 'الحمل المستمر + هامش 25%', unit: '', category: 'الإنفرتر' }
+        ],
+        explanation: surgeConstrained
+          ? `فرض تيار إقلاع الأحمال الحثية (${Math.round(surge)} W) رفع قدرة الإنفرتر إلى ${selectedW} W (لأن ${Math.round(minBySurge)} W أكبر من هامش التشغيل المستمر ${Math.round(minByContinuous)} W).`
+          : `اختير إنفرتر قياسي بقدرة ${selectedW} W لتغطية الحمل المتزامن مع هامش أمان 25% (${Math.round(minByContinuous)} W) وقدرة إقلاع لحظية ${inverterSurgeRatingW} W.`
+      };
+    }
+  },
+
+  {
+    id: 'R31',
+    name: 'إلزامية موجة جيبية نقية (Pure Sine Wave)',
+    category: 'الإنفرتر',
+    priority: 72,
+    ifText: 'إذا وجدت أجهزة حثية أو أجهزة إلكترونية حساسة أو كان أقصى حمل ≥ 1000 W',
+    thenText: 'فأوصِ بإنفرتر موجة جيبية نقية (Pure Sine Wave)',
+    rationale: 'الموجة المعدلة قد تسبب سخونة المحركات وضوضاء واهتزازات أو تلف مزودات الطاقة الحساسة.',
+    condition: (wm) =>
+      wm.has('peakLoadW') &&
+      !wm.has('inverterWaveform') &&
+      (wm.getValue('inductiveCount') > 0 || wm.getValue('sensitiveCount') > 0 || wm.getValue('peakLoadW') >= 1000),
+    action: (wm) => ({
+      facts: [
+        { key: 'inverterWaveform', label: 'نوع موجة الإنفرتر المطلوبة', value: 'موجة جيبية نقية (Pure Sine Wave)', unit: '', category: 'الإنفرتر' }
+      ],
+      explanation: `لوجود ${wm.getValue('inductiveCount')} جهاز حثي و${wm.getValue('sensitiveCount')} جهاز حساس (أو حمل ≥ 1000 W)، يُلزم باستخدام إنفرتر موجة جيبية نقية لحماية المحركات والإلكترونيات.`
+    })
+  },
+
+  {
+    id: 'R32',
+    name: 'سماح بموجة جيبية معدلة للأحمال البسيطة',
+    category: 'الإنفرتر',
+    priority: 70,
+    ifText: 'إذا لم توجد أجهزة حثية ولا حساسة وكان أقصى حمل < 1000 W',
+    thenText: 'فيُقبل استخدام موجة جيبية معدلة مع تفضيل النقية للتوسع المستقبلي',
+    rationale: 'الأحمال المقاومية الخفيفة تعمل على الموجة المعدلة دون مشاكل تُذكر.',
+    condition: (wm) =>
+      wm.has('peakLoadW') &&
+      !wm.has('inverterWaveform') &&
+      wm.getValue('inductiveCount') === 0 &&
+      wm.getValue('sensitiveCount') === 0 &&
+      wm.getValue('peakLoadW') < 1000,
+    action: () => ({
+      facts: [
+        { key: 'inverterWaveform', label: 'نوع موجة الإنفرتر المطلوبة', value: 'موجة معدلة مقبولة (ويُفضل نقية)', unit: '', category: 'الإنفرتر' }
+      ],
+      explanation: 'جميع الأحمال بسيطة ومقاومية وأقل من 1000 W، لذا يمكن استخدام إنفرتر موجة معدلة اقتصاديًا مع بقاء الموجة النقية خيارًا أفضل.'
+    })
+  },
+
+  // ── 5. تحجيم الألواح الشمسية ومساحة السطح ومنظم الشحن ────────────────────
+  {
+    id: 'R40',
+    name: 'حساب الكفاءة الكلية لمسار الألواح الشمسية',
+    category: 'الألواح الشمسية',
+    priority: 75,
+    ifText: 'إذا توفرت كفاءة الشحن للبطارية',
+    thenText: 'فاحسب كفاءة المنظومة η_sys = كفاءة الإنفرتر (0.92) × كفاءة الشحن × معامل الفواقد البيئية (0.82)',
+    rationale: 'يأخذ معامل الفواقد في الحسبان الحرارة، الغبار، هبوط الجهد في الكوابل، وفقد عدم تطابق الألواح.',
+    condition: (wm) => wm.has('chargeEfficiency') && !wm.has('systemEfficiency'),
+    action: (wm) => {
+      const chgEff = wm.getValue('chargeEfficiency');
+      const totalEff = INVERTER_EFFICIENCY * chgEff * SYSTEM_DERATE_FACTOR;
+      return {
+        facts: [
+          { key: 'derateFactor', label: 'معامل الفواقد البيئية والكوابل', value: SYSTEM_DERATE_FACTOR, unit: 'نسبة', category: 'الألواح' },
+          { key: 'systemEfficiency', label: 'الكفاءة الكلية للمنظومة (η_sys)', value: r2(totalEff), unit: 'نسبة', category: 'الألواح' }
+        ],
+        explanation: `حُسبت الكفاءة الكلية η_sys = ${INVERTER_EFFICIENCY} × ${chgEff} × ${SYSTEM_DERATE_FACTOR} = ${r2(totalEff)} (${Math.round(totalEff * 100)}%).`
+      };
+    }
+  },
+
+  {
+    id: 'R41',
+    name: 'حساب عدد الألواح الشمسية ومساحة السطح',
+    category: 'الألواح الشمسية',
+    priority: 73,
+    ifText: 'إذا عُرفت الطاقة اليومية وساعات الشمس الفعالة والكفاءة الكلية وقدرة اللوح',
+    thenText: 'فاحسب عدد الألواح المطلوب وإنتاجها اليومي ومساحة السطح مع هامش 20% للتثبيت والممرات',
+    rationale: 'يجب تعويض كامل الطاقة اليومية خلال ساعات الذروة الشمسية الفعالة مع مراعاة جميع الفواقد.',
+    condition: (wm) =>
+      wm.has('dailyEnergyWh') &&
+      wm.has('sunHours') &&
+      wm.has('systemEfficiency') &&
+      !wm.has('panelCount'),
+    action: (wm) => {
+      const eDaily = wm.getValue('dailyEnergyWh');
+      const psh = wm.getValue('sunHours');
+      const effSys = wm.getValue('systemEfficiency');
+      const panelW = wm.getValue('panelWatts');
+
+      const requiredPvW = eDaily / (psh * effSys);
+      const panelCount = Math.max(1, Math.ceil(requiredPvW / panelW));
+      const installedPvW = panelCount * panelW;
+      const estimatedGenWh = installedPvW * psh * effSys;
+      const singlePanelArea = estimatePanelAreaM2(panelW);
+      const rawPanelArea = panelCount * singlePanelArea;
+      const requiredRoofArea = rawPanelArea * PANEL_SPACING_MARGIN;
+
+      return {
+        facts: [
+          { key: 'solarRequiredW', label: 'قدرة الألواح المطلوبة نظريًا', value: Math.round(requiredPvW), unit: 'W', category: 'الألواح' },
+          { key: 'panelCount', label: 'عدد الألواح الشمسية المطلوب', value: panelCount, unit: 'لوح', category: 'الألواح' },
+          { key: 'installedPvW', label: 'إجمالي قدرة الألواح المركّبة', value: installedPvW, unit: 'W', category: 'الألواح' },
+          { key: 'estimatedGenKwh', label: 'الإنتاج اليومي المتوقع صافيًا', value: r2(estimatedGenWh / 1000), unit: 'kWh/يوم', category: 'الألواح' },
+          { key: 'singlePanelAreaM2', label: 'المساحة التقديرية للوح الواحد', value: singlePanelArea, unit: 'م²', category: 'المساحة' },
+          { key: 'rawPanelAreaM2', label: 'مساحة الألواح الصافية', value: r1(rawPanelArea), unit: 'م²', category: 'المساحة' },
+          { key: 'requiredRoofAreaM2', label: 'مساحة السطح المطلوبة (+20% ممرات)', value: r1(requiredRoofArea), unit: 'م²', category: 'المساحة' }
+        ],
+        explanation: `يلزم قدرة شمسية ${Math.round(requiredPvW)} W = ${Math.round(eDaily)} ÷ (${psh} × ${effSys})، أي ${panelCount} لوح × ${panelW} W = ${installedPvW} W بمساحة سطح تقديرية ${r1(requiredRoofArea)} م².`
+      };
+    }
+  },
+
+  {
+    id: 'R42',
+    name: 'اختيار منظم شحن MPPT',
+    category: 'منظم الشحن',
+    priority: 68,
+    ifText: 'إذا كان جهد المنظومة ≥ 24V أو قدرة الألواح ≥ 400 W أو قدرة اللوح الواحد ≥ 350 W',
+    thenText: 'فاختر منظم شحن MPPT وحجّمه بـ I = (قدرة الألواح ÷ جهد المنظومة) × 1.25',
+    rationale: 'منظمات MPPT تتبع نقطة القدرة العظمى وتستخلص طاقة أعلى بنسبة 15–25% وتدعم ألواح الجهد العالي.',
+    condition: (wm) =>
+      wm.has('installedPvW') &&
+      wm.has('systemVoltage') &&
+      !wm.has('controllerType') &&
+      (wm.getValue('systemVoltage') >= 24 || wm.getValue('installedPvW') >= 400 || wm.getValue('panelWatts') >= 350),
+    action: (wm) => {
+      const pv = wm.getValue('installedPvW');
+      const vSys = wm.getValue('systemVoltage');
+      const reqA = (pv / vSys) * CONTROLLER_SAFETY_MARGIN;
+      const selectedA = pickStandardValue(reqA, STANDARD_CONTROLLER_AMPS);
+      const unitsNote = reqA > 120
+        ? `يُنصح بتوزيعها على ${Math.ceil(reqA / 80)} منظمات MPPT بسعة 80A بالتوازي`
+        : `منظم واحد MPPT بسعة ${selectedA}A`;
+
+      return {
+        facts: [
+          { key: 'controllerType', label: 'نوع منظم الشحن', value: 'MPPT', unit: '', category: 'منظم الشحن' },
+          { key: 'controllerMinAmps', label: 'أدنى تيار مطلوب لمنظم الشحن', value: r1(reqA), unit: 'A', category: 'منظم الشحن' },
+          { key: 'controllerAmps', label: 'سعة منظم الشحن القياسية', value: selectedA, unit: 'A', category: 'منظم الشحن' },
+          { key: 'controllerAdvice', label: 'تكوين منظم الشحن', value: unitsNote, unit: '', category: 'منظم الشحن' }
+        ],
+        explanation: `بما أن القدرة ${pv} W عند جهد ${vSys}V أو الألواح بقدرة ${wm.getValue('panelWatts')} W، يُوصى بمنظم MPPT لرفع كفاءة الاستخلاص، وتياره المطلوب ${r1(reqA)} A (القياسي: ${selectedA} A).`
+      };
+    }
+  },
+
+  {
+    id: 'R43',
+    name: 'قبول منظم شحن PWM للأنظمة الصغيرة جدًا',
+    category: 'منظم الشحن',
+    priority: 65,
+    ifText: 'إذا كان جهد المنظومة 12V وقدرة الألواح < 400 W وقدرة اللوح < 350 W',
+    thenText: 'فيُقبل منظم PWM لتوفير التكلفة مع بقاء MPPT أفضل في الكفاءة',
+    rationale: 'في الأنظمة الصغيرة جدًا بجهد 12V تكون جدوى فرق سعر MPPT محدودة.',
+    condition: (wm) =>
+      wm.has('installedPvW') &&
+      wm.has('systemVoltage') &&
+      !wm.has('controllerType') &&
+      wm.getValue('systemVoltage') === 12 &&
+      wm.getValue('installedPvW') < 400 &&
+      wm.getValue('panelWatts') < 350,
+    action: (wm) => {
+      const pv = wm.getValue('installedPvW');
+      const vSys = wm.getValue('systemVoltage');
+      const reqA = (pv / vSys) * CONTROLLER_SAFETY_MARGIN;
+      const selectedA = pickStandardValue(reqA, STANDARD_CONTROLLER_AMPS);
+      return {
+        facts: [
+          { key: 'controllerType', label: 'نوع منظم الشحن', value: 'PWM', unit: '', category: 'منظم الشحن' },
+          { key: 'controllerMinAmps', label: 'أدنى تيار مطلوب لمنظم الشحن', value: r1(reqA), unit: 'A', category: 'منظم الشحن' },
+          { key: 'controllerAmps', label: 'سعة منظم الشحن القياسية', value: selectedA, unit: 'A', category: 'منظم الشحن' },
+          { key: 'controllerAdvice', label: 'تكوين منظم الشحن', value: `منظم PWM بسعة ${selectedA}A (أو ترقية لـ MPPT)`, unit: '', category: 'منظم الشحن' }
+        ],
+        explanation: `النظام صغير جدًا (${pv} W عند 12V) لذا يكفي منظم PWM بسعة ${selectedA} A اقتصاديًا.`
+      };
+    }
+  },
+
+  // ── 6. حساب التيار المستمر والتكلفة والميزانية ────────────────────────────
+  {
+    id: 'R50',
+    name: 'حساب أقصى تيار مستمر في جانب البطارية',
+    category: 'السلامة الكهربائية',
+    priority: 62,
+    ifText: 'إذا عُرف أقصى حمل متزامن وجهد المنظومة',
+    thenText: 'فاحسب التيار المستمر I_DC = P_peak ÷ (η_inv × V_sys)',
+    rationale: 'معرفة التيار المستمر ضرورية لاختيار مقطع الكابل والفيوز والقاطع DC الصحيح.',
+    condition: (wm) => wm.has('peakLoadW') && wm.has('systemVoltage') && !wm.has('maxDcCurrentA'),
+    action: (wm) => {
+      const peak = wm.getValue('peakLoadW');
+      const vSys = wm.getValue('systemVoltage');
+      const iDc = peak / (INVERTER_EFFICIENCY * vSys);
+      return {
+        facts: [
+          { key: 'maxDcCurrentA', label: 'أقصى تيار مستمر عند البطارية', value: r1(iDc), unit: 'A DC', category: 'السلامة' }
+        ],
+        explanation: `التيار المستمر المتوقع عند أقصى حمل متزامن هو ${r1(iDc)} A عند جهد ${vSys}V.`
+      };
+    }
+  },
+
+  {
+    id: 'R51',
+    name: 'تقدير التكلفة الكلية للمنظومة (USD)',
+    category: 'الميزانية',
+    priority: 60,
+    ifText: 'إذا اكتمل تحجيم الألواح والإنفرتر والبطاريات ومنظم الشحن',
+    thenText: 'فاحسب الميزانية التقديرية موزعة على الألواح والبطاريات والإنفرتر والمنظم وملحقات التركيب (18%)',
+    rationale: 'التقدير الأولي يساعد المستخدم على مقارنة الخيارات (مثل ليثيوم مقابل رصاص) والتخطيط المالي.',
+    condition: (wm) =>
+      wm.has('installedPvW') &&
+      wm.has('batteryActualKwh') &&
+      wm.has('inverterSizeW') &&
+      wm.has('controllerAmps') &&
+      !wm.has('estimatedCostUsd'),
+    action: (wm) => {
+      const pvW = wm.getValue('installedPvW');
+      const battKwh = wm.getValue('batteryActualKwh');
+      const costPerKwh = wm.getValue('batteryCostPerKwh');
+      const invW = wm.getValue('inverterSizeW');
+      const ccType = wm.getValue('controllerType');
+      const ccA = wm.getValue('controllerAmps');
+
+      const panelsCost = Math.round(pvW * 0.28);
+      const batteriesCost = Math.round(battKwh * costPerKwh);
+      const inverterCost = Math.round(90 + invW * 0.14);
+      const controllerCost = ccType === 'MPPT'
+        ? Math.max(65, Math.round(ccA * 2.2))
+        : Math.max(25, Math.round(ccA * 0.9));
+      const hardwareSubtotal = panelsCost + batteriesCost + inverterCost + controllerCost;
+      const bosCost = Math.round(hardwareSubtotal * BOS_PERCENTAGE);
+      const totalCost = hardwareSubtotal + bosCost;
+
+      const bType = wm.getValue('batteryType');
+      const tenYearCost = bType === 'lead_acid'
+        ? totalCost + Math.round(batteriesCost * 2) // تقدير استبدال مرتين خلال ~10 سنوات
+        : totalCost;
+
+      return {
+        facts: [
+          { key: 'costPanelsUsd', label: 'تكلفة الألواح التقديرية', value: panelsCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costBatteriesUsd', label: 'تكلفة البطاريات التقديرية', value: batteriesCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costInverterUsd', label: 'تكلفة الإنفرتر التقديرية', value: inverterCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costControllerUsd', label: 'تكلفة منظم الشحن التقديرية', value: controllerCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costBosUsd', label: 'الكوابل والقواعد والقواطع والتركيب (18%)', value: bosCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'estimatedCostUsd', label: 'إجمالي الميزانية التقديرية', value: totalCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'estimated10YrCostUsd', label: 'التكلفة التقديرية على مدى 10 سنوات', value: tenYearCost, unit: 'USD', category: 'الميزانية' }
+        ],
+        explanation: `إجمالي التكلفة التقديرية ${totalCost} USD (الألواح: $${panelsCost}، البطاريات: $${batteriesCost}، الإنفرتر: $${inverterCost}، المنظم: $${controllerCost}، التركيب والملحقات: $${bosCost}).`
+      };
+    }
+  },
+
+  // ── 7. تحذيرات السلامة والمساحة والميزانية والتوصيات ───────────────────────
+  {
+    id: 'R60',
+    name: 'تحذير تيار مستمر مرتفع جدًا (DC)',
+    category: 'تحذيرات السلامة',
+    priority: 55,
+    ifText: 'إذا كان أقصى تيار مستمر I_DC > 100 A',
+    thenText: 'فأصدر تحذير سلامة بضرورة استخدام كوابل سميكة وقواطع DC مناسبة أو رفع جهد المنظومة',
+    rationale: 'التيارات فوق 100A تولد حرارة عالية وفقدًا نحاسيًا ومخاطر قوس كهربائي إن لم تُحمَ بشكل صحيح.',
+    condition: (wm) => wm.has('maxDcCurrentA') && wm.getValue('maxDcCurrentA') > 100,
+    action: (wm) => ({
+      warnings: [
+        {
+          severity: 'high',
+          code: 'HIGH_DC_CURRENT',
+          title: 'تيار مستمر مرتفع عند البطارية',
+          message: `التيار المستمر يبلغ ${wm.getValue('maxDcCurrentA')} A عند جهد ${wm.getValue('systemVoltage')}V. يجب استخدام كوابل نحاسية سميكة وقواطع/فيوزات DC قريبة من البطارية وتفادي طول الكابل.`
+        }
+      ],
+      explanation: `تجاوز التيار المستمر عتبة الأمان 100A (${wm.getValue('maxDcCurrentA')} A)، ما استوجب إصدار تحذير سلامة للأسلاك والحماية.`
+    })
+  },
+
+  {
+    id: 'R61',
+    name: 'تحذير أحمال حثية ثقيلة (مكيف / مضخة)',
+    category: 'تحذيرات السلامة',
+    priority: 52,
+    ifText: 'إذا وجدت أحمال حثية بقدرة ≥ 400 W للجهاز الواحد',
+    thenText: 'فأصدر تنبيهًا لتجنب تشغيلها معًا في وقت واحد وإعطاء الإنفرتر هامش حماية',
+    rationale: 'تزامن إقلاع أكثر من محرك أو ضاغط قد يتجاوز قدرة الإقلاع اللحظية للإنفرتر ويوقف المنظومة.',
+    condition: (wm) => wm.has('heavyInductiveAppliances') && wm.getValue('heavyInductiveAppliances').length > 0,
+    action: (wm) => {
+      const list = wm.getValue('heavyInductiveAppliances').join('، ');
+      return {
+        warnings: [
+          {
+            severity: 'medium',
+            code: 'HEAVY_INDUCTIVE',
+            title: 'أحمال حثية ذات تيار إقلاع مرتفع',
+            message: `الأجهزة (${list}) تتطلب تيار إقلاع مرتفعًا. يُنصح بعدم تشغيلها في اللحظة نفسها والنظر في جهاز تشغيل تدريجي (Soft Starter) أو مكيف إنفرتر.`
+          }
+        ],
+        explanation: `رُصدت أحمال حثية ثقيلة (${list}) تتطلب إدارة التزامن وحماية الإنفرتر.`
+      };
+    }
+  },
+
+  {
+    id: 'R62',
+    name: 'تحذير عدم كفاية مساحة السطح',
+    category: 'تحذيرات المساحة',
+    priority: 50,
+    ifText: 'إذا أدخل المستخدم مساحة سطح متاحة وكانت أقل من المساحة المطلوبة للألواح',
+    thenText: 'فأصدر تحذيرًا واقترح ألواحًا ذات كفاءة وقدرة أعلى أو تقليل الاستهلاك',
+    rationale: 'تركيب الألواح بمساحة غير كافية يؤدي لتظليل متبادل وضعف التهوية وصعوبة الصيانة.',
+    condition: (wm) =>
+      wm.has('availableRoofArea') &&
+      wm.getValue('availableRoofArea') > 0 &&
+      wm.has('requiredRoofAreaM2') &&
+      wm.getValue('requiredRoofAreaM2') > wm.getValue('availableRoofArea'),
+    action: (wm) => {
+      const req = wm.getValue('requiredRoofAreaM2');
+      const avail = wm.getValue('availableRoofArea');
+      const deficit = r1(req - avail);
+      return {
+        warnings: [
+          {
+            severity: 'high',
+            code: 'ROOF_AREA_LIMIT',
+            title: 'مساحة السطح المتاحة غير كافية',
+            message: `تحتاج المنظومة إلى نحو ${req} م² بينما المساحة المتاحة ${avail} م² (عجز ${deficit} م²). يُوصى بألواح أعلى قدرة/كفاءة (مثل 600–650W) أو خفض الاستهلاك اليومي.`
+          }
+        ],
+        explanation: `المساحة المطلوبة (${req} م²) تتجاوز المتاحة (${avail} م²) بمقدار ${deficit} م².`
+      };
+    }
+  },
+
+  {
+    id: 'R63',
+    name: 'تنبيه ضيق هامش مساحة السطح',
+    category: 'تحذيرات المساحة',
+    priority: 49,
+    ifText: 'إذا كانت مساحة السطح المطلوبة بين 85% و100% من المساحة المتاحة',
+    thenText: 'فأصدر تنبيهًا بأن المساحة تكفي بصعوبة ويجب فحص التظليل والممرات ميدانيًا',
+    rationale: 'أي خزانات مياه أو أطباق أو عوائق على السطح قد تقلص المساحة الفعلية الصالحة للتركيب.',
+    condition: (wm) =>
+      wm.has('availableRoofArea') &&
+      wm.getValue('availableRoofArea') > 0 &&
+      wm.has('requiredRoofAreaM2') &&
+      wm.getValue('requiredRoofAreaM2') <= wm.getValue('availableRoofArea') &&
+      wm.getValue('requiredRoofAreaM2') >= wm.getValue('availableRoofArea') * 0.85,
+    action: (wm) => ({
+      warnings: [
+        {
+          severity: 'low',
+          code: 'ROOF_AREA_TIGHT',
+          title: 'مساحة السطح شبه ممتلئة',
+          message: `الألواح ستشغل ${wm.getValue('requiredRoofAreaM2')} م² من أصل ${wm.getValue('availableRoofArea')} م². تحقق من عدم وجود تظليل أو عوائق مع إبقاء ممر صيانة.`
+        }
+      ],
+      explanation: `نسبة استغلال السطح تتجاوز 85% لذا وُضع تنبيه لمراجعة التظليل.`
+    })
+  },
+
+  {
+    id: 'R64',
+    name: 'تحذير تجاوز الميزانية المحددة',
+    category: 'الميزانية',
+    priority: 48,
+    ifText: 'إذا حدّد المستخدم سقف ميزانية وكانت التكلفة التقديرية أعلى منه',
+    thenText: 'فأصدر تحذيرًا ماليًا مع خيارات عملية لتخفيض التكلفة الأولية',
+    rationale: 'من واجب النظام الخبير التنبيه عند تعارض التصميم الهندسي مع القيد المالي للمستخدم.',
+    condition: (wm) =>
+      wm.has('budgetLimitUsd') &&
+      wm.getValue('budgetLimitUsd') > 0 &&
+      wm.has('estimatedCostUsd') &&
+      wm.getValue('estimatedCostUsd') > wm.getValue('budgetLimitUsd'),
+    action: (wm) => {
+      const est = wm.getValue('estimatedCostUsd');
+      const limit = wm.getValue('budgetLimitUsd');
+      const diff = est - limit;
+      return {
+        warnings: [
+          {
+            severity: 'high',
+            code: 'BUDGET_EXCEEDED',
+            title: 'التكلفة التقديرية تتجاوز الميزانية',
+            message: `التكلفة التقديرية ($${est}) أعلى من سقف الميزانية ($${limit}) بمقدار $${diff}. يمكنك تقليل أيام الاحتياط، أو ترشيد ساعات الأحمال الثقيلة، أو مقارنة خيار الرصاص كبديل أولي.`
+          }
+        ],
+        explanation: `تجاوزت التكلفة التقديرية ($${est}) الميزانية المحددة ($${limit}) بمقدار $${diff}.`
+      };
+    }
+  },
+
+  {
+    id: 'R65',
+    name: 'تنبيه ارتفاع تكلفة أيام الاحتياط الطويلة',
+    category: 'الميزانية',
+    priority: 46,
+    ifText: 'إذا كانت أيام الاحتياط ≥ 2 يوم',
+    thenText: 'فأصدر تنبيهًا بأن البطاريات ستمثل الجزء الأكبر من الميزانية ويمكن خفضها عند توفر شمس مستقرة',
+    rationale: 'كل يوم احتياط إضافي يضاعف سعة البطاريات وتكلفتها الأولية تقريبًا.',
+    condition: (wm) => wm.has('autonomyDays') && wm.getValue('autonomyDays') >= 2,
+    action: (wm) => ({
+      warnings: [
+        {
+          severity: 'medium',
+          code: 'HIGH_AUTONOMY_COST',
+          title: 'أيام احتياط مرتفعة تؤثر على التكلفة',
+          message: `اختيار ${wm.getValue('autonomyDays')} يوم احتياط يضاعف حجم البطاريات وتكلفتها. في المناطق المشمسة (PSH ≥ 5) يكفي غالبًا 1 إلى 1.5 يوم مع إدارة الأحمال.`
+        }
+      ],
+      explanation: `لأن أيام الاحتياط (${wm.getValue('autonomyDays')}) ≥ 2، أُصدر تنبيه بالتأثير المباشر على تكلفة بنك البطاريات.`
+    })
+  },
+
+  {
+    id: 'R66',
+    name: 'تنبيه انخفاض ساعات الشمس الفعالة',
+    category: 'الألواح الشمسية',
+    priority: 45,
+    ifText: 'إذا كانت ساعات الشمس الفعالة < 4.5 ساعة/يوم',
+    thenText: 'فأوصِ بضبط زاوية الميل الموسمية واستخدام منظم MPPT لتعويض ضعف الإشعاع',
+    rationale: 'انخفاض PSH يزيد عدد الألواح المطلوب ويقلل هامش الشحن الكامل خلال اليوم.',
+    condition: (wm) => wm.has('sunHours') && wm.getValue('sunHours') < 4.5,
+    action: (wm) => ({
+      warnings: [
+        {
+          severity: 'medium',
+          code: 'LOW_PSH',
+          title: 'ساعات شمس فعالة منخفضة نسبيًا',
+          message: `قيمة ساعات الشمس (${wm.getValue('sunHours')} ساعة/يوم) أقل من 4.5 ساعة. يُنصح بتنظيف الألواح دوريًا وضبط زاوية الميل وتجنب أي تظليل جزئي.`
+        }
+      ],
+      explanation: `رُصد انخفاض ساعات الشمس (${wm.getValue('sunHours')} < 4.5) مما رفع الحاجة لتعويض الفواقد.`
+    })
+  },
+
+  {
+    id: 'R67',
+    name: 'توصية الأفضلية بعيدة المدى لليثيوم',
+    category: 'الميزانية',
+    priority: 40,
+    ifText: 'إذا اختار المستخدم بطارية رصاص حمضي وتجاوزت الطاقة اليومية 3 kWh',
+    thenText: 'فأوصِ بمقارنة التكلفة الكلية على مدى 10 سنوات مع بطارية الليثيوم LiFePO4',
+    rationale: 'رغم انخفاض سعر الشراء الأولي للرصاص، فإن استبداله مرتين أو ثلاث مرات قد يجعله أعلى تكلفة على المدى الطويل.',
+    condition: (wm) =>
+      wm.getValue('batteryType') === 'lead_acid' &&
+      wm.has('dailyEnergyKwh') &&
+      wm.getValue('dailyEnergyKwh') > 3,
+    action: (wm) => ({
+      recommendations: [
+        `للاستهلاك المرتفع (${wm.getValue('dailyEnergyKwh')} kWh/يوم)، فكّر في بطارية LiFePO4؛ فعمرها أطول وتكلفتها التراكمية خلال 10 سنوات قد تكون أقل من استبدال بطاريات الرصاص.`
+      ],
+      explanation: `الطاقة اليومية (${wm.getValue('dailyEnergyKwh')} kWh) أعلى من 3 kWh مع استخدام بطارية رصاص حمضي، فاقترح النظام مقارنة الليثيوم على المدى الطويل.`
+    })
+  },
+
+  {
+    id: 'R68',
+    name: 'توصية سلامة الحماية والتأريض الأساسية',
+    category: 'تحذيرات السلامة',
+    priority: 20,
+    ifText: 'إذا اكتمل تحجيم الألواح والبطاريات والإنفرتر',
+    thenText: 'فأضف إرشادات السلامة الكهربائية الأساسية (قاطع DC، قاطع AC، تأريض، مانع صواعق SPD)',
+    rationale: 'أي منظومة شمسية منزلية تتطلب منظومة حماية وتأريض كاملة لحماية الأرواح والأجهزة.',
+    condition: (wm) => wm.has('panelCount') && wm.has('batteryActualKwh') && wm.has('inverterSizeW'),
+    action: () => ({
+      recommendations: [
+        'اركب قواطع DC منفصلة للألواح والبطارية، وقاطع AC مع حماية تسرب أرضي (RCD) عند خرج الإنفرتر.',
+        'أضف مانعات صواعق (SPD) وتأريضًا قياسيًا لإطارات الألواح والإنفرتر، واستعن بفني كهربائي مؤهل للتنفيذ.'
+      ],
+      explanation: 'اكتمل التصميم الهندسي للمكونات الأساسية، فأضيفت توصيات السلامة القياسية الإلزامية قبل التركيب.'
+    })
+  }
+];
+
+
+/**
+ * محرك الاستدلال الأمامي (Forward-Chaining Inference Engine)
+ * + ذاكرة العمل (Working Memory)
+ * + وحدة التفسير (Explanation Facility: Why / How & Execution Trace)
+ */
+
+/**
+ * ذاكرة العمل (Working Memory): تخزّن الحقائق الأولية والمستنتَجة مع مصدر كل حقيقة.
+ */
+class WorkingMemory {
+  constructor() {
+    /** @type {Map<string, {key: string, label: string, value: any, unit: string, category: string, source: string, step: number}>} */
+    this.facts = new Map();
+  }
+
+  set(key, { label, value, unit = '', category = 'عام', source = 'إدخال المستخدم', step = 0 }) {
+    this.facts.set(key, { key, label, value, unit, category, source, step });
+  }
+
+  has(key) {
+    return this.facts.has(key);
+  }
+
+  get(key) {
+    return this.facts.get(key);
+  }
+
+  getValue(key) {
+    const entry = this.facts.get(key);
+    return entry ? entry.value : undefined;
+  }
+
+  toArray() {
+    return Array.from(this.facts.values());
+  }
+
+  toPlainObject() {
+    const obj = {};
+    for (const [k, v] of this.facts.entries()) {
+      obj[k] = v.value;
+    }
+    return obj;
+  }
+}
+
+/**
+ * التحقق من صحة المدخلات وتطبيعها لمنع القيم السالبة أو الفارغة أو غير الرقمية.
+ */
+function validateAndNormalizeInput(rawInput) {
+  const errors = [];
+  if (!rawInput || typeof rawInput !== 'object') {
+    return { valid: false, errors: ['لم يتم تمرير بيانات مدخلات صالحة.'], normalized: null };
+  }
+
+  const appliances = Array.isArray(rawInput.appliances) ? rawInput.appliances : [];
+  const cleanAppliances = [];
+
+  appliances.forEach((item, idx) => {
+    const name = String(item?.name || `جهاز ${idx + 1}`).trim();
+    const count = Number(item?.count);
+    const watts = Number(item?.watts);
+    const hours = Number(item?.hours);
+    const surgeFactor = item?.inductive ? (Number(item?.surgeFactor) > 1 ? Number(item.surgeFactor) : 3.0) : 1.0;
+
+    if (!Number.isFinite(count) || count <= 0) {
+      errors.push(`عدد الجهاز «${name}» يجب أن يكون أكبر من صفر.`);
+      return;
+    }
+    if (!Number.isFinite(watts) || watts <= 0) {
+      errors.push(`قدرة الجهاز «${name}» يجب أن تكون أكبر من صفر.`);
+      return;
+    }
+    if (!Number.isFinite(hours) || hours < 0 || hours > 24) {
+      errors.push(`ساعات تشغيل الجهاز «${name}» يجب أن تكون بين 0 و24 ساعة.`);
+      return;
+    }
+
+    cleanAppliances.push({
+      name,
+      count: Math.round(count),
+      watts,
+      hours,
+      inductive: Boolean(item?.inductive),
+      surgeFactor,
+      sensitive: Boolean(item?.sensitive)
+    });
+  });
+
+  if (cleanAppliances.length === 0) {
+    errors.push('يجب إدخال جهاز منزلي واحد على الأقل ببيانات صالحة.');
+  }
+
+  const sunHours = Number(rawInput.sunHours);
+  if (!Number.isFinite(sunHours) || sunHours < 1 || sunHours > 12) {
+    errors.push('ساعات الشمس الفعالة يجب أن تكون بين 1 و12 ساعة يوميًا.');
+  }
+
+  const autonomyDays = Number(rawInput.autonomyDays);
+  if (!Number.isFinite(autonomyDays) || autonomyDays < 0.25 || autonomyDays > 7) {
+    errors.push('أيام الاحتياط يجب أن تكون بين 0.25 و7 أيام.');
+  }
+
+  const batteryType = rawInput.batteryType === 'lead_acid' ? 'lead_acid' : rawInput.batteryType === 'lithium' ? 'lithium' : null;
+  if (!batteryType) {
+    errors.push('نوع البطارية يجب أن يكون lithium أو lead_acid.');
+  }
+
+  const panelWatts = Number(rawInput.panelWatts);
+  if (!Number.isFinite(panelWatts) || panelWatts < 50 || panelWatts > 1000) {
+    errors.push('قدرة اللوح الشمسي يجب أن تكون بين 50 و1000 واط.');
+  }
+
+  const simultaneityFactor = rawInput.simultaneityFactor === undefined || rawInput.simultaneityFactor === ''
+    ? 0.85
+    : Number(rawInput.simultaneityFactor);
+  if (!Number.isFinite(simultaneityFactor) || simultaneityFactor < 0.3 || simultaneityFactor > 1.0) {
+    errors.push('معامل التزامن يجب أن يكون بين 0.3 و1.0.');
+  }
+
+  const availableRoofArea = rawInput.availableRoofArea === undefined || rawInput.availableRoofArea === '' || rawInput.availableRoofArea === null
+    ? 0
+    : Number(rawInput.availableRoofArea);
+  if (!Number.isFinite(availableRoofArea) || availableRoofArea < 0) {
+    errors.push('مساحة السطح المتاحة لا يمكن أن تكون سالبة.');
+  }
+
+  const budgetLimitUsd = rawInput.budgetLimitUsd === undefined || rawInput.budgetLimitUsd === '' || rawInput.budgetLimitUsd === null
+    ? 0
+    : Number(rawInput.budgetLimitUsd);
+  if (!Number.isFinite(budgetLimitUsd) || budgetLimitUsd < 0) {
+    errors.push('سقف الميزانية لا يمكن أن يكون سالبًا.');
+  }
+
+  if (errors.length > 0) {
+    return { valid: false, errors, normalized: null };
+  }
+
+  return {
+    valid: true,
+    errors: [],
+    normalized: {
+      appliances: cleanAppliances,
+      sunHours,
+      autonomyDays,
+      batteryType,
+      panelWatts,
+      simultaneityFactor,
+      availableRoofArea,
+      budgetLimitUsd
+    }
+  };
+}
+
+/**
+ * تشغيل النظام الخبير عبر الاستدلال الأمامي (Match → Conflict Resolution → Act) حتى نقطة الثبات (Fixpoint).
+ */
+function runExpertSystem(rawInput, rules = KNOWLEDGE_BASE_RULES) {
+  const validation = validateAndNormalizeInput(rawInput);
+  if (!validation.valid) {
+    throw new Error(`مدخلات غير صالحة: ${validation.errors.join(' | ')}`);
+  }
+
+  const input = validation.normalized;
+  const wm = new WorkingMemory();
+
+  // تهيئة ذاكرة العمل بالحقائق الأولية (Initial Facts)
+  wm.set('appliances', {
+    label: 'قائمة الأجهزة المنزلية',
+    value: input.appliances,
+    unit: 'بنود',
+    category: 'مدخلات المستخدم',
+    source: 'إدخال المستخدم',
+    step: 0
+  });
+  wm.set('sunHours', {
+    label: 'ساعات الشمس الفعالة (PSH)',
+    value: input.sunHours,
+    unit: 'ساعة/يوم',
+    category: 'مدخلات المستخدم',
+    source: 'إدخال المستخدم',
+    step: 0
+  });
+  wm.set('autonomyDays', {
+    label: 'أيام الاحتياط المطلوبة',
+    value: input.autonomyDays,
+    unit: 'يوم',
+    category: 'مدخلات المستخدم',
+    source: 'إدخال المستخدم',
+    step: 0
+  });
+  wm.set('batteryType', {
+    label: 'نوع البطارية المطلوب',
+    value: input.batteryType,
+    unit: '',
+    category: 'مدخلات المستخدم',
+    source: 'إدخال المستخدم',
+    step: 0
+  });
+  wm.set('panelWatts', {
+    label: 'قدرة اللوح الشمسي الواحد',
+    value: input.panelWatts,
+    unit: 'W',
+    category: 'مدخلات المستخدم',
+    source: 'إدخال المستخدم',
+    step: 0
+  });
+  wm.set('simultaneityFactor', {
+    label: 'معامل التزامن للأحمال',
+    value: input.simultaneityFactor,
+    unit: 'نسبة',
+    category: 'مدخلات المستخدم',
+    source: 'إدخال المستخدم',
+    step: 0
+  });
+  if (input.availableRoofArea > 0) {
+    wm.set('availableRoofArea', {
+      label: 'مساحة السطح المتاحة',
+      value: input.availableRoofArea,
+      unit: 'م²',
+      category: 'مدخلات المستخدم',
+      source: 'إدخال المستخدم',
+      step: 0
+    });
+  }
+  if (input.budgetLimitUsd > 0) {
+    wm.set('budgetLimitUsd', {
+      label: 'سقف الميزانية المحدد',
+      value: input.budgetLimitUsd,
+      unit: 'USD',
+      category: 'مدخلات المستخدم',
+      source: 'إدخال المستخدم',
+      step: 0
+    });
+  }
+
+  const firedRuleIds = new Set();
+  const trace = [];
+  const warnings = [];
+  const recommendations = [];
+  const maxIterations = 50;
+
+  let step = 0;
+  let reachedFixpoint = false;
+
+  while (step < maxIterations) {
+    // 1. مرحلة المطابقة (Match): جمع جميع القواعد المنطبقة التي لم تشتعل بعد (Refractoriness)
+    const agenda = rules.filter((rule) => {
+      if (firedRuleIds.has(rule.id)) return false;
+      return Boolean(rule.condition(wm));
+    });
+
+    if (agenda.length === 0) {
+      reachedFixpoint = true;
+      break;
+    }
+
+    // 2. مرحلة حل التعارض (Conflict Resolution): الأولوية الأعلى (Salience) ثم الترتيب الأبجدي للمعرف
+    agenda.sort((a, b) => {
+      if (b.priority !== a.priority) return b.priority - a.priority;
+      return a.id.localeCompare(b.id);
+    });
+
+    const selectedRule = agenda[0];
+    step += 1;
+    firedRuleIds.add(selectedRule.id);
+
+    // 3. مرحلة التنفيذ (Act): تنفيذ استنتاج القاعدة وتحديث ذاكرة العمل
+    const result = selectedRule.action(wm) || {};
+    const addedFacts = [];
+
+    if (Array.isArray(result.facts)) {
+      for (const f of result.facts) {
+        wm.set(f.key, {
+          label: f.label,
+          value: f.value,
+          unit: f.unit || '',
+          category: f.category || selectedRule.category,
+          source: selectedRule.id,
+          step
+        });
+        addedFacts.push({
+          key: f.key,
+          label: f.label,
+          value: f.value,
+          unit: f.unit || ''
+        });
+      }
+    }
+
+    if (Array.isArray(result.warnings)) {
+      for (const w of result.warnings) {
+        warnings.push({ ...w, ruleId: selectedRule.id, step });
+      }
+    }
+
+    if (Array.isArray(result.recommendations)) {
+      for (const r of result.recommendations) {
+        recommendations.push({ text: r, ruleId: selectedRule.id, step });
+      }
+    }
+
+    trace.push({
+      step,
+      ruleId: selectedRule.id,
+      ruleName: selectedRule.name,
+      category: selectedRule.category,
+      priority: selectedRule.priority,
+      ifText: selectedRule.ifText,
+      thenText: selectedRule.thenText,
+      rationale: selectedRule.rationale,
+      agendaSize: agenda.length,
+      agendaCandidates: agenda.map((r) => `${r.id} (${r.priority})`),
+      addedFacts,
+      warningsAdded: (result.warnings || []).map((w) => w.title),
+      recommendationsAdded: result.recommendations || [],
+      explanation: result.explanation || selectedRule.thenText
+    });
+  }
+
+  // بناء خريطة التفسير "كيف وصلنا لهذه النتيجة؟" (How Explanation Facility)
+  const howKeys = [
+    'dailyEnergyKwh',
+    'peakLoadW',
+    'peakSurgeW',
+    'systemVoltage',
+    'inverterSizeW',
+    'inverterWaveform',
+    'batteryActualKwh',
+    'batteryActualAh',
+    'panelCount',
+    'requiredRoofAreaM2',
+    'controllerType',
+    'controllerAmps',
+    'estimatedCostUsd'
+  ];
+
+  const howMap = {};
+  for (const key of howKeys) {
+    const fact = wm.get(key);
+    if (!fact) continue;
+    const ruleTrace = trace.find((t) => t.ruleId === fact.source);
+    howMap[key] = {
+      key,
+      label: fact.label,
+      value: fact.value,
+      unit: fact.unit,
+      derivedByRule: fact.source,
+      step: fact.step,
+      ruleName: ruleTrace ? ruleTrace.ruleName : 'إدخال المستخدم',
+      ifText: ruleTrace ? ruleTrace.ifText : '',
+      explanation: ruleTrace ? ruleTrace.explanation : '',
+      rationale: ruleTrace ? ruleTrace.rationale : ''
+    };
+  }
+
+  const unfiredRules = rules
+    .filter((r) => !firedRuleIds.has(r.id))
+    .map((r) => ({
+      id: r.id,
+      name: r.name,
+      category: r.category,
+      priority: r.priority,
+      ifText: r.ifText,
+      thenText: r.thenText,
+      rationale: r.rationale
+    }));
+
+  const factsObj = wm.toPlainObject();
+
+  return {
+    meta: {
+      engine: 'Forward-Chaining Inference Engine (Match → Conflict Resolution → Act)',
+      conflictResolution: 'Priority (Salience) + Rule ID + Refractoriness',
+      totalRules: rules.length,
+      firedCount: trace.length,
+      unfiredCount: unfiredRules.length,
+      iterations: step,
+      reachedFixpoint
+    },
+    input,
+    summary: {
+      dailyEnergyWh: factsObj.dailyEnergyWh,
+      dailyEnergyKwh: factsObj.dailyEnergyKwh,
+      connectedLoadW: factsObj.connectedLoadW,
+      peakLoadW: factsObj.peakLoadW,
+      peakSurgeW: factsObj.peakSurgeW,
+      surgeMarginAddedW: factsObj.surgeMarginAddedW,
+      loadClass: factsObj.loadClass,
+      loadClassLabel: factsObj.loadClassLabel,
+      systemVoltage: factsObj.systemVoltage,
+      voltageReason: factsObj.voltageReason,
+      inverterSizeW: factsObj.inverterSizeW,
+      inverterSurgeRatingW: factsObj.inverterSurgeRatingW,
+      inverterWaveform: factsObj.inverterWaveform,
+      inverterSizingDriver: factsObj.inverterSizingDriver,
+      batteryType: factsObj.batteryType,
+      batteryLabel: factsObj.batteryLabel,
+      batteryDod: factsObj.batteryDod,
+      batteryEfficiency: factsObj.batteryEfficiency,
+      batteryWhRequired: factsObj.batteryWhRequired,
+      batteryKwhRequired: factsObj.batteryKwhRequired,
+      batteryAhRequired: factsObj.batteryAhRequired,
+      batteryActualAh: factsObj.batteryActualAh,
+      batteryActualKwh: factsObj.batteryActualKwh,
+      batteryUsableKwh: factsObj.batteryUsableKwh,
+      batteryTotalUnits: factsObj.batteryTotalUnits,
+      batteryConfigText: factsObj.batteryConfigText,
+      systemEfficiency: factsObj.systemEfficiency,
+      solarRequiredW: factsObj.solarRequiredW,
+      panelWatts: factsObj.panelWatts,
+      panelCount: factsObj.panelCount,
+      installedPvW: factsObj.installedPvW,
+      estimatedGenKwh: factsObj.estimatedGenKwh,
+      requiredRoofAreaM2: factsObj.requiredRoofAreaM2,
+      rawPanelAreaM2: factsObj.rawPanelAreaM2,
+      controllerType: factsObj.controllerType,
+      controllerMinAmps: factsObj.controllerMinAmps,
+      controllerAmps: factsObj.controllerAmps,
+      controllerAdvice: factsObj.controllerAdvice,
+      maxDcCurrentA: factsObj.maxDcCurrentA,
+      costBreakdown: {
+        panels: factsObj.costPanelsUsd,
+        batteries: factsObj.costBatteriesUsd,
+        inverter: factsObj.costInverterUsd,
+        controller: factsObj.costControllerUsd,
+        bos: factsObj.costBosUsd
+      },
+      estimatedCostUsd: factsObj.estimatedCostUsd,
+      estimated10YrCostUsd: factsObj.estimated10YrCostUsd
+    },
+    warnings,
+    recommendations,
+    workingMemory: wm.toArray(),
+    trace,
+    howMap,
+    rulesStatus: rules.map((r) => {
+      const firedEntry = trace.find((t) => t.ruleId === r.id);
+      return {
+        id: r.id,
+        name: r.name,
+        category: r.category,
+        priority: r.priority,
+        ifText: r.ifText,
+        thenText: r.thenText,
+        rationale: r.rationale,
+        fired: Boolean(firedEntry),
+        firedStep: firedEntry ? firedEntry.step : null,
+        explanation: firedEntry ? firedEntry.explanation : null
+      };
+    }),
+    unfiredRules
+  };
+}
+
+/**
+ * مقارنة مباشرة باستخدام نفس المحرك الخبير بين بطارية الليثيوم والرصاص الحمضي.
+ */
+function compareBatteryTechnologies(rawInput) {
+  const lithiumResult = runExpertSystem({ ...rawInput, batteryType: 'lithium' });
+  const leadAcidResult = runExpertSystem({ ...rawInput, batteryType: 'lead_acid' });
+  return {
+    lithium: lithiumResult,
+    lead_acid: leadAcidResult
+  };
+}
+
+
+/**
+ * قاعدة معرفة «اسأل الخبير» (Q&A Knowledge Base) + محرك بحث عربي ذكي بالكلمات المفتاحية والمرادفات.
+ * تغطي: الألواح الشمسية، البطاريات، الإنفرتر، منظم الشحن، الأسلاك، الحمايات والتأريض،
+ * الصيانة الدورية، الأعطال الشائعة، والسلامة الكهربائية.
+ *
+ * مبدأ الأمانة المعرفية: إذا لم يحقق السؤال عتبة الثقة المطلوبة داخل قاعدة المعرفة،
+ * يصرّح النظام بأنه لا يعرف الإجابة ولا يختلق معلومة، ويقترح أقرب المواضيع والأسئلة.
+ */
+const QA_CATEGORIES = [
+  'الألواح الشمسية',
+  'البطاريات',
+  'الإنفرتر',
+  'منظم الشحن',
+  'الأسلاك والكوابل',
+  'الحمايات والتأريض',
+  'الصيانة الدورية',
+  'الأعطال الشائعة',
+  'السلامة الكهربائية'
+];
+
+/**
+ * قاموس مرادفات ثنائي الاتجاه (عربي/مصطلحات شائعة/إنجليزية مختصرة) لتحسين استرجاع الأسئلة.
+ */
+const SYNONYM_GROUPS = [
+  ['لوح', 'الواح', 'خليه', 'خلايا', 'شمسيه', 'شمسي', 'بنل', 'panel', 'panels', 'pv', 'سولار'],
+  ['بطاريه', 'بطاريات', 'مدخره', 'مركم', 'battery', 'batteries', 'تخزين'],
+  ['ليثيوم', 'lifepo4', 'لثيم', 'فوسفات', 'lfp'],
+  ['رصاص', 'حمضي', 'حمض', 'جل', 'gel', 'agm', 'اسيد', 'سائله', 'lead'],
+  ['انفرتر', 'محول', 'عاكس', 'inverter', 'مقوم', 'جهاز التحويل'],
+  ['منظم', 'متحكم', 'كنترولر', 'controller', 'charger', 'منظم شحن'],
+  ['mppt', 'تتبع', 'نقطه القدره'],
+  ['pwm', 'تعديل عرض النبضه', 'عادي'],
+  ['سلك', 'اسلاك', 'كابل', 'كوابل', 'كيبل', 'كيابل', 'مقطع', 'سماكه', 'cable', 'wire', 'wires'],
+  ['توالي', 'متسلسل', 'سلسله', 'series'],
+  ['توازي', 'متوازي', 'parallel'],
+  ['قاطع', 'قواطع', 'فيوز', 'مصهر', 'حمايه', 'breaker', 'fuse', 'mcb', 'mccb'],
+  ['صواعق', 'مانع', 'spd', 'فولتيه مفاجئه', 'تفريغ كهربائي', 'surge'],
+  ['تاريض', 'ارضي', 'ارضيه', 'ground', 'earth', 'earthing', 'grounding'],
+  ['صيانه', 'تنظيف', 'غسيل', 'غبار', 'تراب', 'فحص', 'maintenance', 'clean'],
+  ['زاويه', 'ميل', 'اتجاه', 'توجيه', 'جنوب', 'شمال', 'tilt', 'angle'],
+  ['ظل', 'تظليل', 'ضل', 'shade', 'shading', 'خزانات'],
+  ['حثي', 'محرك', 'موتور', 'ثلاجه', 'مكيف', 'مضخه', 'غساله', 'ضاغط', 'كمبروسر', 'اقلاع', 'بدء', 'inductive'],
+  ['مويه', 'موجة', 'موجه', 'نقيه', 'معدله', 'sine', 'wave', 'pure'],
+  ['تفريغ', 'عمق', 'dod', 'نسبه التفريغ'],
+  ['bms', 'اداره البطارية', 'حمايه الليثيوم'],
+  ['حراره', 'سخونه', 'ساخن', 'دافئ', 'تبريد', 'تهويه', 'مروحه', 'overheat', 'temp', 'temperature'],
+  ['عطل', 'مشكله', 'خلل', 'يفصل', 'يطفئ', 'توقف', 'لا يعمل', 'ضعيف', 'ضعف', 'fault', 'error', 'problem'],
+  ['خطر', 'امان', 'سلامه', 'حريق', 'صعق', 'انفجار', 'شراره', 'قوس', 'safety', 'fire', 'shock'],
+  ['mc4', 'موصل', 'وصلات', 'فيش', 'كونكتر', 'connector'],
+  ['voc', 'جهد الدائره المفتوحه', 'فولتيه اللوح'],
+  ['isc', 'تيار القصر', 'امبير اللوح'],
+  ['هبوط', 'فقد', 'voltage drop', 'ضياع'],
+  ['كبرتة', 'سلفه', 'ترسب', 'sulfation'],
+  ['عمر', 'سنوات', 'دورات', 'افتراضي', 'lifespan', 'cycles']
+];
+
+const STOP_WORDS = new Set([
+  'ما', 'ماذا', 'هو', 'هي', 'هم', 'هن', 'هل', 'كيف', 'لماذا', 'ليش', 'متى', 'متي', 'اين',
+  'كم', 'من', 'في', 'على', 'علي', 'عن', 'الى', 'الي', 'مع', 'او', 'و', 'ثم', 'بعد', 'قبل', 'عند',
+  'هذا', 'هذه', 'ذلك', 'تلك', 'التي', 'الذي', 'الذين', 'كان', 'يكون', 'يمكن', 'يجب',
+  'اذا', 'لو', 'ان', 'أن', 'لا', 'لم', 'لن', 'كل', 'بعض', 'غير', 'بين', 'افضل', 'احسن',
+  'ايش', 'شو', 'وش', 'عشان', 'حتى', 'حتي', 'فقط', 'جدا', 'اكثر', 'اقل', 'اريد', 'اعرف', 'اشرح',
+  'خبرني', 'قل', 'لي', 'الفرق', 'معنى', 'معني', 'تعني', 'يعني', 'العمل', 'عمل', 'يتم', 'تعمل', 'يحدث'
+]);
+
+/**
+ * قاعدة المعرفة الشاملة للأسئلة والأجوبة (46 سؤالًا تغطي جميع مجالات المنظومات الشمسية المنزلية).
+ */
+const QA_KNOWLEDGE_BASE = [
+  // ── 1. الألواح الشمسية ────────────────────────────────────────────────────
+  {
+    id: 'QA-01',
+    category: 'الألواح الشمسية',
+    question: 'ما هو أفضل اتجاه وزاوية ميل للألواح الشمسية؟',
+    keywords: ['اتجاه', 'زاويه', 'ميل', 'جنوب', 'شمال', 'صنعاء', 'اليمن', 'تركيب', 'الواح', 'tilt', 'angle'],
+    answer: 'في نصف الكرة الشمالي (مثل اليمن والدول العربية) تُوجّه الألواح نحو الجنوب الجغرافي مباشرةً. تكون زاوية الميل المثالية السنوية قريبة من خط عرض الموقع (مثلاً نحو 15° في صنعاء وعدن، و24°–25° في الرياض، و30° في القاهرة). ويمكن تقليل الزاوية قليلًا في الصيف وزيادتها 10°–15° في الشتاء لتحسين الإنتاج الموسمي، مع مراعاة ألا تقل عن 10°–15° لتسهيل انزلاق الغبار وماء المطر.',
+    tip: 'استخدم بوصلة جوال مضبوطة على الشمال الحقيقي وتجنب الظل الدائم بين الساعة 9 صباحًا و3 عصرًا.'
+  },
+  {
+    id: 'QA-02',
+    category: 'الألواح الشمسية',
+    question: 'كيف يؤثر الظل الجزئي على إنتاج الألواح الشمسية؟',
+    keywords: ['ظل', 'تظليل', 'خزانات', 'مبنى', 'شجره', 'انتاج', 'انخفاض', 'الواح', 'بقع ساخنه', 'shade'],
+    answer: 'الظل الجزئي على خلية واحدة أو جزء صغير من لوح قد يخفض إنتاج السلسلة كلها بنسبة تتراوح بين 30% و80% لأن الخلايا متصلة على التوالي. كما قد يتسبب الظل المتكرر في ظهور بقع ساخنة (Hot Spots) تُتلف الخلايا بمرور الوقت. تساعد دايودات التمرير (Bypass Diodes) في تخفيف الأثر، لكن الحل الأفضل هو إزالة مصدر الظل أو تغيير موضع التركيب.',
+    tip: 'أثناء المعاينة راقب السطح صباحًا وظهراً وعصرًا للتأكد من ظلال خزانات المياه والأعمدة والأطباق.'
+  },
+  {
+    id: 'QA-03',
+    category: 'الألواح الشمسية',
+    question: 'ما الفرق بين توصيل الألواح على التوالي والتوازي؟',
+    keywords: ['توالي', 'توازي', 'ربط', 'توصيل', 'سلسله', 'جهد', 'تيار', 'الواح', 'series', 'parallel'],
+    answer: 'في التوصيل على التوالي (موجب الأول مع سالب الثاني) يزداد الجهد (V) ويبقى التيار (A) ثابتًا، وهو ممتاز لتقليل سماكة الأسلاك وتشغيل منظمات MPPT بكفاءة أعلى، لكنه أكثر حساسية للظل. في التوصيل على التوازي (الموجب مع الموجب والسالب مع السالب) يزداد التيار ويبقى الجهد ثابتًا، ويُستخدم عند صغر الجهد الأقصى للمنظم أو عند اختلاف اتجاه الألواح، لكنه يتطلب كوابل أسمك وقواطع/فيوزات لكل سلسلة عند تجاوز سلسلتين.',
+    tip: 'تحقق دائمًا من ألا يتجاوز مجموع جهد الدائرة المفتوحة (Voc) للسلسلة حد المنظم خاصة في الصباح البارد.'
+  },
+  {
+    id: 'QA-04',
+    category: 'الألواح الشمسية',
+    question: 'ما الفرق بين الألواح أحادية البلورة (Mono) ومتعددة البلورات (Poly)؟',
+    keywords: ['احادي', 'متعدد', 'مونو', 'بولي', 'mono', 'poly', 'نوع اللوح', 'كفاءه', 'الواح'],
+    answer: 'الألواح أحادية البلورة (Monocrystalline) لونها داكن مائل للأسود، وكفاءتها أعلى (غالبًا 20%–22.5%) وتشغل مساحة سطح أصغر لنفس القدرة، وأداؤها في الحرارة المرتفعة والإضاءة الخافتة أفضل قليلًا. الألواح متعددة البلورات (Poly) لونها أزرق فاتح وكفاءتها أقل قليلًا (16%–18%) وتحتاج مساحة أكبر، وقد أصبحت الألواح الأحادية (خاصة PERC وTOPCon) هي الأكثر شيوعًا والأفضل قيمةً حاليًا.',
+    tip: 'عند ضيق مساحة السطح اختر دائمًا ألواحًا أحادية البلورة بقدرة 550W–650W.'
+  },
+  {
+    id: 'QA-05',
+    category: 'الألواح الشمسية',
+    question: 'ما معنى Voc و Isc على ملصق اللوح الشمسي؟',
+    keywords: ['voc', 'isc', 'vmp', 'imp', 'ملصق', 'مواصفات', 'جهد الدائره المفتوحه', 'تيار القصر', 'لوح'],
+    answer: 'Voc هو جهد الدائرة المفتوحة (أعلى جهد يولّده اللوح دون حمل)، وهو الرقم الأهم للتحقق من عدم حرق مدخل منظم الشحن أو الإنفرتر الهجين. Isc هو تيار القصر (أعلى تيار يمكن للوح إخراجه)، ويُستخدم لاختيار سعة الفيوزات والقواطع وأقطار الأسلاك بهامش أمان 25%. أما Vmp و Imp فهما الجهد والتيار عند نقطة القدرة العظمى أثناء التشغيل الفعلي.',
+    tip: 'في المناطق الباردة يرتفع جهد Voc بنحو 0.3% لكل درجة مئوية تحت 25°م؛ احسب هامش أمان 10%–15%.'
+  },
+  {
+    id: 'QA-06',
+    category: 'الألواح الشمسية',
+    question: 'هل تقل كفاءة الألواح الشمسية في الطقس الحار جدًا؟',
+    keywords: ['حراره', 'حر', 'صيف', 'كفاءه', 'انخفاض', 'فقد', 'تهويه', 'الواح', 'temperature'],
+    answer: 'نعم، الألواح الشمسية تتأثر سلبًا بالحرارة المرتفعة؛ فعادةً ينخفض إنتاجها بنحو 0.30% إلى 0.45% لكل درجة مئوية فوق 25°م (درجة حرارة الخلية قد تتجاوز 60°م تحت الشمس الصيفية). لذلك يُعدّ رفع الألواح عن السطح مسافة 15–25 سم للتهوية السفلية ضروريًا جدًا لتقليل هذه الفواقد.',
+    tip: 'ولهذا السبب يعتمد نظامنا معامل فواقد بيئية 0.82 يغطي الحرارة والغبار وهبوط الجهد.'
+  },
+  {
+    id: 'QA-07',
+    category: 'الألواح الشمسية',
+    question: 'ما معنى ساعات الشمس الفعالة (Peak Sun Hours - PSH)؟',
+    keywords: ['ساعات الشمس', 'فعاله', 'ذروه', 'اشعاع', 'psh', 'peak sun hours', 'شمس'],
+    answer: 'ساعات الشمس الفعالة (PSH) ليست عدد ساعات النهار، بل هي عدد الساعات المكافئة التي يكون فيها الإشعاع الشمسي 1000 واط/م². فمثلًا يوم مشمس طوله 11 ساعة قد يعادل 5.5 إلى 6 ساعات شمس فعالة. كلما زادت قيمة PSH قلّ عدد الألواح المطلوبة لإنتاج نفس الطاقة اليومية.',
+    tip: 'في أغلب مدن اليمن تتراوح PSH بين 5.5 و6.1 ساعة/يوم كمعدل سنوي جيد جدًا.'
+  },
+
+  // ── 2. البطاريات ──────────────────────────────────────────────────────────
+  {
+    id: 'QA-08',
+    category: 'البطاريات',
+    question: 'ما الفرق بين بطارية الليثيوم (LiFePO4) وبطارية الرصاص الحمضي (AGM/Gel)؟',
+    keywords: ['فرق', 'ليثيوم', 'رصاص', 'جل', 'agm', 'gel', 'lifepo4', 'مقارنه', 'بطاريه', 'بطاريات', 'افضل'],
+    answer: 'بطارية الليثيوم (LiFePO4) تسمح بعمق تفريغ حتى 80%–90%، وكفاءتها ~95%، وعمرها 4000–6000 دورة (نحو 8–12 سنة)، ووزنها نحو ثلث وزن الرصاص، وتأتي غالبًا بنظام BMS للحماية. أما بطاريات الرصاص (AGM/Gel) فكلفتها الأولية أقل لكن عمق التفريغ الآمن لها 50% فقط، وكفاءتها ~85%، وعمرها 500–1200 دورة (2–4 سنوات)، ما يجعل تكلفة الليثيوم أقل غالبًا على مدى 10 سنوات.',
+    tip: 'يمكنك الضغط على تبويب «مقارنة ليثيوم / رصاص» لمشاهدة الفرق الفعلي على نفس أحمالك.'
+  },
+  {
+    id: 'QA-09',
+    category: 'البطاريات',
+    question: 'ما معنى عمق التفريغ (DoD) ولماذا يهم عند تحجيم البطاريات؟',
+    keywords: ['عمق', 'تفريغ', 'dod', 'نسبه', 'بطاريه', 'سعه', 'عمر'],
+    answer: 'عمق التفريغ (Depth of Discharge - DoD) هو النسبة المئوية من سعة البطارية التي يُسمح بسحبها يوميًا دون تدمير عمرها. فبطارية 10 kWh بعمق تفريغ 50% (رصاص) تعطيك 5 kWh فقط قابلة للاستخدام، بينما بعمق تفريغ 80% (ليثيوم) تعطيك 8 kWh قابلة للاستخدام. لذلك تتطلب بطاريات الرصاص سعة اسمية أكبر بكثير من الليثيوم لنفس الاستهلاك اليومي.',
+    tip: 'استمرار تفريغ بطارية الرصاص تحت 50% يضاعف سرعة تلفها بشكل حاد.'
+  },
+  {
+    id: 'QA-10',
+    category: 'البطاريات',
+    question: 'ما هو نظام إدارة البطارية (BMS) في بطاريات الليثيوم؟',
+    keywords: ['bms', 'اداره', 'ليثيوم', 'حمايه', 'توازن', 'خلايا', 'بطاريه', 'lifepo4'],
+    answer: 'نظام BMS (Battery Management System) هو لوحة إلكترونية مدمجة داخل بطارية الليثيوم تراقب جهد وحرارة وتيار كل خلية باستمرار. وظيفته موازنة الخلايا، وفصل البطارية تلقائيًا عند الشحن الزائد أو التفريغ العميق أو القصر الكهربائي أو ارتفاع/انخفاض الحرارة عن الحد الآمن.',
+    tip: 'احرص على شراء بطارية LiFePO4 بقدرة BMS تساوي أو تتجاوز تيار الإنفرتر الأقصى.'
+  },
+  {
+    id: 'QA-11',
+    category: 'البطاريات',
+    question: 'هل يجوز خلط بطارية جديدة مع بطارية قديمة أو من نوع مختلف؟',
+    keywords: ['خلط', 'دمج', 'جديده', 'قديمه', 'مختلفه', 'بطاريات', 'سعه مختلفه', 'توصيل'],
+    answer: 'لا، لا يُنصح إطلاقًا بخلط بطاريات قديمة مع جديدة أو ذات سعات أو تقنيات مختلفة في بنك واحد. البطارية الأضعف أو الأقدم تسحب الطاقة من السليمة وتمنعها من الشحن الكامل، ما يؤدي لسخونة وتلف سريع للبطاريات الجديدة أيضًا وفقد كبير في السعة الفعلية.',
+    tip: 'عند التوسعة أضف بطاريات من نفس النوع والعمر والسعة قدر الإمكان.'
+  },
+  {
+    id: 'QA-12',
+    category: 'البطاريات',
+    question: 'ما هي ظاهرة كبرتة البطارية (Sulfation) وكيف نمنعها؟',
+    keywords: ['كبرته', 'سلفه', 'ترسب', 'رصاص', 'شحن ناقص', 'sulfation', 'بطاريه'],
+    answer: 'الكبرتة هي تكوّن بلورات كبريتات الرصاص الصلبة على ألواح بطارية الرصاص الحمضي نتيجة بقائها مفرّغة أو غير مشحونة بالكامل لفترة طويلة. تقلّل هذه البلورات قدرة البطارية على الاحتفاظ بالشحنة وتزيد مقاومتها الداخلية. لمنعها: اشحن البطاريات إلى 100% دوريًا، لا تتركها فارغة لعدة أيام، وتجنب التفريغ تحت 50%.',
+    tip: 'في مواسم الغيوم قلّل الأحمال الثقيلة حتى تعود البطارية لمرحلة الشحن الكامل (Absorption/Float).'
+  },
+  {
+    id: 'QA-13',
+    category: 'البطاريات',
+    question: 'كيف أوصّل البطاريات للحصول على جهد 24V أو 48V مع الحفاظ على التوازن؟',
+    keywords: ['توالي', 'توازي', 'توازن', '24', '48', '12', 'ربط بطاريات', 'كابل متساوي', 'بطاريات'],
+    answer: 'للحصول على 24V من بطاريات 12V نوصّل بطاريتين على التوالي، وللحصول على 48V نوصّل 4 بطاريات على التوالي. لزيادة السعة (Ah) نوصّل السلاسل المتماثلة على التوازي بكوابل متساوية الطول والسماكة، ويُوصل الطرف الموجب للإنفرتر من أول سلسلة والسالب من آخر سلسلة (التوصيل القطري) لضمان توزيع متوازن للتيار بين جميع البطاريات.',
+    tip: 'التوصيل غير المتوازن يجعل بطارية واحدة تعمل بجهد مضاعف وتتلف قبل غيرها بكثير.'
+  },
+  {
+    id: 'QA-14',
+    category: 'البطاريات',
+    question: 'هل يتأثر عمر البطارية بارتفاع درجة حرارة الغرفة؟',
+    keywords: ['حراره', 'غرفه', 'عمر', 'بطاريه', 'تبريد', 'تهويه', 'درجه حراره'],
+    answer: 'نعم بشدة؛ فالحرارة هي العدو الأول للبطاريات. ارتفاع حرارة بطاريات الرصاص بنحو 10°م فوق 25°م قد يختصر عمرها الافتراضي إلى النصف تقريبًا. كما يُفضّل تشغيل بطاريات LiFePO4 في نطاق 15°م إلى 35°م وتجنب شحنها عند حرارة دون 0°م لمنع تلف الليثيوم الداخلي (Lithium Plating).',
+    tip: 'ركّب البطاريات في مكان مظلل وجاف وجيد التهوية بعيدًا عن المطبخ أو الشمس المباشرة.'
+  },
+  {
+    id: 'QA-15',
+    category: 'البطاريات',
+    question: 'متى أختار جهد منظومة 12V أو 24V أو 48V؟',
+    keywords: ['جهد', 'فولت', '12', '24', '48', '12v', '24v', '48v', 'متى اختار', 'منظومه'],
+    answer: 'يُختار 12V للأحمال الصغيرة جدًا (حتى ~1200W أو ~2.5 kWh/يوم مثل الإنارة والراوتر والتلفاز الصغير). ويُختار 24V للمنازل المتوسطة (1200W–3200W أو حتى ~7.5 kWh/يوم). ويُختار 48V للأحمال الكبيرة (أكثر من 3200W أو مكيفات ومضخات) لأن رفع الجهد يخفض التيار المستمر للنصف أو الربع، ما يقلل الحرارة والفواقد وسماكة الكوابل.',
+    tip: 'قاعدتنا الإنتاجية R10 وR11 وR12 تطبق هذا التصنيف تلقائيًا في محرك الاستدلال.'
+  },
+
+  // ── 3. الإنفرتر ───────────────────────────────────────────────────────────
+  {
+    id: 'QA-16',
+    category: 'الإنفرتر',
+    question: 'ما الفرق بين إنفرتر الموجة الجيبية النقية (Pure Sine Wave) والموجة المعدلة؟',
+    keywords: ['موجة', 'نقيه', 'معدله', 'pure sine', 'modified', 'انفرتر', 'فرق', 'ثلاجه', 'مروحه'],
+    answer: 'إنفرتر الموجة الجيبية النقية (Pure Sine Wave) ينتج كهرباء مطابقة تقريبًا لكهرباء الشبكة، وهو ضروري للثلاجات والمضخات والمكيفات والمراوح والغسالات والأجهزة الإلكترونية الحساسة. أما الموجة المعدلة (Modified Sine) فتُخرج شكلًا متدرجًا أرخص سعرًا، لكنها قد تسبب صوت طنين وحرارة إضافية في المحركات، وقد تتلف بعض الشواحن وأجهزة التحكم الإلكترونية.',
+    tip: 'إذا كان لديك أي جهاز حثي (ثلاجة/مضخة/مروحة) أو حاسوب أو تلفاز، فاختر دائمًا موجة جيبية نقية.'
+  },
+  {
+    id: 'QA-17',
+    category: 'الإنفرتر',
+    question: 'لماذا نضيف هامش إقلاع للأحمال الحثية عند اختيار الإنفرتر؟',
+    keywords: ['هامش', 'اقلاع', 'حثي', 'ثلاجه', 'مضخه', 'مكيف', 'كمبروسر', 'انفرتر', 'surge', 'قدره'],
+    answer: 'المحركات والضواغط (الأحمال الحثية) مثل الثلاجة ومضخة الماء والمكيف العادي تسحب تيار بدء تشغيل (Inrush/Surge Current) يبلغ 2 إلى 3.5 أضعاف قدرتها الاسمية لثانية أو ثوانٍ لحظة الإقلاع. فثلاجة بقدرة 180W قد تسحب 540W لحظة التشغيل، ومضخة 750W قد تسحب 2600W! لذلك يضيف النظام الخبير هامش أمان 25% للحمل المستمر ويضمن قدرة إقلاع كافية حتى لا يفصل الإنفرتر.',
+    tip: 'استخدام مكيف إنفرتر (Inverter AC) أو جهاز إقلاع ناعم (Soft Starter) يخفض تيار الإقلاع بدرجة كبيرة.'
+  },
+  {
+    id: 'QA-18',
+    category: 'الإنفرتر',
+    question: 'ما هو الاستهلاك الذاتي (Idle Consumption) للإنفرتر؟',
+    keywords: ['استهلاك ذاتي', 'خامل', 'بدون حمل', 'idle', 'انفرتر', 'فراغ بطاريه', 'ليل'],
+    answer: 'الإنفرتر يستهلك طاقة صغيرة حتى لو لم يكن هناك أي جهاز يعمل (عادةً 10W إلى 60W حسب حجمه وجودته)، ما يعني أنه قد يستهلك 0.25 إلى 1.4 kWh يوميًا بمفرده! لذلك فإن اختيار إنفرتر ضخم جدًا لمنزل صغير يهدر طاقة البطاريات أثناء الليل ويرفع التكلفة دون فائدة.',
+    tip: 'اختر قدرة إنفرتر متوازنة مع أحمالك الحقيقية مضافًا إليها هامش الأمان 25%.'
+  },
+  {
+    id: 'QA-19',
+    category: 'الإنفرتر',
+    question: 'ما الفرق بين الإنفرتر العادي والإنفرتر الهجين (Hybrid Inverter)؟',
+    keywords: ['هجين', 'hybrid', 'عادي', 'انفرتر', 'شاحن', 'شبكه', 'مولد', 'منظم مدمج'],
+    answer: 'الإنفرتر العادي يحوّل فقط DC من البطارية إلى AC للمنزل وتحتاج معه منظم شحن وشاحن خارجيين. أما الإنفرتر الهجين (Hybrid) أو الكل-في-واحد (All-in-One) فيدمج في جهاز واحد: إنفرتر موجة نقية + منظم شحن MPPT + شاحن كهرباء عمومية/مولد مع تحويل تلقائي ذكي (ATS)، ما يبسط التركيب والأسلاك للمنازل المتوسطة والكبيرة.',
+    tip: 'تأكد عند شراء الإنفرتر الهجين من تطابق جهد البطارية وحد جهد الألواح (PV Voc Max).'
+  },
+  {
+    id: 'QA-20',
+    category: 'الإنفرتر',
+    question: 'أين يجب وضع الإنفرتر لتجنب ارتفاع حرارته؟',
+    keywords: ['مكان', 'تركيب', 'حراره', 'تهويه', 'انفرتر', 'رطوبه', 'غبار', 'مسافه'],
+    answer: 'يُثبّت الإنفرتر عموديًا على جدار صلب في مكان بارد وجاف ومظلل وجيد التهوية بعيدًا عن الشمس المباشرة والأمطار ومواد الاشتعال. يجب ترك مسافة لا تقل عن 20–30 سم حول فتحات التهوية والمراوح لضمان تدفق الهواء ومنع فصل الحماية الحرارية (Over-Temperature Fault).',
+    tip: 'تجنب وضعه في خزائن مغلقة أو فوق البطاريات الحمضية مباشرة لتفادي أبخرتها.'
+  },
+
+  // ── 4. منظم الشحن ─────────────────────────────────────────────────────────
+  {
+    id: 'QA-21',
+    category: 'منظم الشحن',
+    question: 'ما الفرق بين منظم الشحن MPPT و PWM وأيهما أفضل؟',
+    keywords: ['mppt', 'pwm', 'منظم', 'متحكم', 'فرق', 'افضل', 'كفاءه', 'شحن'],
+    answer: 'منظم PWM يعمل كمفتاح يخفض جهد الألواح مباشرةً إلى جهد البطارية، ما يهدر فرق الجهد الزائد. أما منظم MPPT فيتتبع نقطة القدرة العظمى للألواح ويحوّل الجهد الزائد إلى تيار شحن إضافي، فيحقق كفاءة استخلاص أعلى بنحو 15%–30% (خاصة بالألواح الحديثة ذات الجهد العالي أو الطقس البارد والغائم). لذلك نختار MPPT لمعظم المنظومات (R42) ونقتصر على PWM في الأنظمة الصغيرة جدًا 12V.',
+    tip: 'مع ألواح 450W–650W يجب استخدام منظم MPPT دائمًا؛ لأن استخدام PWM معها يضيع ثلث قدرتها تقريبًا.'
+  },
+  {
+    id: 'QA-22',
+    category: 'منظم الشحن',
+    question: 'كيف أحسب سعة منظم الشحن (الأمبير) المطلوبة؟',
+    keywords: ['حساب', 'سعه', 'امبير', 'منظم', 'mppt', 'pwm', 'تيار'],
+    answer: 'المعادلة القياسية هي: تيار المنظم = (إجمالي قدرة الألواح بالواط ÷ جهد البطارية بالفولت) × 1.25 هامش أمان. فمثلًا مع ألواح 1650W ومنظومة 24V يكون التيار المطلوب (1650 ÷ 24) × 1.25 = 85.9A، فيُختار منظم MPPT بسعة قياسية 100A (أو منظمان 50A بالتوازي).',
+    tip: 'لا تنسَ فحص الحد الأقصى لجهد دخل الألواح (Max PV Voc) إلى جانب سعة الأمبير.'
+  },
+  {
+    id: 'QA-23',
+    category: 'منظم الشحن',
+    question: 'ما الترتيب الصحيح لتوصيل وفصل منظم الشحن؟',
+    keywords: ['ترتيب', 'توصيل', 'فصل', 'منظم', 'بطاريه', 'الواح', 'خطوات'],
+    answer: 'عند التوصيل: (1) وصّل البطارية بالمنظم أولًا حتى يتعرف على جهد المنظومة 12/24/48V، (2) ثم وصّل الألواح الشمسية، (3) وأخيرًا وصّل الأحمال DC إن وجدت. عند الفصل نعكس الترتيب تمامًا: افصل الألواح أولًا، ثم الأحمال، وأخيرًا البطارية.',
+    tip: 'توصيل الألواح قبل البطارية قد يعرّض منظم الشحن للتلف أو اختيار جهد نظام خاطئ.'
+  },
+  {
+    id: 'QA-24',
+    category: 'منظم الشحن',
+    question: 'هل يجب ضبط إعدادات نوع البطارية داخل منظم الشحن أو الإنفرتر؟',
+    keywords: ['ضبط', 'اعدادات', 'نوع البطارية', 'فولت الشحن', 'bulk', 'absorption', 'float', 'منظم'],
+    answer: 'نعم، هذا أمر بالغ الأهمية؛ لأن جهود الشحن (Bulk / Absorption / Float) تختلف بين الرصاص السائل وAGM وGel وليثيوم LiFePO4. استخدام ملف شحن الرصاص مع الليثيوم أو تفعيل خاصية الموازنة (Equalization) على بطارية Gel أو LiFePO4 قد يتلفها أو يفصل نظام BMS باستمرار.',
+    tip: 'راجع دائمًا ورقة البيانات (Datasheet) الخاصة بالبطارية واضبط جهود الشحن القصوى والدنيا بدقة.'
+  },
+
+  // ── 5. الأسلاك والكوابل ───────────────────────────────────────────────────
+  {
+    id: 'QA-25',
+    category: 'الأسلاك والكوابل',
+    question: 'كيف أختار سماكة (مقطع) أسلاك الطاقة الشمسية والبطارية؟',
+    keywords: ['سماكه', 'مقطع', 'سلك', 'اسلاك', 'كابل', 'كوابل', 'كيبل', 'بطاريه', 'هبوط جهد'],
+    answer: 'تعتمد سماكة السلك على شدة التيار (A) وطول المسار (ذهاب وإياب) ونسبة هبوط الجهد المسموحة (يُستحسن أقل من 1%–2% بين البطارية والإنفرتر، وأقل من 2%–3% من الألواح). استخدم دائمًا كوابل نحاسية نقية مزدوجة العزل مقاومة للأشعة فوق البنفسجية (PV Cable 4mm² أو 6mm²) للألواح، وكوابل قصيرة وسميكة جدًا (25mm²–50mm² أو أكثر حسب التيار) بين البطارية والإنفرتر.',
+    tip: 'كلما قصرت المسافة بين البطارية والإنفرتر والمنظم، انخفض هبوط الجهد وارتفعت الكفاءة والأمان.'
+  },
+  {
+    id: 'QA-26',
+    category: 'الأسلاك والكوابل',
+    question: 'لماذا لا يجب استخدام أسلاك كهرباء منزلية عادية للألواح الشمسية في السطح؟',
+    keywords: ['اسلاك منزليه', 'عزل', 'شمس', 'uv', 'حراره', 'مطر', 'سطح', 'كابل pv', 'اسلاك'],
+    answer: 'أسلاك التمديد المنزلي العادية غير مصممة لتحمل الأشعة فوق البنفسجية (UV) والمطر والحرارة العالية على الأسطح، فيتشقق عزلها خلال سنة أو سنتين مسببًا قصرًا كهربائيًا أو تسربًا أو حريقًا. كوابل الطاقة الشمسية القياسية (مثل EN 50618 / PV1-F) مصنوعة من نحاس مطلي بالقصدير وعزل مزدوج مقاوم للشمس والحرارة والماء لعمر يتجاوز 20 سنة.',
+    tip: 'ضع الأسلاك داخل مواسير حماية (Conduit) أو قنوات مرتفعة ولا تتركها ممددة مباشرة على أرضية السطح.'
+  },
+  {
+    id: 'QA-27',
+    category: 'الأسلاك والكوابل',
+    question: 'ما هي وصلات MC4 ولماذا يحدث ذوبانها أحيانًا؟',
+    keywords: ['mc4', 'وصلات', 'موصل', 'ذوبان', 'سخونه', 'احتراق', 'كبس', 'توصيل'],
+    answer: 'وصلات MC4 هي الموصلات القياسية المعزولة المقاومة للماء لتوصيل الألواح الشمسية. يذوب الموصل أو يحترق عادةً بسبب الكبس الضعيف بالزرادية العادية (بدل أداة الكبس المخصصة Crimping Tool)، أو عدم إدخال الوصلة حتى سماع صوت القفل، أو خلط وصلات من شركات مختلفة غير متوافقة ما يزيد المقاومة والحرارة.',
+    tip: 'لا تخلط ماركات مختلفة من MC4 وتجنب شد الكابل مباشرة عند الوصلة.'
+  },
+  {
+    id: 'QA-28',
+    category: 'الأسلاك والكوابل',
+    question: 'ما خطورة هبوط الجهد (Voltage Drop) في التيار المستمر (DC)؟',
+    keywords: ['هبوط جهد', 'voltage drop', 'فقد', 'سلك رفيع', 'سخونه', 'dc', 'ضياع طاقه'],
+    answer: 'في أنظمة التيار المستمر منخفضة الجهد (12V و24V) يكون التيار مرتفعًا جدًا؛ لذا فإن السلك الرفيع أو الطويل يسبب هبوط جهد ملموس يتحول مباشرةً إلى حرارة مهدرة، ما يخدع الإنفرتر فيقرأ جهد البطارية أقل من الواقع ويفصل مبكرًا بينما البطارية لم تفرغ بعد، وقد يشكل خطر حريق في العزل.',
+    tip: 'استهدف هبوط جهد ≤ 2% في مسار DC وأقل من 1% في كابل البطارية.'
+  },
+
+  // ── 6. الحمايات والتأريض ──────────────────────────────────────────────────
+  {
+    id: 'QA-29',
+    category: 'الحمايات والتأريض',
+    question: 'ما هي القواطع والحمايات الأساسية المطلوبة في منظومة الطاقة الشمسية؟',
+    keywords: ['قواطع', 'قاطع', 'فيوز', 'حمايه', 'حمايات', 'dc', 'ac', 'rcd', 'spd', 'منظومه'],
+    answer: 'تحتاج المنظومة إلى 4 طبقات حماية أساسية: (1) قاطع DC وفيوز مخصص للألواح (مصنّف لجهد DC وليس AC)، (2) قاطع أو فيوز DC كبير قريب من الطرف الموجب للبطارية (15–25 سم)، (3) مانع صواعق واندفاع جهد (SPD) لجانبي DC وAC، (4) قاطع AC مع قاطع تسرب أرضي (RCD/ELCB) عند خرج الإنفرتر لحماية الأشخاص من الصعق.',
+    tip: 'يُمنع استخدام قاطع AC منزلي عادي على دوائر DC لأن القوس الكهربائي في DC لا ينطفئ بسهولة.'
+  },
+  {
+    id: 'QA-30',
+    category: 'الحمايات والتأريض',
+    question: 'لماذا يُعدّ التأريض (Grounding) مهمًا في منظومة الطاقة الشمسية؟',
+    keywords: ['تاريض', 'ارضي', 'سلك ارضي', 'صعق', 'صواعق', 'امان', 'الواح', 'انفرتر', 'ground'],
+    answer: 'التأريض يحمي الأرواح والأجهزة عبر توفير مسار آمن منخفض المقاومة لتصريف أي تسرب تيار إلى إطارات الألواح المعدنية أو جسم الإنفرتر، وكذلك تصريف شحنات الصواعق والاندفاعات العابرة نحو الأرض بمساعدة مانعات الصواعق (SPD) بدل مرورها داخل الأجهزة المنزلية أو جسم المستخدم.',
+    tip: 'تأكد من ربط جميع إطارات الألواح وهياكل التثبيت بقضيب تأريض نحاسي مفحوص المقاومة.'
+  },
+  {
+    id: 'QA-31',
+    category: 'الحمايات والتأريض',
+    question: 'أين يوضع فيوز البطارية ولماذا يجب أن يكون قريبًا منها؟',
+    keywords: ['فيوز', 'مصهر', 'بطاريه', 'مكان', 'موجب', 'قصر', 'حريق', 'fuse'],
+    answer: 'يوضع فيوز البطارية (أو قاطع DC مناسب للتيار الأقصى) على الطرف الموجب للبطارية بأقرب مسافة عملية (نحو 15–25 سم). السبب أن البطارية تستطيع تفريغ آلاف الأمبيرات في جزء من الثانية عند حدوث قصر كهربائي، ووجود الفيوز قريبًا يحمي كامل طول الكابل والإنفرتر من الذوبان أو الحريق.',
+    tip: 'استخدم فيوزات مصنفة للتيار المستمر (مثل Class T للبطاريات الليثيوم عالية القدرة أو ANL/Mega).'
+  },
+
+  // ── 7. الصيانة الدورية ────────────────────────────────────────────────────
+  {
+    id: 'QA-32',
+    category: 'الصيانة الدورية',
+    question: 'كم مرة يجب تنظيف الألواح الشمسية وما الطريقة الصحيحة؟',
+    keywords: ['تنظيف', 'غسيل', 'غبار', 'تراب', 'صيانه', 'الواح', 'ماء', 'اسفنج', 'متى انظف'],
+    answer: 'في المناطق الجافة والمغبرة (كمعظم مدن اليمن والخليج) يُنصح بتنظيف الألواح كل أسبوعين إلى شهر أو بعد كل عاصفة غبار؛ لأن الغبار قد يخفض الإنتاج بنسبة 15%–35%. تُغسل في الصباح الباكر أو بعد الغروب عندما تكون باردة باستخدام ماء عذب وممسحة ناعمة أو إسفنجة، ويُمنع غسلها بالماء البارد ظهراً وهي ساخنة حتى لا يتصدع الزجاج، كما تُمنع المنظفات الكاشطة.',
+    tip: 'غسيل الألواح وهي باردة يمنع الصدمة الحرارية ويحمي الطبقة المضادة للانعكاس.'
+  },
+  {
+    id: 'QA-33',
+    category: 'الصيانة الدورية',
+    question: 'ما جدول الصيانة الدورية الموصى به لمنظومة الطاقة الشمسية المنزلية؟',
+    keywords: ['جدول', 'صيانه', 'فحص', 'شهري', 'سنوي', 'شد', 'براغي', 'مسامير', 'مراوح'],
+    answer: 'شهريًا: فحص بصري للألواح والتظليل ومراقبة قراءات الشحن وتنظيف الغبار. كل 3–6 أشهر: تنظيف فلاتر ومراوح الإنفرتر من الغبار وفحص أقطاب البطارية للتأكد من خلوها من التآكل أو الانتفاخ أو الحرارة. سنويًا: إعادة شد براغي التثبيت والتوصيلات الكهربائية بعزم مناسب، وفحص القواطع والفيوزات وسلك التأريض ومراجعة أداء البطاريات.',
+    tip: 'احتفظ بسجل بسيط لقراءات الإنتاج اليومي لتكتشف أي تراجع مبكرًا.'
+  },
+
+  // ── 8. الأعطال الشائعة ────────────────────────────────────────────────────
+  {
+    id: 'QA-34',
+    category: 'الأعطال الشائعة',
+    question: 'لماذا تفصل البطاريات بسرعة أثناء الليل رغم أنها بدت مشحونة نهارًا؟',
+    keywords: ['تفرغ بسرعه', 'تفصل', 'ليل', 'بطاريه', 'مشحونه', 'عطل', 'ضعف', 'انتهاء'],
+    answer: 'أكثر الأسباب شيوعًا: (1) ارتفاع الاستهلاك الليلي عن التصميم أو وجود جهاز يعمل خفية (مثل ثلاجة أو سخان أو مضخة)، (2) عدم اكتمال الشحن الفعلي نهارًا بسبب غبار أو ظل أو سوء ضبط إعدادات الشاحن، (3) تدهور عمر البطاريات أو الكبرتة في الرصاص، (4) وجود خلية تالفة داخل بنك البطارية تسحب جهد السلسلة كلها عند التحميل.',
+    tip: 'افحص جهد كل بطارية منفردة تحت حمل خفيف؛ وجود بطارية أقل من الأخريات يكشف الخلية الضعيفة.'
+  },
+  {
+    id: 'QA-35',
+    category: 'الأعطال الشائعة',
+    question: 'لماذا يفصل الإنفرتر فور تشغيل الثلاجة أو المضخة أو الغسالة؟',
+    keywords: ['يفصل', 'يطفئ', 'انفرتر', 'ثلاجه', 'مضخه', 'غساله', 'مكيف', 'حمل زائد', 'overload', 'عطل'],
+    answer: 'يفصل الإنفرتر عادةً عند بدء هذه الأجهزة بسبب تجاوز تيار الإقلاع اللحظي (Surge) لقدرته القصوى (Overload)، أو بسبب هبوط جهد البطارية فجأة نتيجة كابل بطارية رفيع/طويل أو براغٍ مرتخية أو بطارية ضعيفة/غير مشحونة (Low Voltage Cut-off).',
+    tip: 'تحقق من رسالة الخطأ على شاشة الإنفرتر: Overload تعني تجاوز القدرة، وLow Batt تعني ضعف البطارية أو الكابل.'
+  },
+  {
+    id: 'QA-36',
+    category: 'الأعطال الشائعة',
+    question: 'الألواح الشمسية في الشمس لكن الإنتاج ضعيف جدًا — ما الأسباب المحتملة؟',
+    keywords: ['انتاج ضعيف', 'لا تشحن', 'الواح', 'قليل', 'شمس', 'عطل', 'بطء شحن', 'غبار'],
+    answer: 'تحقق بالترتيب من: (1) وجود غبار كثيف أو ظل جزئي على لوح واحد، (2) تلف أو ذوبان وصلة MC4 أو ارتخاء قاطع DC، (3) امتلاء البطارية فعليًا (فيتوقف المنظم لوضع Float وهذا طبيعي!)، (4) وجود لوح معطوب أو دايود محترق في السلسلة، (5) ارتفاع حرارة الألواح بشدة أو خطأ في إعداد حد الشحن داخل المنظم.',
+    tip: 'قِس جهد وتيار كل سلسلة على حدة بمقياس كلامب (DC Clamp Meter) لتحديد السلسلة المقصرة بدقة.'
+  },
+  {
+    id: 'QA-37',
+    category: 'الأعطال الشائعة',
+    question: 'ماذا أفعل عند ملاحظة سخونة شديدة أو رائحة احتراق قرب الأسلاك أو البطارية؟',
+    keywords: ['سخونه', 'حرق', 'رائحه', 'دخان', 'شراره', 'اسلاك', 'وصلات', 'طوارئ', 'عطل'],
+    answer: 'هذا عطل طارئ وخطير! اتخذ الإجراء التالي فورًا: (1) افصل قاطع الأحمال AC ثم قاطع الألواح DC ثم قاطع البطارية إن أمكن بأمان دون لمس أي جزء مكشوف أو منصهر، (2) لا تستخدم الماء إطلاقًا مع الحريق الكهربائي، (3) أخرج أي أشخاص وقم بتهوية المكان، (4) استدعِ فني كهربائي مؤهل لفحص الوصلة أو القاطع المسبب واستبداله بكابل وموصل سليمين.',
+    tip: 'الوصلات المرتخية هي السبب الأول للسخونة الموضعية ورائحة البلاستيك المحترق في الأنظمة الشمسية.'
+  },
+  {
+    id: 'QA-38',
+    category: 'الأعطال الشائعة',
+    question: 'لماذا يصدر صوت طنين أو أزيز من المروحة أو الثلاجة عند التشغيل على الإنفرتر؟',
+    keywords: ['طنين', 'ازيز', 'صوت', 'مروحه', 'ثلاجه', 'انفرتر', 'موجة معدله'],
+    answer: 'السبب الغالب هو تشغيل محرك حثي (مروحة أو ضاغط ثلاجة) على إنفرتر بموجة جيبية معدلة (Modified Sine Wave) بدلًا من الموجة النقية، ما يولّد توافقيات كهربائية تسبب اهتزاز الملفات وسخونة إضافية وقد يقصّر عمر المحرك. الحل الجذري هو الترقية إلى إنفرتر موجة جيبية نقية (Pure Sine Wave).',
+    tip: 'توقف عن تشغيل الثلاجة أو المضخة لفترات طويلة على موجة معدلة إن لاحظت سخونة زائدة فيها.'
+  },
+  {
+    id: 'QA-39',
+    category: 'الأعطال الشائعة',
+    question: 'الإنفرتر يُعطي إنذار جهد بطارية منخفض (Low Voltage) رغم وجود شمس قوية — لماذا؟',
+    keywords: ['انذار', 'جهد منخفض', 'low voltage', 'بطاريه', 'انفرتر', 'شمس', 'عطل'],
+    answer: 'قد يكون السبب: (1) سحب حمل أكبر بكثير من قدرة شحن الألواح فتهبط البطارية أثناء التشغيل، (2) قاطع الألواح مفصول أو وصلة منقطعة فلا يدخل شحن فعلًا، (3) ارتخاء أو رِفع كابل البطارية فيحدث هبوط جهد كبير عند السحب، (4) بطارية منتهية الصلاحية ذات مقاومة داخلية عالية تهبط فجأة بمجرد التشغيل.',
+    tip: 'قارن قراءة الجهد على شاشة الإنفرتر بالقراءة المباشرة على أقطاب البطارية بجهاز ملتيميتر.'
+  },
+
+  // ── 9. السلامة الكهربائية ─────────────────────────────────────────────────
+  {
+    id: 'QA-40',
+    category: 'السلامة الكهربائية',
+    question: 'هل يجوز فصل وصلات الألواح (MC4) أثناء سطوع الشمس ومرور التيار؟',
+    keywords: ['فصل', 'mc4', 'تحت الحمل', 'شمس', 'قوس كهربائي', 'شراره', 'خطر', 'سلامه'],
+    answer: 'لا أبدًا! يُمنع منعًا باتًا فصل وصلات MC4 تحت الحمل (أثناء توليد التيار)؛ لأن التيار المستمر (DC) يولّد قوسًا كهربائيًا مستمرًا وخطيرًا قد يصهر الموصل ويحرق اليد ويسبب حريقًا. يجب دائمًا فصل قاطع DC أولًا لتفريغ التيار، ثم فحص انعدام التيار قبل فتح أي وصلة MC4.',
+    tip: 'الألواح الشمسية تظل حية وتنتج جهدًا خطيرًا طالما يتعرض سطحها للضوء، حتى بعد إطفاء الإنفرتر.'
+  },
+  {
+    id: 'QA-41',
+    category: 'السلامة الكهربائية',
+    question: 'ما هي مخاطر غاز الهيدروجين في بطاريات الرصاص وكيف نتجنبها؟',
+    keywords: ['هيدروجين', 'غاز', 'انفجار', 'تهويه', 'رصاص', 'بطاريه', 'شراره', 'سلامه'],
+    answer: 'تطلق بطاريات الرصاص الحمضي (خاصة السائلة وعند الشحن السريع أو الزائد) كميات من غاز الهيدروجين القابل للاشتعال والانفجار. لتفادي الخطر: ضع البطاريات في مكان جيد التهوية (يفضّل تهوية علوية لأن الهيدروجين أخف من الهواء)، وتجنّب التدخين أو أي شرارة أو لحام أو وضع الإنفرتر/القواطع التي تشرّر فوقها مباشرةً.',
+    tip: 'بطاريات LiFePO4 وAGM المختومة أقل انبعاثًا للغاز، لكن التهوية تبقى قاعدة سلامة عامة.'
+  },
+  {
+    id: 'QA-42',
+    category: 'السلامة الكهربائية',
+    question: 'هل يُستخدم الماء لإطفاء حرائق البطاريات أو الكهرباء الشمسية؟',
+    keywords: ['حريق', 'اطفاء', 'طفايه', 'ماء', 'كهرباء', 'بطاريه', 'سلامه', 'fire'],
+    answer: 'لا تستخدم الماء أبدًا لإطفاء حريق كهربائي نشط أو لوحة إنفرتر لأنه موصل للتيار ويسبب صعقًا مميتًا! استخدم طفاية حريق مناسبة للحرائق الكهربائية مثل ثاني أكسيد الكربون (CO₂) أو البودرة الجافة (ABC) بعد فصل القواطع إن أمكن بأمان. وبالنسبة لحرائق بطاريات الليثيوم الكبيرة، أخلِ المكان واتصل بالدفاع المدني فورًا بسبب الانبعاثات السامة واحتمال إعادة الاشتعال.',
+    tip: 'وجود طفاية CO₂ أو ABC قرب غرفة الإنفرتر والبطاريات إجراء سلامة مهم ومنخفض التكلفة.'
+  },
+  {
+    id: 'QA-43',
+    category: 'السلامة الكهربائية',
+    question: 'ما هي إرشادات الأمان عند العمل فوق السطح أو فحص الألواح؟',
+    keywords: ['سطح', 'عمل', 'امان', 'سلامه', 'قفازات', 'عزل', 'ادوات', 'صعق', 'سقوط'],
+    answer: 'لا تعمل فوق السطح أثناء المطر أو الرياح القوية أو البلل. ارتدِ حذاءً غير قابل للانزلاق وقفازات عازلة، واستخدم أدوات معزولة (1000V) عند التعامل مع الأطراف الكهربائية، وتجنّب الوقوف أو المشي على زجاج الألواح لأنه قد يتشقق مجهريًا ويسبب تلفًا وخسارة إنتاج. ويجب تثبيت حبال أمان للأسطح المرتفعة أو المائلة.',
+    tip: 'أي عمل يتضمن جهد DC أعلى من 60V يُعد جهدًا يستلزم فنيًا مؤهلًا ومعدات عزل كاملة.'
+  },
+  {
+    id: 'QA-44',
+    category: 'السلامة الكهربائية',
+    question: 'ما سبب خطورة التيار المستمر المرتفع (أكثر من 100A) في جانب البطارية؟',
+    keywords: ['تيار مرتفع', '100a', 'امبير عالي', 'تيار مستمر', 'حراره', 'كوابل', 'بطاريه', 'سلامه'],
+    answer: 'عندما يتجاوز التيار المستمر 100A (كما يحدث عند تشغيل أحمال كبيرة على نظام 12V أو 24V)، ترتفع الفواقد الحرارية (I²R) بشكل تربيعي في الأسلاك والمفاصل والفيوزات، وتحتاج إلى كوابل نحاسية ضخمة ومكلفة جدًا مع مخاطر سخونة وحريق عند أي ارتخاء بسيط. لهذا يطلق نظامنا التحذير R60 ويوصي برفع الجهد إلى 24V أو 48V.',
+    tip: 'رفع الجهد من 12V إلى 48V يخفض التيار إلى الربع ويخفض الفاقد الحراري إلى 1/16!'
+  },
+  {
+    id: 'QA-45',
+    category: 'الألواح الشمسية',
+    question: 'هل تعمل الألواح الشمسية في الأيام الغائمة أو الممطرة؟',
+    keywords: ['غيوم', 'غائم', 'مطر', 'شتاء', 'ضوء', 'الواح', 'انتاج'],
+    answer: 'نعم، تعمل الألواح الشمسية بالضوء وليس بالحرارة، لكن إنتاجها ينخفض في الأيام الغائمة عادةً إلى نحو 10%–40% من قدرتها الاسمية حسب كثافة السحب. لهذا تُصمَّم المنظومة بأيام احتياط (Autonomy Days) في البطاريات لتعويض فترات الغيوم، ويكون منظم MPPT أفضل أداءً من PWM في الإضاءة المنخفضة.',
+    tip: 'في المناطق كثيرة الغيوم زِد أيام الاحتياط إلى 1.5–2 يوم مع ترشيد الأحمال الثقيلة.'
+  },
+  {
+    id: 'QA-46',
+    category: 'البطاريات',
+    question: 'ما هو عدد أيام الاحتياط (Autonomy Days) المناسب للمنزل؟',
+    keywords: ['ايام احتياط', 'احتياط', 'autonomy', 'يوم', 'يومين', 'بطاريه', 'تكلفه'],
+    answer: 'في المناطق المشمسة المستقرة (PSH ≥ 5 ساعة/يوم مثل أغلب مناطق اليمن) يكفي عادةً 1 إلى 1.5 يوم احتياط كخيار اقتصادي متوازن. أما إن كان المنزل في منطقة كثيرة الغيوم أو تعتمد فيه على الكهرباء لأجهزة طبية أو ضرورية لا تحتمل الانقطاع، فيُختار 2 يوم احتياط مع العلم أن ذلك يضاعف سعة وتكلفة بنك البطاريات تقريبًا.',
+    tip: 'جرّب تغيير حقل «أيام الاحتياط» في النظام الخبير لملاحظة أثره الفوري على سعة البطارية والتكلفة.'
+  }
+];
+
+/**
+ * تطبيع النص العربي لتوحيد الأشكال وتحسين دقة البحث والمطابقة.
+ */
+function normalizeArabic(text) {
+  return String(text || '')
+    .toLowerCase()
+    // إزالة التشكيل والتطويل
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    // توحيد الهمزات والألف
+    .replace(/[أإآٱ]/g, 'ا')
+    // توحيد التاء المربوطة والألف المقصورة
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    // إزالة الرموز وعلامات الترقيم مع إبقاء الحروف والأرقام العربية والإنجليزية
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripPrefixes(word) {
+  if (word.length <= 2) return word;
+  let w = word;
+  // إزالة «و» أو «ف» أو «ب» أو «ل» الملتصقة بالـ «ال» مثل «والبطاريات» -> «بطاريات»
+  if (/^[وفبكل]ال/.test(w) && w.length > 4) w = w.slice(3);
+  else if (w.startsWith('ال') && w.length > 3) w = w.slice(2);
+  else if (w.startsWith('و') && w.length > 4) w = w.slice(1);
+  return w;
+}
+
+function tokenize(text) {
+  const norm = normalizeArabic(text);
+  if (!norm) return [];
+  return norm
+    .split(' ')
+    .map((t) => stripPrefixes(t))
+    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+}
+
+// خريطة لربط كل كلمة مرادفة بمجموعتها المعرفية
+const SYNONYM_MAP = new Map();
+SYNONYM_GROUPS.forEach((group, groupIdx) => {
+  for (const term of group) {
+    const normTerm = normalizeArabic(term);
+    for (const part of normTerm.split(' ')) {
+      const clean = stripPrefixes(part);
+      if (clean.length >= 2) {
+        if (!SYNONYM_MAP.has(clean)) SYNONYM_MAP.set(clean, new Set());
+        SYNONYM_MAP.get(clean).add(groupIdx);
+      }
+    }
+  }
+});
+
+function expandTokenWithSynonyms(token) {
+  const result = new Set([token]);
+  const groups = SYNONYM_MAP.get(token);
+  if (groups) {
+    for (const gid of groups) {
+      result.add(`__SYN_${gid}__`);
+    }
+  }
+  return result;
+}
+
+function buildEntryIndex(entry) {
+  const rawTokens = new Set([
+    ...tokenize(entry.question),
+    ...tokenize(entry.category),
+    ...entry.keywords.flatMap((k) => tokenize(k))
+  ]);
+  const expanded = new Set();
+  for (const t of rawTokens) {
+    expanded.add(t);
+    const groups = SYNONYM_MAP.get(t);
+    if (groups) {
+      for (const gid of groups) expanded.add(`__SYN_${gid}__`);
+    }
+  }
+  const keywordSet = new Set(entry.keywords.flatMap((k) => tokenize(k)));
+  const normQuestion = normalizeArabic(entry.question);
+  return { rawTokens, expanded, keywordSet, normQuestion };
+}
+
+const ENTRY_INDEX = QA_KNOWLEDGE_BASE.map((entry) => ({
+  entry,
+  idx: buildEntryIndex(entry)
+}));
+
+/**
+ * أسئلة مقترحة شائعة تظهر عند عدم العثور على إجابة موثوقة أو لبدء الاستخدام السريع.
+ */
+const SUGGESTED_STARTER_IDS = ['QA-08', 'QA-16', 'QA-21', 'QA-01', 'QA-17', 'QA-29'];
+function getSuggestedQuestions(categoryFilter = null, limit = 6) {
+  const list = categoryFilter
+    ? QA_KNOWLEDGE_BASE.filter((q) => q.category === categoryFilter)
+    : SUGGESTED_STARTER_IDS.map((id) => QA_KNOWLEDGE_BASE.find((q) => q.id === id)).filter(Boolean);
+  return list.slice(0, limit).map((q) => ({ id: q.id, question: q.question, category: q.category }));
+}
+
+/**
+ * الدالة الرئيسية لقسم «اسأل الخبير».
+ * تتحقق من درجة المطابقة الدلالية والكلمية والمرادفات؛ فإذا كانت أقل من العتبة
+ * تصرّح بصراحة بعدم المعرفة دون اختلاق أي إجابة، وتقترح أقرب الأسئلة والمواضيع.
+ */
+function askExpert(query, options = {}) {
+  const rawQuery = String(query || '').trim();
+  const minThreshold = options.minThreshold ?? 0.32;
+
+  if (!rawQuery) {
+    return {
+      answered: false,
+      reason: 'EMPTY_QUERY',
+      query: '',
+      confidence: 0,
+      message: 'يرجى كتابة سؤالك حول الطاقة الشمسية أولًا، أو اختيار أحد الأسئلة الشائعة أدناه.',
+      bestMatch: null,
+      matchedTerms: [],
+      relatedQuestions: getSuggestedQuestions(null, 6)
+    };
+  }
+
+  const queryNorm = normalizeArabic(rawQuery);
+  const queryTokens = tokenize(rawQuery);
+
+  if (queryTokens.length === 0) {
+    return {
+      answered: false,
+      reason: 'TOO_SHORT',
+      query: rawQuery,
+      confidence: 0,
+      message: 'السؤال قصير جدًا أو لا يحتوي على كلمات مفتاحية تقنية واضحة. جرّب صياغة أدق حول الألواح أو البطاريات أو الإنفرتر أو السلامة.',
+      bestMatch: null,
+      matchedTerms: [],
+      relatedQuestions: getSuggestedQuestions(null, 6)
+    };
+  }
+
+  const uniqueQueryTokens = Array.from(new Set(queryTokens));
+  const scored = [];
+
+  for (const { entry, idx } of ENTRY_INDEX) {
+    let directHits = 0;
+    let synHits = 0;
+    let kwBonus = 0;
+    const matchedTerms = [];
+
+    for (const qt of uniqueQueryTokens) {
+      if (idx.rawTokens.has(qt)) {
+        directHits += 1;
+        matchedTerms.push(qt);
+        if (idx.keywordSet.has(qt)) kwBonus += 0.25;
+      } else if (qt.length >= 4 && Array.from(idx.rawTokens).some((rt) => rt.length >= 4 && (rt.startsWith(qt) || qt.startsWith(rt)))) {
+        directHits += 0.75;
+        matchedTerms.push(qt);
+      } else {
+        const exp = expandTokenWithSynonyms(qt);
+        let foundSyn = false;
+        for (const sym of exp) {
+          if (sym.startsWith('__SYN_') && idx.expanded.has(sym)) {
+            foundSyn = true;
+            break;
+          }
+        }
+        if (foundSyn) {
+          synHits += 1;
+          matchedTerms.push(qt);
+        }
+      }
+    }
+
+    // مكافأة تطابق العبارة أو السؤال المباشر
+    let phraseBonus = 0;
+    if (queryNorm.length >= 6 && idx.normQuestion.includes(queryNorm)) {
+      phraseBonus = 0.65;
+    } else if (queryNorm.length >= 8 && queryNorm.includes(idx.normQuestion)) {
+      phraseBonus = 0.55;
+    }
+
+    const totalHits = directHits + synHits * 0.85;
+    // نمنع المطابقات العرضية لكلمة واحدة غير كافية في الأسئلة الطويلة
+    const coverage = totalHits / uniqueQueryTokens.length;
+    const rawScore = (coverage * 0.72) + Math.min(0.28, kwBonus * 0.22) + phraseBonus;
+    const score = Math.min(1, rawScore);
+
+    // نعتبر السؤال ذو صلة فقط عند وجود مطابقة مباشرة/مرادف واحدة على الأقل
+    const validHitCount = directHits + synHits;
+
+    scored.push({
+      entry,
+      score,
+      coverage,
+      directHits,
+      synHits,
+      validHitCount,
+      matchedTerms: Array.from(new Set(matchedTerms))
+    });
+  }
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return b.directHits - a.directHits;
+  });
+
+  const top = scored[0];
+  const confidence = top ? Math.round(top.score * 100) : 0;
+
+  // شرط صارم لمنع الإجابات المختلقة أو المطابقات الضعيفة خارج نطاق الطاقة الشمسية
+  const isStrongEnough =
+    top &&
+    top.validHitCount >= 1 &&
+    (
+      top.score >= minThreshold &&
+      (uniqueQueryTokens.length <= 2 ? top.directHits >= 1 || top.synHits >= 1 : (top.directHits >= 1.5 || top.coverage >= 0.45))
+    );
+
+  // إيجاد أقرب الأسئلة ذات صلة (سواء وُجدت إجابة أو لا)
+  const nearMatches = scored
+    .filter((s) => s.validHitCount > 0 && (!isStrongEnough || s.entry.id !== top.entry.id))
+    .slice(0, 4)
+    .map((s) => ({
+      id: s.entry.id,
+      question: s.entry.question,
+      category: s.entry.category,
+      score: Math.round(s.score * 100)
+    }));
+
+  if (!isStrongEnough) {
+    const closestCategory = (top && top.validHitCount > 0) ? top.entry.category : null;
+    const fallbackSuggestions = nearMatches.length >= 2
+      ? nearMatches
+      : [
+          ...nearMatches,
+          ...getSuggestedQuestions(closestCategory, 4).filter(
+            (q) => !nearMatches.some((n) => n.id === q.id)
+          )
+        ].slice(0, 4);
+
+    return {
+      answered: false,
+      reason: 'OUT_OF_SCOPE',
+      query: rawQuery,
+      confidence,
+      closestCategory,
+      message: 'عذرًا، لا توجد لديّ إجابة موثوقة لهذا السؤال داخل قاعدة المعرفة الحالية. أنا لا أختلق إجابات خارج نطاق معرفتي في منظومات الطاقة الشمسية المنزلية.',
+      hint: closestCategory
+        ? `أقرب موضوع متوفر داخل قاعدة المعرفة هو «${closestCategory}». يمكنك تجربة أحد الأسئلة المقترحة أدناه.`
+        : 'يمكنك طرح سؤال حول: الألواح الشمسية، البطاريات، الإنفرتر، منظم الشحن، الأسلاك، الحمايات والتأريض، الصيانة، الأعطال الشائعة، أو السلامة.',
+      bestMatch: null,
+      matchedTerms: [],
+      relatedQuestions: fallbackSuggestions
+    };
+  }
+
+  // أسئلة قريبة من نفس التصنيف إن قلّت المطابقات المباشرة
+  const related = [...nearMatches];
+  if (related.length < 3) {
+    const sameCat = QA_KNOWLEDGE_BASE
+      .filter((q) => q.category === top.entry.category && q.id !== top.entry.id && !related.some((r) => r.id === q.id))
+      .slice(0, 3 - related.length)
+      .map((q) => ({ id: q.id, question: q.question, category: q.category, score: null }));
+    related.push(...sameCat);
+  }
+
+  return {
+    answered: true,
+    reason: 'MATCHED',
+    query: rawQuery,
+    confidence,
+    bestMatch: {
+      id: top.entry.id,
+      category: top.entry.category,
+      question: top.entry.question,
+      answer: top.entry.answer,
+      tip: top.entry.tip
+    },
+    matchedTerms: top.matchedTerms,
+    relatedQuestions: related
+  };
+}
+
+
+
+
+
+const STORAGE_KEY = 'solar_expert_system_state_v1';
+
+const state = {
+  input: structuredClone(PRESET_SCENARIOS.ready_medium.input),
+  result: null,
+  comparison: null
+};
+
+const els = {
+  regionSelect: document.getElementById('regionSelect'),
+  sunHours: document.getElementById('sunHours'),
+  autonomyDays: document.getElementById('autonomyDays'),
+  batteryType: document.getElementById('batteryType'),
+  panelWatts: document.getElementById('panelWatts'),
+  simultaneityFactor: document.getElementById('simultaneityFactor'),
+  availableRoofArea: document.getElementById('availableRoofArea'),
+  budgetLimitUsd: document.getElementById('budgetLimitUsd'),
+  catalogSelect: document.getElementById('catalogSelect'),
+  applianceList: document.getElementById('applianceList'),
+  validationErrors: document.getElementById('validationErrors'),
+  quickLoadBadge: document.getElementById('quick-load-badge'),
+  hdrRulesBadge: document.getElementById('hdr-rules-badge'),
+  engineRibbon: document.getElementById('engineRibbon'),
+  kpiGrid: document.getElementById('kpiGrid'),
+  energyFlowSvg: document.getElementById('energyFlowSvg'),
+  warningsContainer: document.getElementById('warningsContainer'),
+  recommendationsList: document.getElementById('recommendationsList'),
+  costBreakdown: document.getElementById('costBreakdown'),
+  rulesStatsBadge: document.getElementById('rulesStatsBadge'),
+  ruleSearch: document.getElementById('ruleSearch'),
+  ruleCategoryFilter: document.getElementById('ruleCategoryFilter'),
+  ruleStatusFilter: document.getElementById('ruleStatusFilter'),
+  rulesList: document.getElementById('rulesList'),
+  traceList: document.getElementById('traceList'),
+  memoryCountBadge: document.getElementById('memoryCountBadge'),
+  memoryTableBody: document.getElementById('memoryTableBody'),
+  comparisonTableWrap: document.getElementById('comparisonTableWrap'),
+  howModal: document.getElementById('howModal'),
+  howModalTitle: document.getElementById('howModalTitle'),
+  howModalBody: document.getElementById('howModalBody'),
+  closeHowModal: document.getElementById('closeHowModal'),
+  qaStatsBadge: document.getElementById('qaStatsBadge'),
+  askForm: document.getElementById('askForm'),
+  askInput: document.getElementById('askInput'),
+  btnAskClear: document.getElementById('btnAskClear'),
+  askQuickChips: document.getElementById('askQuickChips'),
+  askResultArea: document.getElementById('askResultArea'),
+  qaBrowseCount: document.getElementById('qaBrowseCount'),
+  qaCategoryChips: document.getElementById('qaCategoryChips'),
+  qaBrowseList: document.getElementById('qaBrowseList')
+};
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function fmtUsd(val) {
+  return `$${Number(val || 0).toLocaleString('en-US')}`;
+}
+
+function formatFactValue(val) {
+  if (Array.isArray(val)) {
+    if (val.length === 0) return 'لا يوجد';
+    if (typeof val[0] === 'object') return `${val.length} بنود أجهزة`;
+    return val.join('، ');
+  }
+  if (typeof val === 'boolean') return val ? 'نعم' : 'لا';
+  if (val === null || val === undefined || val === '') return '—';
+  return String(val);
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.input));
+  } catch {
+    // تجاهل قيود التخزين في بعض البيئات المعزولة
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    const v = validateAndNormalizeInput(parsed);
+    if (v.valid) {
+      state.input = { ...state.input, ...parsed };
+    }
+  } catch {
+    // تجاهل
+  }
+}
+
+function initSelectors() {
+  els.regionSelect.innerHTML = PSH_REGIONS.map(
+    (r) => `<option value="${r.id}">${escapeHtml(r.label)}</option>`
+  ).join('');
+
+  els.panelWatts.innerHTML = STANDARD_PANEL_WATTS.map(
+    (w) => `<option value="${w}">${w} واط</option>`
+  ).join('');
+
+  els.catalogSelect.innerHTML = APPLIANCE_CATALOG.map(
+    (a, idx) => `<option value="${idx}">${escapeHtml(a.name)} (${a.watts}W${a.inductive ? ' · حثي' : ''})</option>`
+  ).join('');
+}
+
+function syncFormFromState() {
+  els.regionSelect.value = state.input.regionId || 'custom';
+  els.sunHours.value = state.input.sunHours;
+  els.autonomyDays.value = state.input.autonomyDays;
+  els.batteryType.value = state.input.batteryType;
+  els.panelWatts.value = state.input.panelWatts;
+  els.simultaneityFactor.value = state.input.simultaneityFactor ?? 0.85;
+  els.availableRoofArea.value = state.input.availableRoofArea > 0 ? state.input.availableRoofArea : '';
+  els.budgetLimitUsd.value = state.input.budgetLimitUsd > 0 ? state.input.budgetLimitUsd : '';
+  renderAppliances();
+}
+
+function renderAppliances() {
+  const totalConnected = state.input.appliances.reduce(
+    (acc, a) => acc + (Number(a.count) || 0) * (Number(a.watts) || 0),
+    0
+  );
+  els.quickLoadBadge.textContent = `${Math.round(totalConnected)} W`;
+
+  els.applianceList.innerHTML = state.input.appliances.map((a, idx) => {
+    const wh = Math.round((Number(a.count) || 0) * (Number(a.watts) || 0) * (Number(a.hours) || 0));
+    return `
+      <div class="app-item" data-index="${idx}">
+        <div class="app-item-top">
+          <input type="text" value="${escapeHtml(a.name)}" data-field="name" aria-label="اسم الجهاز" />
+          <button type="button" class="btn btn-danger btn-sm" data-action="remove" title="حذف">✕</button>
+        </div>
+        <div class="app-item-nums">
+          <label class="app-mini-field">
+            <span>العدد</span>
+            <input type="number" min="1" step="1" value="${a.count}" data-field="count" />
+          </label>
+          <label class="app-mini-field">
+            <span>القدرة (W)</span>
+            <input type="number" min="1" step="1" value="${a.watts}" data-field="watts" />
+          </label>
+          <label class="app-mini-field">
+            <span>الساعات/يوم</span>
+            <input type="number" min="0" max="24" step="0.5" value="${a.hours}" data-field="hours" />
+          </label>
+        </div>
+        <div class="app-item-flags">
+          <div>
+            <label><input type="checkbox" ${a.inductive ? 'checked' : ''} data-field="inductive" /> حمل حثي (إقلاع ×${a.inductive ? (a.surgeFactor || 3) : 1})</label>
+            <label style="margin-right:8px;"><input type="checkbox" ${a.sensitive ? 'checked' : ''} data-field="sensitive" /> حساس</label>
+          </div>
+          <span class="app-wh-badge">${wh} Wh/يوم</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function readInputFromForm() {
+  state.input.sunHours = Number(els.sunHours.value);
+  state.input.autonomyDays = Number(els.autonomyDays.value);
+  state.input.batteryType = els.batteryType.value;
+  state.input.panelWatts = Number(els.panelWatts.value);
+  state.input.simultaneityFactor = Number(els.simultaneityFactor.value);
+  state.input.availableRoofArea = els.availableRoofArea.value === '' ? 0 : Number(els.availableRoofArea.value);
+  state.input.budgetLimitUsd = els.budgetLimitUsd.value === '' ? 0 : Number(els.budgetLimitUsd.value);
+}
+
+function evaluateAndRender() {
+  readInputFromForm();
+  const validation = validateAndNormalizeInput(state.input);
+
+  if (!validation.valid) {
+    els.validationErrors.style.display = 'block';
+    els.validationErrors.innerHTML = validation.errors.map((e) => `• ${escapeHtml(e)}`).join('<br/>');
+    return;
+  }
+
+  els.validationErrors.style.display = 'none';
+  saveState();
+
+  const result = runExpertSystem(state.input);
+  state.result = result;
+  state.comparison = compareBatteryTechnologies(state.input);
+
+  els.hdrRulesBadge.textContent = `${result.meta.totalRules} قاعدة إنتاجية`;
+  renderRibbon(result);
+  renderKpis(result);
+  renderFlowSvg(result);
+  renderWarnings(result);
+  renderRecommendations(result);
+  renderCostBreakdown(result);
+  populateCategoryFilter(result);
+  renderRules(result);
+  renderTrace(result);
+  renderWorkingMemory(result);
+  renderComparison(state.comparison);
+}
+
+function renderRibbon(result) {
+  const s = result.summary;
+  els.engineRibbon.innerHTML = `
+    <span>✅ اكتمل الاستدلال الأمامي حتى <strong>نقطة الثبات</strong></span>
+    <span>القواعد المشتعلة: <strong>${result.meta.firedCount} / ${result.meta.totalRules}</strong></span>
+    <span>الحقائق في ذاكرة العمل: <strong>${result.workingMemory.length}</strong></span>
+    <span>تصنيف المنظومة: <strong>${escapeHtml(s.loadClassLabel)} (${s.systemVoltage}V)</strong></span>
+    <span>التحذيرات: <strong>${result.warnings.length}</strong></span>
+  `;
+}
+
+function renderKpis(result) {
+  const s = result.summary;
+  const cards = [
+    {
+      cls: 'amber',
+      label: 'الطاقة اليومية المطلوبة',
+      value: `${s.dailyEnergyKwh} kWh`,
+      sub: `${s.dailyEnergyWh} Wh/يوم (${s.loadClassLabel})`,
+      howKey: 'dailyEnergyKwh'
+    },
+    {
+      cls: 'navy',
+      label: 'أقصى حمل / حمل الإقلاع',
+      value: `${s.peakLoadW} W`,
+      sub: `إقلاع مع الأحمال الحثية: ${s.peakSurgeW} W`,
+      howKey: 'peakSurgeW'
+    },
+    {
+      cls: 'violet',
+      label: 'جهد المنظومة',
+      value: `${s.systemVoltage} V DC`,
+      sub: `أقصى تيار مستمر: ${s.maxDcCurrentA} A`,
+      howKey: 'systemVoltage'
+    },
+    {
+      cls: 'sky',
+      label: 'الإنفرتر المقترح',
+      value: `${s.inverterSizeW} W`,
+      sub: `${s.inverterWaveform}`,
+      howKey: 'inverterSizeW'
+    },
+    {
+      cls: 'amber',
+      label: 'الألواح الشمسية',
+      value: `${s.panelCount} × ${s.panelWatts} W`,
+      sub: `الإجمالي: ${s.installedPvW} W | إنتاج: ${s.estimatedGenKwh} kWh/يوم`,
+      howKey: 'panelCount'
+    },
+    {
+      cls: 'emerald',
+      label: 'مساحة السطح المطلوبة',
+      value: `${s.requiredRoofAreaM2} م²`,
+      sub: `مساحة الألواح صافية: ${s.rawPanelAreaM2} م² (+20% ممرات)`,
+      howKey: 'requiredRoofAreaM2',
+      rtl: true
+    },
+    {
+      cls: 'emerald',
+      label: 'بنك البطاريات',
+      value: `${s.batteryActualKwh} kWh`,
+      sub: `${s.batteryActualAh} Ah @ ${s.systemVoltage}V | DoD ${Math.round(s.batteryDod * 100)}%`,
+      howKey: 'batteryActualKwh'
+    },
+    {
+      cls: 'sky',
+      label: 'منظم الشحن',
+      value: `${s.controllerType} ${s.controllerAmps} A`,
+      sub: `${s.controllerAdvice}`,
+      howKey: 'controllerAmps'
+    },
+    {
+      cls: 'rose',
+      label: 'الميزانية التقديرية',
+      value: fmtUsd(s.estimatedCostUsd),
+      sub: `تقدير 10 سنوات: ${fmtUsd(s.estimated10YrCostUsd)}`,
+      howKey: 'estimatedCostUsd'
+    }
+  ];
+
+  els.kpiGrid.innerHTML = cards.map((c) => `
+    <div class="kpi-card ${c.cls}">
+      <div class="kpi-label">
+        <span>${escapeHtml(c.label)}</span>
+        <button type="button" class="why-chip" data-how="${c.howKey}">كيف؟</button>
+      </div>
+      <div class="kpi-value${c.rtl ? ' rtl' : ''}">${escapeHtml(c.value)}</div>
+      <div class="kpi-sub">${escapeHtml(c.sub)}</div>
+    </div>
+  `).join('');
+}
+
+function renderFlowSvg(result) {
+  const s = result.summary;
+  els.energyFlowSvg.innerHTML = `
+    <svg viewBox="0 0 880 150" width="100%" style="max-width:880px; display:block; margin:0 auto;" role="img" aria-label="مخطط تدفق الطاقة الشمسية">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7" />
+        </marker>
+      </defs>
+      <!-- Arrows (RTL right to left) -->
+      <line x1="705" y1="75" x2="645" y2="75" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow)" />
+      <line x1="505" y1="75" x2="445" y2="75" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow)" />
+      <line x1="305" y1="75" x2="245" y2="75" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow)" />
+      <line x1="165" y1="115" x2="165" y2="115" stroke="#10b981" stroke-width="2" />
+
+      <!-- Node 1: Solar Panels -->
+      <rect x="708" y="25" width="155" height="100" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+      <text x="785" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">☀️ الألواح الشمسية</text>
+      <text x="785" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${s.panelCount} × ${s.panelWatts} W</text>
+      <text x="785" y="102" text-anchor="middle" font-size="12" fill="#475569">${s.installedPvW} W | ${s.requiredRoofAreaM2} م²</text>
+
+      <!-- Node 2: Charge Controller -->
+      <rect x="508" y="25" width="134" height="100" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+      <text x="575" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#075985">🎛️ منظم الشحن</text>
+      <text x="575" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${escapeHtml(s.controllerType)}</text>
+      <text x="575" y="102" text-anchor="middle" font-size="12" fill="#475569">${s.controllerAmps} A @ ${s.systemVoltage}V</text>
+
+      <!-- Node 3: Batteries -->
+      <rect x="308" y="25" width="134" height="100" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+      <text x="375" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">🔋 البطاريات</text>
+      <text x="375" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${s.batteryActualKwh} kWh</text>
+      <text x="375" y="102" text-anchor="middle" font-size="12" fill="#475569">${s.batteryActualAh} Ah | DoD ${Math.round(s.batteryDod * 100)}%</text>
+
+      <!-- Node 4: Inverter + Load -->
+      <rect x="20" y="25" width="222" height="100" rx="14" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2" />
+      <text x="131" y="54" text-anchor="middle" font-size="14" font-weight="800" fill="#4c1d95">⚡ الإنفرتر ← الأحمال المنزلية</text>
+      <text x="131" y="79" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">${s.inverterSizeW} W (إقلاع ${s.inverterSurgeRatingW} W)</text>
+      <text x="131" y="102" text-anchor="middle" font-size="12" fill="#475569">${s.dailyEnergyKwh} kWh/يوم | ذروة ${s.peakLoadW} W</text>
+    </svg>
+  `;
+}
+
+function renderWarnings(result) {
+  if (result.warnings.length === 0) {
+    els.warningsContainer.innerHTML = `<div class="alert-item alert-low"><strong>✅ لا توجد تحذيرات حرجة:</strong> التصميم الحالي متوازن مع معلمات المساحة والجهد والميزانية المدخلة.</div>`;
+    return;
+  }
+  els.warningsContainer.innerHTML = result.warnings.map((w) => `
+    <div class="alert-item alert-${escapeHtml(w.severity)}">
+      <div class="alert-head">
+        <span>⚠ ${escapeHtml(w.title)}</span>
+        <span class="badge badge-rule">${escapeHtml(w.ruleId)}</span>
+      </div>
+      <div>${escapeHtml(w.message)}</div>
+    </div>
+  `).join('');
+}
+
+function renderRecommendations(result) {
+  if (result.recommendations.length === 0) {
+    els.recommendationsList.innerHTML = '<li>لا توجد توصيات إضافية لهذا السيناريو.</li>';
+    return;
+  }
+  els.recommendationsList.innerHTML = result.recommendations.map(
+    (r) => `<li><span class="badge badge-rule">${escapeHtml(r.ruleId)}</span> ${escapeHtml(r.text)}</li>`
+  ).join('');
+}
+
+function renderCostBreakdown(result) {
+  const cb = result.summary.costBreakdown;
+  const total = Math.max(1, result.summary.estimatedCostUsd);
+  const rows = [
+    { label: 'الألواح الشمسية', val: cb.panels, color: '#f59e0b' },
+    { label: 'بنك البطاريات', val: cb.batteries, color: '#10b981' },
+    { label: 'الإنفرتر', val: cb.inverter, color: '#6d28d9' },
+    { label: 'منظم الشحن', val: cb.controller, color: '#0284c7' },
+    { label: 'القواعد والأسلاك والتركيب (18%)', val: cb.bos, color: '#475569' }
+  ];
+  els.costBreakdown.innerHTML = `
+    <div class="cost-bar-wrap">
+      ${rows.map((r) => {
+        const pct = Math.round((r.val / total) * 100);
+        return `
+          <div class="cost-row">
+            <strong>${escapeHtml(r.label)}</strong>
+            <div class="cost-track"><div class="cost-fill" style="width:${pct}%; background:${r.color};"></div></div>
+            <span class="num">${fmtUsd(r.val)} (${pct}%)</span>
+          </div>
+        `;
+      }).join('')}
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-weight:800;">
+        <span>الإجمالي الأولي التقديري</span>
+        <span class="num">${fmtUsd(result.summary.estimatedCostUsd)}</span>
+      </div>
+      <div style="font-size:0.82rem; color:var(--text-soft);">
+        تكوين البطاريات المقترح: <strong>${escapeHtml(result.summary.batteryConfigText)}</strong>.
+        التكلفة التقديرية خلال 10 سنوات: <strong class="num">${fmtUsd(result.summary.estimated10YrCostUsd)}</strong>.
+      </div>
+    </div>
+  `;
+}
+
+function populateCategoryFilter(result) {
+  const prev = els.ruleCategoryFilter.value;
+  const cats = Array.from(new Set(result.rulesStatus.map((r) => r.category)));
+  els.ruleCategoryFilter.innerHTML = `<option value="ALL">كل التصنيفات</option>` + cats.map(
+    (c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`
+  ).join('');
+  if (cats.includes(prev)) els.ruleCategoryFilter.value = prev;
+}
+
+function renderRules(result) {
+  if (!result) return;
+  const q = els.ruleSearch.value.trim().toLowerCase();
+  const cat = els.ruleCategoryFilter.value;
+  const status = els.ruleStatusFilter.value;
+
+  const filtered = result.rulesStatus.filter((r) => {
+    if (cat !== 'ALL' && r.category !== cat) return false;
+    if (status === 'FIRED' && !r.fired) return false;
+    if (status === 'UNFIRED' && r.fired) return false;
+    if (q) {
+      const hay = `${r.id} ${r.name} ${r.category} ${r.ifText} ${r.thenText} ${r.rationale}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  els.rulesStatsBadge.textContent = `مشتعلة: ${result.meta.firedCount} | غير مشتعلة: ${result.meta.unfiredCount} | المعروض: ${filtered.length}`;
+
+  els.rulesList.innerHTML = filtered.map((r) => `
+    <article class="rule-card ${r.fired ? 'fired' : 'unfired'}">
+      <div class="rule-head">
+        <div>
+          <span class="badge badge-rule">${escapeHtml(r.id)}</span>
+          <strong style="margin-right:6px;">${escapeHtml(r.name)}</strong>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-cat">${escapeHtml(r.category)} · أولوية ${r.priority}</span>
+          ${r.fired
+            ? `<span class="badge badge-fired">اشتعلت · خطوة #${r.firedStep}</span>`
+            : `<span class="badge badge-unfired">لم تشتعل</span>`}
+        </div>
+      </div>
+      <div class="rule-logic">
+        <div><span class="kw-if">إذا (IF):</span> ${escapeHtml(r.ifText)}</div>
+        <div><span class="kw-then">إذن (THEN):</span> ${escapeHtml(r.thenText)}</div>
+      </div>
+      <div class="rule-rationale">التعليل الهندسي: ${escapeHtml(r.rationale)}</div>
+      ${r.fired && r.explanation ? `<div class="rule-exp">نتيجة التطبيق: ${escapeHtml(r.explanation)}</div>` : ''}
+    </article>
+  `).join('') || '<p style="color:var(--text-soft);">لا توجد قواعد مطابقة للبحث.</p>';
+}
+
+function renderTrace(result) {
+  els.traceList.innerHTML = result.trace.map((t) => `
+    <div class="trace-item">
+      <div class="trace-top">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="trace-step-num">الخطوة ${t.step}</span>
+          <span class="badge badge-rule">${escapeHtml(t.ruleId)}</span>
+          <strong>${escapeHtml(t.ruleName)}</strong>
+        </div>
+        <span class="badge badge-cat">أولوية ${t.priority} | المرشحون في جدول الأعمال: ${t.agendaSize}</span>
+      </div>
+      <div style="font-size:0.89rem; margin:4px 0;">${escapeHtml(t.explanation)}</div>
+      <div style="font-size:0.78rem; color:var(--text-soft);">القواعد الجاهزة وقتها: ${escapeHtml(t.agendaCandidates.join('، '))}</div>
+      ${t.addedFacts.length > 0 ? `
+        <div class="trace-facts">
+          ${t.addedFacts.map((f) => `<span class="fact-pill">${escapeHtml(f.label)}: <strong>${escapeHtml(formatFactValue(f.value))}</strong> ${escapeHtml(f.unit)}</span>`).join('')}
+        </div>
+      ` : ''}
+      ${t.warningsAdded.length > 0 ? `<div style="margin-top:6px; font-size:0.82rem; color:#9f1239;">⚠ تحذيرات أُضيفت: ${escapeHtml(t.warningsAdded.join('، '))}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderWorkingMemory(result) {
+  els.memoryCountBadge.textContent = `${result.workingMemory.length} حقيقة`;
+  els.memoryTableBody.innerHTML = result.workingMemory.map((f) => `
+    <tr>
+      <td><code>${escapeHtml(f.key)}</code></td>
+      <td>${escapeHtml(f.label)}</td>
+      <td class="num"><strong>${escapeHtml(formatFactValue(f.value))}</strong></td>
+      <td>${escapeHtml(f.unit || '—')}</td>
+      <td><span class="badge badge-cat">${escapeHtml(f.category)}</span></td>
+      <td>${f.source === 'إدخال المستخدم' ? 'إدخال المستخدم' : `<span class="badge badge-rule">${escapeHtml(f.source)}</span> (خطوة ${f.step})`}</td>
+    </tr>
+  `).join('');
+}
+
+function renderComparison(cmp) {
+  const li = cmp.lithium.summary;
+  const la = cmp.lead_acid.summary;
+  const rows = [
+    ['التقنية', li.batteryLabel, la.batteryLabel],
+    ['عمق التفريغ المسموح (DoD)', `${Math.round(li.batteryDod * 100)}%`, `${Math.round(la.batteryDod * 100)}%`],
+    ['كفاءة التفريغ', `${Math.round(li.batteryEfficiency * 100)}%`, `${Math.round(la.batteryEfficiency * 100)}%`],
+    ['جهد المنظومة', `${li.systemVoltage} V`, `${la.systemVoltage} V`],
+    ['السعة الاسمية المطلوبة', `${li.batteryKwhRequired} kWh (${li.batteryAhRequired} Ah)`, `${la.batteryKwhRequired} kWh (${la.batteryAhRequired} Ah)`],
+    ['السعة الفعلية لبنك البطاريات', `${li.batteryActualKwh} kWh (${li.batteryActualAh} Ah)`, `${la.batteryActualKwh} kWh (${la.batteryActualAh} Ah)`],
+    ['عدد الألواح الشمسية', `${li.panelCount} × ${li.panelWatts} W (${li.installedPvW} W)`, `${la.panelCount} × ${la.panelWatts} W (${la.installedPvW} W)`],
+    ['مساحة السطح المطلوبة', `${li.requiredRoofAreaM2} م²`, `${la.requiredRoofAreaM2} م²`],
+    ['منظم الشحن', `${li.controllerType} ${li.controllerAmps} A`, `${la.controllerType} ${la.controllerAmps} A`],
+    ['التكلفة الأولية التقديرية', fmtUsd(li.estimatedCostUsd), fmtUsd(la.estimatedCostUsd)],
+    ['التكلفة التقديرية خلال 10 سنوات', fmtUsd(li.estimated10YrCostUsd), fmtUsd(la.estimated10YrCostUsd)]
+  ];
+
+  els.comparisonTableWrap.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>المعيار</th>
+          <th>ليثيوم (LiFePO4)</th>
+          <th>رصاص حمضي (AGM/Gel)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(([k, v1, v2]) => `<tr><td><strong>${escapeHtml(k)}</strong></td><td>${escapeHtml(v1)}</td><td>${escapeHtml(v2)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function openHowModal(key) {
+  if (!state.result) return;
+  const info = state.result.howMap[key];
+  if (!info) return;
+  els.howModalTitle.textContent = `كيف وصل النظام إلى: ${info.label}؟`;
+  els.howModalBody.innerHTML = `
+    <p style="font-size:1.05rem; margin:6px 0 12px;">
+      النتيجة: <strong>${escapeHtml(formatFactValue(info.value))} ${escapeHtml(info.unit)}</strong>
+    </p>
+    <div class="rule-logic">
+      <div><strong>القاعدة المسؤولة:</strong> <span class="badge badge-rule">${escapeHtml(info.derivedByRule)}</span> ${escapeHtml(info.ruleName)} (الخطوة #${info.step})</div>
+      <div style="margin-top:6px;"><span class="kw-if">الشرط (IF):</span> ${escapeHtml(info.ifText)}</div>
+    </div>
+    <p style="font-size:0.92rem;"><strong>الشرح الفعلي:</strong> ${escapeHtml(info.explanation)}</p>
+    <p style="font-size:0.86rem; color:var(--text-soft);"><strong>التبرير الهندسي:</strong> ${escapeHtml(info.rationale)}</p>
+  `;
+  els.howModal.classList.add('open');
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildMarkdownSummary(result) {
+  const s = result.summary;
+  const lines = [
+    '# ملخص تصميم منظومة الطاقة الشمسية المنزلية',
+    '',
+    `- **الطاقة اليومية:** ${s.dailyEnergyKwh} kWh/يوم (${s.dailyEnergyWh} Wh)`,
+    `- **أقصى حمل متزامن:** ${s.peakLoadW} W`,
+    `- **حمل الإقلاع الأقصى:** ${s.peakSurgeW} W`,
+    `- **جهد المنظومة:** ${s.systemVoltage} V DC`,
+    `- **الإنفرتر المقترح:** ${s.inverterSizeW} W (${s.inverterWaveform})`,
+    `- **الألواح الشمسية:** ${s.panelCount} × ${s.panelWatts} W = ${s.installedPvW} W`,
+    `- **مساحة السطح المطلوبة:** ${s.requiredRoofAreaM2} م²`,
+    `- **البطاريات:** ${s.batteryActualKwh} kWh (${s.batteryActualAh} Ah @ ${s.systemVoltage}V) — ${s.batteryLabel} (DoD ${Math.round(s.batteryDod * 100)}%)`,
+    `- **تكوين الربط:** ${s.batteryConfigText}`,
+    `- **منظم الشحن:** ${s.controllerType} ${s.controllerAmps} A`,
+    `- **الميزانية التقديرية:** $${s.estimatedCostUsd} (تقدير 10 سنوات: $${s.estimated10YrCostUsd})`,
+    '',
+    `## القواعد التي اشتعلت (${result.meta.firedCount}/${result.meta.totalRules})`,
+    ...result.trace.map((t) => `${t.step}. **${t.ruleId}** (${t.ruleName}): ${t.explanation}`),
+    '',
+    '## التحذيرات',
+    ...(result.warnings.length > 0
+      ? result.warnings.map((w) => `- [${w.ruleId}] **${w.title}**: ${w.message}`)
+      : ['- لا توجد تحذيرات حرجة.'])
+  ];
+  return lines.join('\n');
+}
+
+function bindEvents() {
+  // Region selector updates PSH
+  els.regionSelect.addEventListener('change', () => {
+    const region = PSH_REGIONS.find((r) => r.id === els.regionSelect.value);
+    state.input.regionId = els.regionSelect.value;
+    if (region && region.psh !== null) {
+      els.sunHours.value = region.psh;
+    }
+    evaluateAndRender();
+  });
+
+  // Live updates on system parameters
+  ['sunHours', 'autonomyDays', 'batteryType', 'panelWatts', 'simultaneityFactor', 'availableRoofArea', 'budgetLimitUsd'].forEach((id) => {
+    els[id].addEventListener('change', evaluateAndRender);
+    els[id].addEventListener('input', () => {
+      if (id === 'sunHours') els.regionSelect.value = 'custom';
+    });
+  });
+
+  document.getElementById('btn-run-engine').addEventListener('click', evaluateAndRender);
+
+  document.getElementById('btn-add-catalog').addEventListener('click', () => {
+    const idx = Number(els.catalogSelect.value);
+    const item = APPLIANCE_CATALOG[idx];
+    if (!item) return;
+    state.input.appliances.push(structuredClone(item));
+    renderAppliances();
+    evaluateAndRender();
+  });
+
+  document.getElementById('btn-add-custom').addEventListener('click', () => {
+    state.input.appliances.push({
+      name: 'جهاز جديد',
+      count: 1,
+      watts: 100,
+      hours: 3,
+      inductive: false,
+      surgeFactor: 1.0,
+      sensitive: false
+    });
+    renderAppliances();
+    evaluateAndRender();
+  });
+
+  // Appliance delegation
+  els.applianceList.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action="remove"]');
+    if (!btn) return;
+    const item = btn.closest('.app-item');
+    const idx = Number(item.dataset.index);
+    state.input.appliances.splice(idx, 1);
+    renderAppliances();
+    evaluateAndRender();
+  });
+
+  els.applianceList.addEventListener('input', (e) => {
+    const item = e.target.closest('.app-item');
+    if (!item) return;
+    const idx = Number(item.dataset.index);
+    const field = e.target.dataset.field;
+    if (!field) return;
+    if (field === 'inductive') {
+      state.input.appliances[idx].inductive = e.target.checked;
+      state.input.appliances[idx].surgeFactor = e.target.checked ? 3.0 : 1.0;
+    } else if (field === 'sensitive') {
+      state.input.appliances[idx].sensitive = e.target.checked;
+    } else if (field === 'name') {
+      state.input.appliances[idx].name = e.target.value;
+    } else {
+      state.input.appliances[idx][field] = Number(e.target.value);
+    }
+    const badge = item.querySelector('.app-wh-badge');
+    const a = state.input.appliances[idx];
+    badge.textContent = `${Math.round((Number(a.count) || 0) * (Number(a.watts) || 0) * (Number(a.hours) || 0))} Wh/يوم`;
+    const totalConnected = state.input.appliances.reduce(
+      (acc, ap) => acc + (Number(ap.count) || 0) * (Number(ap.watts) || 0),
+      0
+    );
+    els.quickLoadBadge.textContent = `${Math.round(totalConnected)} W`;
+  });
+
+  els.applianceList.addEventListener('change', (e) => {
+    if (e.target.dataset.field === 'inductive') renderAppliances();
+    evaluateAndRender();
+  });
+
+  // Presets
+  document.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = PRESET_SCENARIOS[btn.dataset.preset];
+      if (!preset) return;
+      state.input = structuredClone(preset.input);
+      syncFormFromState();
+      evaluateAndRender();
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+    });
+  });
+
+  // Rules filtering
+  els.ruleSearch.addEventListener('input', () => renderRules(state.result));
+  els.ruleCategoryFilter.addEventListener('change', () => renderRules(state.result));
+  els.ruleStatusFilter.addEventListener('change', () => renderRules(state.result));
+
+  // How modal
+  els.kpiGrid.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-how]');
+    if (!chip) return;
+    openHowModal(chip.dataset.how);
+  });
+  els.closeHowModal.addEventListener('click', () => els.howModal.classList.remove('open'));
+  els.howModal.addEventListener('click', (e) => {
+    if (e.target === els.howModal) els.howModal.classList.remove('open');
+  });
+
+  // Exports
+  document.getElementById('btn-export-json').addEventListener('click', () => {
+    if (!state.result) return;
+    downloadFile('solar-expert-design.json', JSON.stringify(state.result, null, 2), 'application/json;charset=utf-8');
+  });
+  document.getElementById('btn-export-md').addEventListener('click', () => {
+    if (!state.result) return;
+    downloadFile('solar-expert-summary.md', buildMarkdownSummary(state.result), 'text/markdown;charset=utf-8');
+  });
+}
+
+// ── قسم «اسأل الخبير» (Q&A Knowledge Base) ─────────────────────────────────
+let activeQaCategory = 'ALL';
+
+function renderQaBrowser(category = 'ALL') {
+  activeQaCategory = category;
+  const items = category === 'ALL'
+    ? QA_KNOWLEDGE_BASE
+    : QA_KNOWLEDGE_BASE.filter((q) => q.category === category);
+
+  els.qaBrowseCount.textContent = `${items.length} / ${QA_KNOWLEDGE_BASE.length} سؤال`;
+  els.qaCategoryChips.innerHTML = [
+    `<button type="button" class="qa-chip ${category === 'ALL' ? 'active' : ''}" data-qa-cat="ALL">الكل (${QA_KNOWLEDGE_BASE.length})</button>`,
+    ...QA_CATEGORIES.map((c) => {
+      const cnt = QA_KNOWLEDGE_BASE.filter((q) => q.category === c).length;
+      return `<button type="button" class="qa-chip ${category === c ? 'active' : ''}" data-qa-cat="${escapeHtml(c)}">${escapeHtml(c)} (${cnt})</button>`;
+    })
+  ].join('');
+
+  els.qaBrowseList.innerHTML = items.map((q) => `
+    <details class="qa-kb-item">
+      <summary>
+        <span>${escapeHtml(q.question)}</span>
+        <span style="display:inline-flex; gap:6px;">
+          <span class="badge badge-cat">${escapeHtml(q.category)}</span>
+          <span class="badge badge-rule">${escapeHtml(q.id)}</span>
+        </span>
+      </summary>
+      <p>${escapeHtml(q.answer)}</p>
+      ${q.tip ? `<div class="qa-tip">💡 نصيحة عملية: ${escapeHtml(q.tip)}</div>` : ''}
+    </details>
+  `).join('');
+}
+
+function renderAskResult(res) {
+  if (!res) {
+    els.askResultArea.innerHTML = '';
+    return;
+  }
+
+  const relatedHtml = (res.relatedQuestions && res.relatedQuestions.length > 0)
+    ? `
+      <div style="margin-top:10px;">
+        <strong style="font-size:0.86rem; color:var(--text-muted);">أسئلة قريبة مقترحة:</strong>
+        <div class="qa-related-list">
+          ${res.relatedQuestions.map((r) => `
+            <button type="button" class="qa-chip" data-ask-q="${escapeHtml(r.question)}">
+              ${escapeHtml(r.question)}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `
+    : '';
+
+  if (!res.answered) {
+    els.askResultArea.innerHTML = `
+      <div class="qa-refusal-card" role="status">
+        <div class="qa-answer-head">
+          <strong>🤔 خارج نطاق قاعدة المعرفة (لا توجد إجابة موثوقة)</strong>
+          <span class="badge badge-unfired">ثقة: ${res.confidence}%</span>
+        </div>
+        <p class="qa-answer-text">${escapeHtml(res.message)}</p>
+        ${res.hint ? `<div class="qa-tip">${escapeHtml(res.hint)}</div>` : ''}
+        ${relatedHtml}
+      </div>
+    `;
+    return;
+  }
+
+  const bm = res.bestMatch;
+  const matchedBadge = res.matchedTerms.length > 0
+    ? `<span class="badge badge-cat">كلمات مطابقة: ${escapeHtml(res.matchedTerms.join('، '))}</span>`
+    : '';
+
+  els.askResultArea.innerHTML = `
+    <div class="qa-answer-card" role="status">
+      <div class="qa-answer-head">
+        <div>
+          <span class="badge badge-rule">${escapeHtml(bm.id)}</span>
+          <span class="badge badge-cat">${escapeHtml(bm.category)}</span>
+        </div>
+        <span class="badge badge-fired">تطابق: ${res.confidence}%</span>
+      </div>
+      <h3 style="margin:4px 0 6px; font-size:1.02rem; color:var(--navy);">${escapeHtml(bm.question)}</h3>
+      <p class="qa-answer-text">${escapeHtml(bm.answer)}</p>
+      ${bm.tip ? `<div class="qa-tip">💡 نصيحة عملية: ${escapeHtml(bm.tip)}</div>` : ''}
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">${matchedBadge}</div>
+      ${relatedHtml}
+    </div>
+  `;
+}
+
+function handleAskQuery(text) {
+  els.askInput.value = text;
+  const res = askExpert(text);
+  renderAskResult(res);
+  return res;
+}
+
+function initAskExpert() {
+  if (!els.askForm) return;
+  els.qaStatsBadge.textContent = `${QA_KNOWLEDGE_BASE.length} سؤالًا وإجابة · ${QA_CATEGORIES.length} محاور`;
+
+  const starters = getSuggestedQuestions(null, 5);
+  els.askQuickChips.innerHTML = [
+    ...starters.map((s) => `<button type="button" class="qa-chip" data-ask-q="${escapeHtml(s.question)}">${escapeHtml(s.question)}</button>`),
+    `<button type="button" class="qa-chip test-oos" data-ask-q="ما هي وصفة عمل الكبسة؟">اختبار خارج النطاق: وصفة الكبسة</button>`
+  ].join('');
+
+  els.askForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    handleAskQuery(els.askInput.value);
+  });
+
+  els.btnAskClear.addEventListener('click', () => {
+    els.askInput.value = '';
+    renderAskResult(null);
+    els.askInput.focus();
+  });
+
+  document.getElementById('tab-ask').addEventListener('click', (e) => {
+    const qBtn = e.target.closest('[data-ask-q]');
+    if (qBtn) {
+      handleAskQuery(qBtn.dataset.askQ);
+      return;
+    }
+    const catBtn = e.target.closest('[data-qa-cat]');
+    if (catBtn) {
+      renderQaBrowser(catBtn.dataset.qaCat);
+    }
+  });
+
+  renderQaBrowser('ALL');
+}
+
+// واجهة برمجية مبسطة للتحقق الآلي (WebView / Playwright / Tests)
+window.__SOLAR_EXPERT_API__ = {
+  run: (input) => runExpertSystem(input),
+  ask: (query) => handleAskQuery(query),
+  getState: () => ({ input: state.input, result: state.result }),
+  loadPreset: (id) => {
+    if (!PRESET_SCENARIOS[id]) return false;
+    state.input = structuredClone(PRESET_SCENARIOS[id].input);
+    syncFormFromState();
+    evaluateAndRender();
+    return true;
+  },
+  getQaStats: () => ({ count: QA_KNOWLEDGE_BASE.length, categories: QA_CATEGORIES.length })
+};
+
+// التهيئة
+initSelectors();
+loadState();
+syncFormFromState();
+bindEvents();
+initAskExpert();
+evaluateAndRender();
+
+
+})();
+</script>
+</body>
+</html>

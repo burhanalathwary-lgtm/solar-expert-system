@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">☀️</div>
+        <div>
+          <h1>النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية</h1>
+          <p>مشروع مادة الذكاء الاصطناعي — قاعدة معرفة إنتاجية IF/THEN + محرك استدلال أمامي + ذاكرة عمل + وحدة تفسير</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="hbadge" id="hdr-rules-badge">25 قاعدة إنتاجية</span>
+        <span class="hbadge">استدلال أمامي (Forward Chaining)</span>
+        <span class="hbadge">يعمل 100% محليًا بدون إنترنت</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="preset-bar" aria-label="سيناريوهات جاهزة">
+      <span class="preset-label">⚡ سيناريوهات جاهزة:</span>
+      <button type="button" class="btn btn-amber btn-sm" data-preset="ready_medium">المثال الجاهز (منزل متوسط)</button>
+      <button type="button" class="btn btn-sm" data-preset="small_load">حمل صغير (12V)</button>
+      <button type="button" class="btn btn-sm" data-preset="large_load">حمل كبير (48V)</button>
+      <button type="button" class="btn btn-sm" id="btn-export-json">تصدير JSON</button>
+      <button type="button" class="btn btn-sm" id="btn-export-md">تصدير ملخص التقرير</button>
+      <button type="button" class="btn btn-sm" onclick="window.print()">طباعة</button>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- العمود الأيمن: المدخلات -->
+      <aside aria-label="مدخلات المنظومة">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">⚙️ معلمات المنظومة الشمسية</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="regionSelect">المنطقة (لتحديد ساعات الشمس الفعالة PSH)</label>
+              <select id="regionSelect"></select>
+            </div>
+            <div class="field">
+              <label for="sunHours">ساعات الشمس الفعالة (ساعة/يوم)</label>
+              <input type="number" id="sunHours" min="1" max="12" step="0.1" value="5.8" />
+            </div>
+            <div class="field">
+              <label for="autonomyDays">أيام الاحتياط (Autonomy)</label>
+              <input type="number" id="autonomyDays" min="0.25" max="7" step="0.25" value="1" />
+            </div>
+            <div class="field">
+              <label for="batteryType">نوع البطارية</label>
+              <select id="batteryType">
+                <option value="lithium">ليثيوم (LiFePO4 – DoD 80%)</option>
+                <option value="lead_acid">رصاص حمضي (AGM/Gel – DoD 50%)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="panelWatts">قدرة اللوح الواحد (واط)</label>
+              <select id="panelWatts"></select>
+            </div>
+            <div class="field">
+              <label for="simultaneityFactor">معامل التزامن (0.3 – 1.0)</label>
+              <input type="number" id="simultaneityFactor" min="0.3" max="1" step="0.05" value="0.85" />
+            </div>
+            <div class="field">
+              <label for="availableRoofArea">مساحة السطح المتاحة (م²، اختياري)</label>
+              <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" />
+            </div>
+            <div class="field full">
+              <label for="budgetLimitUsd">سقف الميزانية التقريبي (USD، اختياري)</label>
+              <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 3500" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🔌 الأجهزة المنزلية والأحمال</h2>
+            <span class="app-wh-badge" id="quick-load-badge">0 W</span>
+          </div>
+          <div class="appliance-add-row">
+            <select id="catalogSelect" aria-label="إضافة جهاز من القائمة"></select>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-add-catalog">+ إضافة</button>
+          </div>
+          <div id="validationErrors" class="error-box" style="display:none;"></div>
+          <div id="applianceList" class="appliance-list"></div>
+          <div style="margin-top:10px; display:flex; gap:8px;">
+            <button type="button" class="btn btn-sm" id="btn-add-custom" style="flex:1;">+ جهاز مخصص</button>
+            <button type="button" class="btn btn-primary" id="btn-run-engine" style="flex:1.4;">▶ تشغيل الاستدلال الخبير</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- العمود الأيسر: النتائج والتفسير -->
+      <section aria-label="نتائج الاستدلال الخبير">
+        <div class="engine-ribbon" id="engineRibbon"></div>
+
+        <nav class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="overview">ملخص التصميم</button>
+          <button type="button" class="tab-btn" data-tab="ask">💬 اسأل الخبير</button>
+          <button type="button" class="tab-btn" data-tab="rules">قاعدة المعرفة (IF/THEN)</button>
+          <button type="button" class="tab-btn" data-tab="trace">محرك الاستدلال والتفسير</button>
+          <button type="button" class="tab-btn" data-tab="memory">ذاكرة العمل (الحقائق)</button>
+          <button type="button" class="tab-btn" data-tab="compare">مقارنة ليثيوم / رصاص</button>
+        </nav>
+
+        <!-- تبويب 1: الملخص -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🔄 مخطط تدفق الطاقة في المنظومة المقترحة</h2>
+            </div>
+            <div class="flow-wrap" id="energyFlowSvg"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚠️ تحذيرات السلامة والمساحة والميزانية</h2>
+            </div>
+            <div id="warningsContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💡 توصيات النظام الخبير</h2>
+            </div>
+            <ul class="rec-list" id="recommendationsList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💰 تفصيل الميزانية التقديرية (USD)</h2>
+              <span class="badge badge-cat">أسعار إرشادية مبدئية</span>
+            </div>
+            <div id="costBreakdown"></div>
+          </div>
+        </div>
+
+        <!-- تبويب: اسأل الخبير -->
+        <div class="tab-panel" id="tab-ask">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">💬 اسأل الخبير — قاعدة معرفة الأسئلة والأجوبة</h2>
+              <span id="qaStatsBadge" class="badge badge-fired">46 سؤالًا وإجابة</span>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+              ابحث بالكلمات المفتاحية أو المرادفات حول الألواح والبطاريات والإنفرتر ومنظم الشحن والأسلاك والحمايات والصيانة والأعطال والسلامة.
+              <strong>مبدأ الأمانة المعرفية:</strong> إذا كان سؤالك خارج قاعدة المعرفة فسيخبرك النظام بصراحة أنه لا يعرف ويقترح أقرب موضوع، دون اختلاق أي إجابة.
+            </p>
+            <form id="askForm" class="ask-search-box">
+              <input type="search" id="askInput" placeholder="اكتب سؤالك هنا... مثلاً: ما الفرق بين الليثيوم والرصاص؟ أو لماذا يفصل الإنفرتر؟" autocomplete="off" />
+              <button type="submit" class="btn btn-primary" id="btnAskSubmit">اسأل الآن</button>
+              <button type="button" class="btn btn-sm" id="btnAskClear">مسح</button>
+            </form>
+            <div class="chip-row" id="askQuickChips" aria-label="أسئلة شائعة سريعة"></div>
+            <div id="askResultArea"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📖 تصفح قاعدة الأسئلة والأجوبة حسب الموضوع</h2>
+              <span id="qaBrowseCount" class="badge badge-rule"></span>
+            </div>
+            <div class="chip-row" id="qaCategoryChips"></div>
+            <div id="qaBrowseList"></div>
+          </div>
+        </div>
+
+        <!-- تبويب 2: قاعدة المعرفة -->
+        <div class="tab-panel" id="tab-rules">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">📚 قاعدة المعرفة — القواعد الإنتاجية (IF / THEN)</h2>
+              <span id="rulesStatsBadge" class="badge badge-fired"></span>
+            </div>
+            <div class="filter-bar">
+              <input type="text" id="ruleSearch" placeholder="ابحث في القواعد (مثلاً: إنفرتر، 48V، ليثيوم، مساحة)..." />
+              <select id="ruleCategoryFilter">
+                <option value="ALL">كل التصنيفات</option>
+              </select>
+              <select id="ruleStatusFilter">
+                <option value="ALL">الكل (مشتعلة وغير مشتعلة)</option>
+                <option value="FIRED">القواعد التي اشتعلت فقط</option>
+                <option value="UNFIRED">القواعد التي لم تشتعل</option>
+              </select>
+            </div>
+            <div id="rulesList"></div>
+          </div>
+        </div>
+
+        <!-- تبويب 3: محرك الاستدلال والتفسير -->
+        <div class="tab-panel" id="tab-trace">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🧠 سجل اشتعال القواعد (Forward-Chaining Execution Trace)</h2>
+              <span class="badge badge-cat">حل التعارض: الأولوية (Salience) + منع التكرار</span>
+            </div>
+            <p style="font-size:0.87rem; color:var(--text-soft); margin-top:0;">
+              يعرض هذا السجل الترتيب الفعلي لعمل محرك الاستدلال الأمامي في كل دورة:
+              <strong>المطابقة (Match)</strong> ← <strong>حل التعارض (Conflict Resolution)</strong> ← <strong>التنفيذ وإضافة الحقائق (Act)</strong> حتى الوصول إلى نقطة الثبات (Fixpoint).
+            </p>
+            <div id="traceList"></div>
+          </div>
+        </div>
+
+        <!-- تبويب 4: ذاكرة العمل -->
+        <div class="tab-panel" id="tab-memory">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🗃️ ذاكرة العمل (Working Memory / Facts)</h2>
+              <span id="memoryCountBadge" class="badge badge-rule"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>المفتاح</th>
+                    <th>الوصف</th>
+                    <th>القيمة</th>
+                    <th>الوحدة</th>
+                    <th>التصنيف</th>
+                    <th>المصدر (إدخال / قاعدة)</th>
+                  </tr>
+                </thead>
+                <tbody id="memoryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب 5: مقارنة البطاريات -->
+        <div class="tab-panel" id="tab-compare">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚖️ مقارنة فورية: ليثيوم (LiFePO4) مقابل رصاص حمضي (AGM/Gel)</h2>
+            </div>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">
+              يُشغّل النظام الخبير محرك الاستدلال مرتين على نفس قائمة الأجهزة والمعلمات لمقارنة الأثر الهندسي والمالي لتقنية البطارية.
+            </p>
+            <div class="table-wrap" id="comparisonTableWrap"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية — نسخة تعليمية وأكاديمية لمادة الذكاء الاصطناعي.
+      الأرقام والتكاليف تقديرية ولا تغني عن المعاينة الهندسية الميدانية قبل الشراء أو التركيب.
+    </footer>
+  </main>
+
+  <!-- نافذة تفسير كيف وصلنا لهذه النتيجة؟ -->
+  <div class="modal-backdrop" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howModalTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 id="howModalTitle">تفسير النتيجة</h3>
+        <button type="button" class="btn btn-sm" id="closeHowModal">إغلاق ✕</button>
+      </div>
+      <div id="howModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
