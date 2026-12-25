@@ -63,7 +63,37 @@ export const STANDARD_INVERTER_SIZES_W = [
 
 export const STANDARD_CONTROLLER_AMPS = [20, 30, 40, 60, 80, 100, 120, 150, 200];
 
-export const STANDARD_PANEL_WATTS = [150, 200, 330, 450, 550, 600, 650];
+export const STANDARD_PANEL_WATTS = [150, 200, 330, 450, 550, 600, 650, 715, 725];
+
+// ماركات متوفرة في سوق اليمن مع معامل سعر تقريبي مقارنة بالسعر المرجعي في صنعاء.
+// المعامل ليس سعرًا ثابتًا؛ السعر النهائي يتبع الموديل والضمان والمحل وسعر الصرف.
+export const BRANDS = {
+  panel: [
+    { id: 'generic', label: 'اقتصادية (بدون ماركة محددة)', priceFactor: 0.92 },
+    { id: 'montex', label: 'مونتكس MONTEX', priceFactor: 0.97 },
+    { id: 'jinko', label: 'جينكو Jinko', priceFactor: 1.05 },
+    { id: 'longi', label: 'لونجي LONGi', priceFactor: 1.06 },
+    { id: 'trina', label: 'ترينا Trina', priceFactor: 1.04 }
+  ],
+  inverter: [
+    { id: 'generic', label: 'اقتصادي (بدون ماركة محددة)', priceFactor: 0.9 },
+    { id: 'must', label: 'موست MUST', priceFactor: 0.98 },
+    { id: 'voltronic', label: 'فولترونيك Voltronic / Axpert', priceFactor: 1.02 },
+    { id: 'growatt', label: 'جروات Growatt', priceFactor: 1.12 },
+    { id: 'deye', label: 'ديا Deye', priceFactor: 1.18 }
+  ],
+  battery: [
+    { id: 'generic', label: 'اقتصادية (بدون ماركة محددة)', priceFactor: 0.92 },
+    { id: 'lybos', label: 'ليبوس LYBOS', priceFactor: 1.0 },
+    { id: 'felicity', label: 'فيليسيتي Felicity', priceFactor: 1.05 },
+    { id: 'dyness', label: 'داينس Dyness', priceFactor: 1.1 },
+    { id: 'byd', label: 'بي واي دي BYD', priceFactor: 1.15 }
+  ]
+};
+
+export function findBrand(kind, id) {
+  return BRANDS[kind].find((b) => b.id === id) || BRANDS[kind][0];
+}
 
 export const PSH_REGIONS = [
   { id: 'yemen_sanaa', label: 'اليمن – صنعاء (5.8 ساعة)', psh: 5.8 },

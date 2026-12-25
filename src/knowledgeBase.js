@@ -610,9 +610,9 @@ export const KNOWLEDGE_BASE_RULES = [
       const ccType = wm.getValue('controllerType');
       const ccA = wm.getValue('controllerAmps');
 
-      const panelsCost = Math.round(pvW * 0.16); // سعر لوح سوق صنعاء المرجعي
-      const batteriesCost = Math.round(battKwh * costPerKwh);
-      const inverterCost = Math.round(50 + invW * 0.06); // سعر إنفرتر سوق صنعاء المرجعي
+      const panelsCost = Math.round(pvW * 0.16 * (wm.getValue('panelBrandFactor') || 1)); // سعر صنعاء × معامل الماركة
+      const batteriesCost = Math.round(battKwh * costPerKwh * (wm.getValue('batteryBrandFactor') || 1));
+      const inverterCost = Math.round((50 + invW * 0.06) * (wm.getValue('inverterBrandFactor') || 1));
       const controllerCost = ccType === 'MPPT'
         ? Math.max(35, Math.round(ccA * 1.2))
         : Math.max(20, Math.round(ccA * 0.7));
@@ -627,15 +627,15 @@ export const KNOWLEDGE_BASE_RULES = [
 
       return {
         facts: [
-          { key: 'costPanelsUsd', label: 'تكلفة الألواح التقديرية', value: panelsCost, unit: 'USD', category: 'الميزانية' },
-          { key: 'costBatteriesUsd', label: 'تكلفة البطاريات التقديرية', value: batteriesCost, unit: 'USD', category: 'الميزانية' },
-          { key: 'costInverterUsd', label: 'تكلفة الإنفرتر التقديرية', value: inverterCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costPanelsUsd', label: `تكلفة الألواح (${wm.getValue('panelBrandLabel') || 'اقتصادية'})`, value: panelsCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costBatteriesUsd', label: `تكلفة البطاريات (${wm.getValue('batteryBrandLabel') || 'اقتصادية'})`, value: batteriesCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costInverterUsd', label: `تكلفة الإنفرتر (${wm.getValue('inverterBrandLabel') || 'اقتصادي'})`, value: inverterCost, unit: 'USD', category: 'الميزانية' },
           { key: 'costControllerUsd', label: 'تكلفة منظم الشحن التقديرية', value: controllerCost, unit: 'USD', category: 'الميزانية' },
           { key: 'costBosUsd', label: 'الكوابل والقواعد والقواطع والتركيب (10%)', value: bosCost, unit: 'USD', category: 'الميزانية' },
           { key: 'estimatedCostUsd', label: 'إجمالي الميزانية التقديرية', value: totalCost, unit: 'USD', category: 'الميزانية' },
           { key: 'estimated10YrCostUsd', label: 'التكلفة التقديرية على مدى 10 سنوات', value: tenYearCost, unit: 'USD', category: 'الميزانية' }
         ],
-        explanation: `إجمالي التكلفة التقديرية ${totalCost} USD بأسعار مرجعية من عروض شركات طاقة شمسية في صنعاء (ديسمبر 2026): الألواح $${panelsCost}، البطاريات $${batteriesCost}، الإنفرتر $${inverterCost}، المنظم $${controllerCost}، التركيب والملحقات $${bosCost}. السعر النهائي يختلف بالمـاركة والضمان وسعر الصرف.`
+        explanation: `إجمالي التكلفة التقديرية ${totalCost} USD بأسعار مرجعية من عروض شركات طاقة شمسية في صنعاء (ديسمبر 2026): الألواح $${panelsCost}، البطاريات $${batteriesCost}، الإنفرتر $${inverterCost}، المنظم $${controllerCost}، التركيب والملحقات $${bosCost}. الماركات المختارة: ألواح ${wm.getValue('panelBrandLabel')}، إنفرتر ${wm.getValue('inverterBrandLabel')}، بطارية ${wm.getValue('batteryBrandLabel')}، وطُبق معامل سعر كل ماركة. السعر النهائي يختلف بالموديل والضمان والمحل وسعر الصرف.`
       };
     }
   },

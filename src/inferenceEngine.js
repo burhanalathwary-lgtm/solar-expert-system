@@ -5,6 +5,7 @@
  */
 
 import { KNOWLEDGE_BASE_RULES } from './knowledgeBase.js';
+import { findBrand } from './solarData.js';
 
 /**
  * ذاكرة العمل (Working Memory): تخزّن الحقائق الأولية والمستنتَجة مع مصدر كل حقيقة.
@@ -148,7 +149,10 @@ export function validateAndNormalizeInput(rawInput) {
       panelWatts,
       simultaneityFactor,
       availableRoofArea,
-      budgetLimitUsd
+      budgetLimitUsd,
+      panelBrand: findBrand('panel', rawInput.panelBrand).id,
+      inverterBrand: findBrand('inverter', rawInput.inverterBrand).id,
+      batteryBrand: findBrand('battery', rawInput.batteryBrand).id
     }
   };
 }
@@ -206,6 +210,16 @@ export function runExpertSystem(rawInput, rules = KNOWLEDGE_BASE_RULES) {
     source: 'إدخال المستخدم',
     step: 0
   });
+  for (const [key, kind, label] of [
+    ['panelBrand', 'panel', 'ماركة الألواح المختارة'],
+    ['inverterBrand', 'inverter', 'ماركة الإنفرتر المختارة'],
+    ['batteryBrand', 'battery', 'ماركة البطارية المختارة']
+  ]) {
+    const brand = findBrand(kind, input[key]);
+    wm.set(key, { label, value: brand.id, unit: '', category: 'الماركات', source: 'إدخال المستخدم', step: 0 });
+    wm.set(`${key}Label`, { label: `${label} (الاسم)`, value: brand.label, unit: '', category: 'الماركات', source: 'إدخال المستخدم', step: 0 });
+    wm.set(`${key}Factor`, { label: `معامل سعر ${label}`, value: brand.priceFactor, unit: '×', category: 'الماركات', source: 'إدخال المستخدم', step: 0 });
+  }
   wm.set('simultaneityFactor', {
     label: 'معامل التزامن للأحمال',
     value: input.simultaneityFactor,
@@ -428,7 +442,13 @@ export function runExpertSystem(rawInput, rules = KNOWLEDGE_BASE_RULES) {
         bos: factsObj.costBosUsd
       },
       estimatedCostUsd: factsObj.estimatedCostUsd,
-      estimated10YrCostUsd: factsObj.estimated10YrCostUsd
+      estimated10YrCostUsd: factsObj.estimated10YrCostUsd,
+      panelBrand: factsObj.panelBrand,
+      panelBrandLabel: factsObj.panelBrandLabel,
+      inverterBrand: factsObj.inverterBrand,
+      inverterBrandLabel: factsObj.inverterBrandLabel,
+      batteryBrand: factsObj.batteryBrand,
+      batteryBrandLabel: factsObj.batteryBrandLabel
     },
     warnings,
     recommendations,

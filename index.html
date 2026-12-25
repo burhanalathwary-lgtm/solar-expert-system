@@ -80,6 +80,21 @@
               <label for="availableRoofArea">مساحة السطح المتاحة (م²، اختياري)</label>
               <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" /><small class="hint">اختياري. اكتب المساحة الفارغة على السطح بالمتر المربع لنحذّرك إن لم تكفِ الألواح.</small>
             </div>
+            <div class="field">
+              <label for="panelBrand">ماركة الألواح</label>
+              <select id="panelBrand"></select>
+              <small class="hint">اختر الماركة التي تنوي شراءها؛ سيتغير سعر الألواح في الميزانية بحسبها.</small>
+            </div>
+            <div class="field">
+              <label for="inverterBrand">ماركة الإنفرتر</label>
+              <select id="inverterBrand"></select>
+              <small class="hint">الماركات المشهورة أغلى قليلاً لكن ضمانها وخدمتها غالباً أفضل.</small>
+            </div>
+            <div class="field">
+              <label for="batteryBrand">ماركة البطارية</label>
+              <select id="batteryBrand"></select>
+              <small class="hint">سعر البطارية يتغير بالمـاركة والضمان وعدد سنوات الاستبدال.</small>
+            </div>
             <div class="field full">
               <label for="budgetLimitUsd">سقف الميزانية التقريبي (USD، اختياري)</label>
               <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 1500" /><small class="hint">اختياري. اكتب أعلى مبلغ تريد دفعه بالدولار، وسننبّهك إن تجاوز التصميم ميزانيتك.</small>

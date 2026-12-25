@@ -1,5 +1,6 @@
 import {
   APPLIANCE_CATALOG,
+  BRANDS,
   PRESET_SCENARIOS,
   PSH_REGIONS,
   STANDARD_PANEL_WATTS
@@ -29,6 +30,9 @@ const els = {
   simultaneityFactor: document.getElementById('simultaneityFactor'),
   availableRoofArea: document.getElementById('availableRoofArea'),
   budgetLimitUsd: document.getElementById('budgetLimitUsd'),
+  panelBrand: document.getElementById('panelBrand'),
+  inverterBrand: document.getElementById('inverterBrand'),
+  batteryBrand: document.getElementById('batteryBrand'),
   catalogSelect: document.getElementById('catalogSelect'),
   applianceList: document.getElementById('applianceList'),
   validationErrors: document.getElementById('validationErrors'),
@@ -119,6 +123,10 @@ function initSelectors() {
     (w) => `<option value="${w}">${w} واط</option>`
   ).join('');
 
+  for (const [el, kind] of [[els.panelBrand, 'panel'], [els.inverterBrand, 'inverter'], [els.batteryBrand, 'battery']]) {
+    el.innerHTML = BRANDS[kind].map((b) => `<option value="${b.id}">${escapeHtml(b.label)}</option>`).join('');
+  }
+
   els.catalogSelect.innerHTML = APPLIANCE_CATALOG.map(
     (a, idx) => `<option value="${idx}">${escapeHtml(a.name)} (${a.watts}W${a.inductive ? ' · حثي' : ''})</option>`
   ).join('');
@@ -133,6 +141,9 @@ function syncFormFromState() {
   els.simultaneityFactor.value = state.input.simultaneityFactor ?? 0.85;
   els.availableRoofArea.value = state.input.availableRoofArea > 0 ? state.input.availableRoofArea : '';
   els.budgetLimitUsd.value = state.input.budgetLimitUsd > 0 ? state.input.budgetLimitUsd : '';
+  els.panelBrand.value = state.input.panelBrand || 'generic';
+  els.inverterBrand.value = state.input.inverterBrand || 'generic';
+  els.batteryBrand.value = state.input.batteryBrand || 'generic';
   renderAppliances();
 }
 
@@ -185,6 +196,9 @@ function readInputFromForm() {
   state.input.simultaneityFactor = Number(els.simultaneityFactor.value);
   state.input.availableRoofArea = els.availableRoofArea.value === '' ? 0 : Number(els.availableRoofArea.value);
   state.input.budgetLimitUsd = els.budgetLimitUsd.value === '' ? 0 : Number(els.budgetLimitUsd.value);
+  state.input.panelBrand = els.panelBrand.value;
+  state.input.inverterBrand = els.inverterBrand.value;
+  state.input.batteryBrand = els.batteryBrand.value;
 }
 
 function evaluateAndRender() {
@@ -382,9 +396,9 @@ function renderCostBreakdown(result) {
   const cb = result.summary.costBreakdown;
   const total = Math.max(1, result.summary.estimatedCostUsd);
   const rows = [
-    { label: 'الألواح الشمسية', val: cb.panels, color: '#f59e0b' },
-    { label: 'بنك البطاريات', val: cb.batteries, color: '#10b981' },
-    { label: 'الإنفرتر', val: cb.inverter, color: '#6d28d9' },
+    { label: `الألواح (${result.summary.panelBrandLabel || ''})`, val: cb.panels, color: '#f59e0b' },
+    { label: `البطاريات (${result.summary.batteryBrandLabel || ''})`, val: cb.batteries, color: '#10b981' },
+    { label: `الإنفرتر (${result.summary.inverterBrandLabel || ''})`, val: cb.inverter, color: '#6d28d9' },
     { label: 'منظم الشحن', val: cb.controller, color: '#0284c7' },
     { label: 'القواعد والأسلاك والتركيب (10%)', val: cb.bos, color: '#475569' }
   ];
@@ -605,7 +619,7 @@ function bindEvents() {
   });
 
   // Live updates on system parameters
-  ['sunHours', 'autonomyDays', 'batteryType', 'panelWatts', 'simultaneityFactor', 'availableRoofArea', 'budgetLimitUsd'].forEach((id) => {
+  ['sunHours', 'autonomyDays', 'batteryType', 'panelWatts', 'simultaneityFactor', 'availableRoofArea', 'budgetLimitUsd', 'panelBrand', 'inverterBrand', 'batteryBrand'].forEach((id) => {
     els[id].addEventListener('change', evaluateAndRender);
     els[id].addEventListener('input', () => {
       if (id === 'sunHours') els.regionSelect.value = 'custom';

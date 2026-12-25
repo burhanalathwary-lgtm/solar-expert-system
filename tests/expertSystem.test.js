@@ -248,3 +248,16 @@ test('المثال المعلوم: 3820Wh وذروة 440W يعطي 12V وإنف�
   assert.ok(res.summary.estimatedCostUsd < 1400,
     `تكلفة المثال بأسعار صنعاء ${res.summary.estimatedCostUsd}$ يجب ألا تكون مبالغًا فيها`);
 });
+
+test('اختيار الماركة يغيّر السعر: ماركات مشهورة أغلى من الاقتصادية', () => {
+  const base = { ...PRESET_SCENARIOS.ready_medium.input };
+  const eco = runExpertSystem({ ...base, panelBrand: 'generic', inverterBrand: 'generic', batteryBrand: 'generic' });
+  const premium = runExpertSystem({ ...base, panelBrand: 'longi', inverterBrand: 'deye', batteryBrand: 'byd' });
+  assert.match(premium.summary.panelBrandLabel, /LONGi/);
+  assert.match(premium.summary.inverterBrandLabel, /Deye/);
+  assert.match(premium.summary.batteryBrandLabel, /BYD/);
+  assert.ok(premium.summary.estimatedCostUsd > eco.summary.estimatedCostUsd);
+  assert.ok(premium.summary.costBreakdown.panels > eco.summary.costBreakdown.panels);
+  assert.ok(premium.summary.costBreakdown.inverter > eco.summary.costBreakdown.inverter);
+  assert.ok(premium.summary.costBreakdown.batteries > eco.summary.costBreakdown.batteries);
+});
