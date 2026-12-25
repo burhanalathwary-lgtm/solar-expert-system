@@ -178,8 +178,9 @@ function renderAppliances() {
         </div>
         <div class="app-item-flags">
           <div>
-            <label><input type="checkbox" ${a.inductive ? 'checked' : ''} data-field="inductive" /> حمل حثي (إقلاع ×${a.inductive ? (a.surgeFactor || 3) : 1})</label>
-            <label style="margin-right:8px;"><input type="checkbox" ${a.sensitive ? 'checked' : ''} data-field="sensitive" /> حساس</label>
+            <label title="جهاز فيه محرك أو ضاغط، مثل الثلاجة والمضخة والمكيف والمروحة والغسالة. يحتاج دفعة كهرباء قوية لحظة بدء التشغيل."><input type="checkbox" ${a.inductive ? 'checked' : ''} data-field="inductive" /> فيه محرك (حمل حثي، إقلاع ×${a.inductive ? (a.surgeFactor || 3) : 1})</label>
+            <label style="margin-right:8px;" title="جهاز إلكتروني دقيق، مثل الحاسوب والتلفاز والراوتر. يحتاج كهرباء نظيفة بموجة جيبية نقية حتى لا يتعطل أو يصدر صوتاً."><input type="checkbox" ${a.sensitive ? 'checked' : ''} data-field="sensitive" /> إلكتروني حساس</label>
+            <small class="hint" style="flex-basis:100%;">فيه محرك = ثلاجة/مضخة/مكيف/مروحة/غسالة. إلكتروني حساس = حاسوب/تلفاز/راوتر يحتاج موجة نقية.</small>
           </div>
           <span class="app-wh-badge">${wh} Wh/يوم</span>
         </div>
