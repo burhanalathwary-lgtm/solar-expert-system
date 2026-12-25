@@ -49,7 +49,7 @@ echo "[6/7] Aligning APK..."
 "$BUILD_TOOLS/zipalign" -f -p 4 "$BUILD_DIR/with-dex.apk" "$BUILD_DIR/aligned.apk"
 
 echo "[7/7] Signing APK (v1 + v2 + v3)..."
-KEYSTORE="$BUILD_DIR/solar-academic-debug.jks"
+KEYSTORE="$BUILD_DIR/solar-debug.jks"
 PASS="${ANDROID_KEYSTORE_PASS:-$(python3 -c 'import secrets; print(secrets.token_hex(12))')}"
 keytool -genkeypair -v \
   -keystore "$KEYSTORE" \
@@ -59,7 +59,7 @@ keytool -genkeypair -v \
   -validity 3650 \
   -storepass "$PASS" \
   -keypass "$PASS" \
-  -dname "CN=Solar Expert System, OU=AI Course, O=Academic Project, L=Sanaa, C=YE" \
+  -dname "CN=Solar Expert System, OU=Solar, O=Solar Expert System, L=Sanaa, C=YE" \
   >/dev/null 2>&1
 
 "$BUILD_TOOLS/apksigner" sign \
