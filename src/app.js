@@ -180,7 +180,6 @@ function renderAppliances() {
           <div>
             <label title="جهاز فيه محرك أو ضاغط، مثل الثلاجة والمضخة والمكيف والمروحة والغسالة. يحتاج دفعة كهرباء قوية لحظة بدء التشغيل."><input type="checkbox" ${a.inductive ? 'checked' : ''} data-field="inductive" /> فيه محرك (حمل حثي، إقلاع ×${a.inductive ? (a.surgeFactor || 3) : 1})</label>
             <label style="margin-right:8px;" title="جهاز إلكتروني دقيق، مثل الحاسوب والتلفاز والراوتر. يحتاج كهرباء نظيفة بموجة جيبية نقية حتى لا يتعطل أو يصدر صوتاً."><input type="checkbox" ${a.sensitive ? 'checked' : ''} data-field="sensitive" /> إلكتروني حساس</label>
-            <small class="hint" style="flex-basis:100%;">فيه محرك = ثلاجة/مضخة/مكيف/مروحة/غسالة. إلكتروني حساس = حاسوب/تلفاز/راوتر يحتاج موجة نقية.</small>
           </div>
           <span class="app-wh-badge">${wh} Wh/يوم</span>
         </div>
@@ -727,6 +726,22 @@ function bindEvents() {
     openHowModal(chip.dataset.how);
   });
   els.closeHowModal.addEventListener('click', () => els.howModal.classList.remove('open'));
+  document.getElementById('btn-glossary')?.addEventListener('click', () => {
+    els.howModalTitle.textContent = 'شرح المصطلحات بلغة بسيطة';
+    els.howModalBody.innerHTML = `
+      <ul class="rec-list">
+        <li><strong>فيه محرك (حمل حثي):</strong> ثلاجة/مضخة/مكيف/مروحة/غسالة؛ يحتاج دفعة قوية لحظة بدء التشغيل فيكبر الإنفرتر قليلاً.</li>
+        <li><strong>إلكتروني حساس:</strong> حاسوب/تلفاز/راوتر؛ يحتاج موجة جيبية نقية.</li>
+        <li><strong>ساعات الشمس الفعالة:</strong> ساعات الشمس القوية المنتجة، لا كل ساعات النهار.</li>
+        <li><strong>أيام الاحتياط:</strong> كم يوماً تكفيك البطارية إذا غابت الشمس.</li>
+        <li><strong>DoD:</strong> نسبة البطارية التي يمكن استخدامها بأمان (ليثيوم 80%، رصاص 50%).</li>
+        <li><strong>معامل التزامن:</strong> نسبة أجهزتك التي تعمل في اللحظة نفسها؛ 0.85 اختيار معتاد.</li>
+        <li><strong>الواط W:</strong> قدرة الجهاز لحظة تشغيله. <strong>kWh:</strong> كمية الكهرباء عبر الوقت.</li>
+        <li><strong>الإنفرتر:</strong> يحوّل كهرباء البطارية إلى 220 فولت منزلية. <strong>MPPT:</strong> منظم شحن يستخرج أكبر طاقة من الألواح.</li>
+        <li><strong>جهد 12/24/48V:</strong> كلما كبر حمل المنزل احتجنا جهداً أعلى لتقليل التيار وحرارة الأسلاك.</li>
+      </ul>`;
+    els.howModal.classList.add('open');
+  });
   els.howModal.addEventListener('click', (e) => {
     if (e.target === els.howModal) els.howModal.classList.remove('open');
   });

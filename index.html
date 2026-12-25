@@ -33,6 +33,7 @@
       <button type="button" class="btn btn-sm" id="btn-export-json">تصدير JSON</button>
       <button type="button" class="btn btn-sm" id="btn-export-md">تصدير ملخص التقرير</button>
       <button type="button" class="btn btn-sm" onclick="window.print()">طباعة</button>
+      <button type="button" class="btn btn-sm" id="btn-glossary">❓ شرح المصطلحات</button>
     </section>
 
     <section class="steps-guide" aria-label="طريقة الاستخدام">
@@ -51,53 +52,53 @@
           <div class="form-grid">
             <div class="field full">
               <label for="regionSelect">المنطقة (لتحديد ساعات الشمس الفعالة PSH)</label>
-              <select id="regionSelect"></select><small class="hint">اختر أقرب مدينة؛ سنعبّئ ساعات الشمس تلقائياً، ويمكنك تعديلها.</small>
+              <select id="regionSelect"></select>
             </div>
             <div class="field">
               <label for="sunHours">ساعات الشمس الفعالة (ساعة/يوم)</label>
-              <input type="number" id="sunHours" min="1" max="12" step="0.1" value="5.8" /><small class="hint">ليست ساعات النهار كلها، بل الساعات التي تكون فيها الشمس قوية بما يكفي لإنتاج طاقة جيدة.</small>
+              <input type="number" id="sunHours" min="1" max="12" step="0.1" value="5.8" />
             </div>
             <div class="field">
               <label for="autonomyDays">أيام الاحتياط (Autonomy)</label>
-              <input type="number" id="autonomyDays" min="0.25" max="7" step="0.25" value="1" /><small class="hint">كم يوماً تريد أن تكفيك البطارية إذا غابت الشمس؟ يوم واحد هو الاختيار الاقتصادي المعتاد.</small>
+              <input type="number" id="autonomyDays" min="0.25" max="7" step="0.25" value="1" />
             </div>
             <div class="field">
               <label for="batteryType">نوع البطارية</label>
               <select id="batteryType">
                 <option value="lithium">ليثيوم (LiFePO4 – DoD 80%)</option>
                 <option value="lead_acid">رصاص حمضي (AGM/Gel – DoD 50%)</option>
-              </select><small class="hint">الليثيوم أغلى أولاً لكنه يعيش أطول. DoD تعني نسبة البطارية التي يمكن استخدامها بأمان.</small>
+              </select>
             </div>
             <div class="field">
               <label for="panelWatts">قدرة اللوح الواحد (واط)</label>
-              <select id="panelWatts"></select><small class="hint">قدرة اللوح الواحد المكتوبة عليه، مثل 550 واط. كلما كبرت قلّ عدد الألواح.</small>
+              <select id="panelWatts"></select>
             </div>
             <div class="field">
               <label for="simultaneityFactor">معامل التزامن (0.3 – 1.0)</label>
-              <input type="number" id="simultaneityFactor" min="0.3" max="1" step="0.05" value="0.85" /><small class="hint">هل تعمل كل أجهزتك في اللحظة نفسها؟ 0.85 يعني أن 85% منها يعمل معاً عادةً. إن لم تعرف، اتركه كما هو.</small>
+              <input type="number" id="simultaneityFactor" min="0.3" max="1" step="0.05" value="0.85" />
             </div>
             <div class="field">
               <label for="availableRoofArea">مساحة السطح المتاحة (م²، اختياري)</label>
-              <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" /><small class="hint">اختياري. اكتب المساحة الفارغة على السطح بالمتر المربع لنحذّرك إن لم تكفِ الألواح.</small>
+              <input type="number" id="availableRoofArea" min="0" max="1000" step="1" placeholder="مثلاً 25" />
             </div>
             <div class="field">
               <label for="panelBrand">ماركة الألواح</label>
               <select id="panelBrand"></select>
-              <small class="hint">اختر الماركة التي تنوي شراءها؛ سيتغير سعر الألواح في الميزانية بحسبها.</small>
+              
             </div>
             <div class="field">
               <label for="inverterBrand">ماركة الإنفرتر</label>
               <select id="inverterBrand"></select>
-              <small class="hint">الماركات المشهورة أغلى قليلاً لكن ضمانها وخدمتها غالباً أفضل.</small>
+              
             </div>
             <div class="field">
               <label for="batteryBrand">ماركة البطارية</label>
               <select id="batteryBrand"></select>
-              <small class="hint">سعر البطارية يتغير بالمـاركة والضمان وعدد سنوات الاستبدال.</small>
+              
             </div>
             <div class="field full">
               <label for="budgetLimitUsd">سقف الميزانية التقريبي (USD، اختياري)</label>
-              <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 1500" /><small class="hint">اختياري. اكتب أعلى مبلغ تريد دفعه بالدولار، وسننبّهك إن تجاوز التصميم ميزانيتك.</small>
+              <input type="number" id="budgetLimitUsd" min="0" max="100000" step="50" placeholder="مثلاً 1500" />
             </div>
           </div>
         </div>
@@ -273,22 +274,6 @@
         </div>
       </section>
     </div>
-
-    <section class="card glossary" aria-label="شرح المصطلحات">
-      <div class="card-header"><h2 class="card-title">📖 كلمات قد لا تعرفها — شرح بسيط</h2></div>
-      <div class="glossary-grid">
-        <div><strong>الواط (W)</strong><p>قدرة الجهاز لحظة تشغيله. مثال: لمبة 12 واط تستهلك قليلاً، ومكيف 1500 واط يستهلك كثيراً.</p></div>
-        <div><strong>الكيلوواط-ساعة (kWh)</strong><p>كمية الكهرباء المستهلكة عبر الوقت. جهاز 1000 واط يعمل ساعة واحدة يستهلك 1kWh.</p></div>
-        <div><strong>الإنفرتر</strong><p>يحوّل كهرباء البطارية والألواح إلى كهرباء منزلية 220 فولت تناسب أجهزتك.</p></div>
-        <div><strong>منظم الشحن MPPT</strong><p>ينظّم شحن البطارية من الألواح ويستخرج منها أكبر طاقة ممكنة بأمان.</p></div>
-        <div><strong>عمق التفريغ DoD</strong><p>النسبة الآمنة من البطارية التي يمكنك استخدامها. الليثيوم 80% والرصاص 50% تقريباً.</p></div>
-        <div><strong>أمبير-ساعة (Ah)</strong><p>حجم خزان البطارية. كلما زاد الرقم خزّنت كهرباء أكثر، ويجب قراءته مع جهد البطارية.</p></div>
-        <div><strong>جهد المنظومة 12/24/48V</strong><p>كلما كبر حمل المنزل احتجنا جهداً أعلى لتقليل التيار وحرارة الأسلاك.</p></div>
-        <div><strong>حمل حثي (فيه محرك)</strong><p>جهاز فيه محرك أو ضاغط: ثلاجة، مضخة، مكيف، مروحة، غسالة. يحتاج دفعة كهرباء قوية لحظة بدء التشغيل، لذلك نكبّر الإنفرتر قليلاً حتى لا يفصل.</p></div>
-        <div><strong>جهاز حساس</strong><p>جهاز إلكتروني دقيق: حاسوب، تلفاز، راوتر، شواحن. يحتاج كهرباء نظيفة بموجة جيبية نقية، وإلا قد يصدر صوتاً أو يسخن أو يتعطل.</p></div>
-        <div><strong>تيار الإقلاع</strong><p>دفعة كهرباء قوية تحتاجها الثلاجة والمضخة والمكيف لحظة بدء التشغيل فقط.</p></div>
-      </div>
-    </section>
 
     <footer class="app-footer">
       النظام الخبير لتصميم منظومة الطاقة الشمسية المنزلية.
