@@ -386,7 +386,7 @@ function renderCostBreakdown(result) {
     { label: 'بنك البطاريات', val: cb.batteries, color: '#10b981' },
     { label: 'الإنفرتر', val: cb.inverter, color: '#6d28d9' },
     { label: 'منظم الشحن', val: cb.controller, color: '#0284c7' },
-    { label: 'القواعد والأسلاك والتركيب (18%)', val: cb.bos, color: '#475569' }
+    { label: 'القواعد والأسلاك والتركيب (10%)', val: cb.bos, color: '#475569' }
   ];
   els.costBreakdown.innerHTML = `
     <div class="cost-bar-wrap">

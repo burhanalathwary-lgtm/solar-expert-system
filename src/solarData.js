@@ -13,7 +13,7 @@ export const BATTERY_SPECS = {
     chargeEfficiency: 0.96,
     cycleLife: '4000 – 6000 دورة',
     expectedYears: 10,
-    costPerKwhUsd: 240,
+    costPerKwhUsd: 110,
     weightPerKwhKg: 9.5,
     maintenance: 'شبه معدومة (نظام BMS مدمج)',
     notes: 'كفاءة شحن وتفريغ عالية، عمر افتراضي طويل، يتحمل التفريغ العميق حتى 80%.'
@@ -27,7 +27,7 @@ export const BATTERY_SPECS = {
     chargeEfficiency: 0.86,
     cycleLife: '500 – 1200 دورة',
     expectedYears: 3.5,
-    costPerKwhUsd: 145,
+    costPerKwhUsd: 75,
     weightPerKwhKg: 28,
     maintenance: 'دورية (فحص التهوية والحرارة وعدم التفريغ الزائد)',
     notes: 'تكلفة شراء أولية أقل، لكنها أثقل وزنًا وتحتاج سعة اسمية أكبر بسبب عمق التفريغ 50%.'
@@ -39,7 +39,23 @@ export const SYSTEM_DERATE_FACTOR = 0.82; // الغبار، الحرارة، ا�
 export const PANEL_SPACING_MARGIN = 1.20; // هامش 20% للتثبيت والممرات والتهوية
 export const INVERTER_SAFETY_MARGIN = 1.25; // هامش 25% للتشغيل المستمر
 export const CONTROLLER_SAFETY_MARGIN = 1.25; // هامش 25% لتيار منظم الشحن
-export const BOS_PERCENTAGE = 0.18; // كوابل، قواعد، قواطع، تأريض، تركيب
+export const BOS_PERCENTAGE = 0.10; // كوابل، قواعد، قواطع، تأريض، تركيب (سوق اليمن)
+
+// أسعار مرجعية من عروض شركات ومحلات طاقة شمسية في صنعاء، ديسمبر 2026.
+// أمثلة موثقة: أبو العز للتجارة (شملان) منظومة ليثيوم 5kWh + إنفرتر 6kW +
+// 4 ألواح 715W مع التوابع بـ1400$؛ محلات الديح (نقم) منظومة 5kWh + 6.6kW +
+// 4 ألواح 585W بـ1700$؛ يمن إلكترونكس Deye 6.6kW + BYD 5kWh + 4 ألواح 725W
+// بـ1650$. لذلك تُستخدم أسعار مكوّنات محافظة لا أسعار عالمية مبالغًا فيها.
+export const YEMEN_PRICE_REFERENCE = {
+  market: 'صنعاء، اليمن',
+  date: 'ديسمبر 2026',
+  panelUsdPerWatt: 0.16,
+  lithiumUsdPerKwh: 110,
+  leadAcidUsdPerKwh: 75,
+  inverterBaseUsd: 50,
+  inverterUsdPerWatt: 0.06,
+  note: 'تقدير من عروض أبو العز للتجارة ومحلات الديح ويمن إلكترونكس في صنعاء؛ الأسعار تتغير بحسب الماركة والضمان وسعر الصرف.'
+};
 
 export const STANDARD_INVERTER_SIZES_W = [
   500, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000

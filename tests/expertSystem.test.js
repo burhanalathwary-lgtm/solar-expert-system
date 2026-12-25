@@ -32,7 +32,7 @@ test('المثال الجاهز (منزل متوسط): يحسب القيم كا�
   // Router: 15*24=360, Laptop: 65*4=260, Washer: 450*1=450 => Total = 4781 Wh
   assert.equal(s.dailyEnergyWh, 4781);
   assert.equal(s.dailyEnergyKwh, 4.78);
-  assert.equal(s.systemVoltage, 24);
+  assert.equal(s.systemVoltage, 12); // الجهد يتبع الحمل المتزامن والإقلاع لا الطاقة اليومية وحدها
   assert.equal(s.loadClass, 'medium');
   assert.ok(s.inverterSizeW >= 1500);
   assert.match(s.inverterWaveform, /نقية/);
@@ -226,4 +226,25 @@ test('التحقق من المدخلات: رفض قائمة فارغة أو قي
   assert.ok(v2.errors.length >= 4);
 
   assert.throws(() => runExpertSystem({ appliances: [] }));
+});
+
+test('المثال المعلوم: 3820Wh وذروة 440W يعطي 12V وإنفرتر 1000W ولوحين وبنكًا قريبًا من 5kWh', () => {
+  const res = runExpertSystem({
+    sunHours: 5.5, autonomyDays: 1, batteryType: 'lithium', panelWatts: 550,
+    simultaneityFactor: 1.0,
+    appliances: [
+      { name: 'حمل أ', count: 1, watts: 200, hours: 10, inductive: false, surgeFactor: 1 },
+      { name: 'حمل ب', count: 1, watts: 140, hours: 10, inductive: false, surgeFactor: 1 },
+      { name: 'حمل ج', count: 1, watts: 100, hours: 4.2, inductive: false, surgeFactor: 1 }
+    ]
+  });
+  assert.equal(res.summary.dailyEnergyWh, 3820);
+  assert.equal(res.summary.peakLoadW, 440);
+  assert.equal(res.summary.systemVoltage, 12);
+  assert.equal(res.summary.inverterSizeW, 1000);
+  assert.equal(res.summary.panelCount, 2);
+  assert.ok(res.summary.batteryActualKwh >= 4.7 && res.summary.batteryActualKwh <= 5.6,
+    `بنك البطاريات ${res.summary.batteryActualKwh}kWh يجب أن يكون قريبًا من 5kWh لا 9.6kWh`);
+  assert.ok(res.summary.estimatedCostUsd < 1400,
+    `تكلفة المثال بأسعار صنعاء ${res.summary.estimatedCostUsd}$ يجب ألا تكون مبالغًا فيها`);
 });

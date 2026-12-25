@@ -172,13 +172,13 @@ export const KNOWLEDGE_BASE_RULES = [
     name: 'اختيار جهد المنظومة 48V للأحمال الكبيرة',
     category: 'جهد المنظومة',
     priority: 90,
-    ifText: 'إذا كان أقصى حمل > 3200 W أو الطاقة اليومية > 7500 Wh أو حمل الإقلاع > 6000 W',
+    ifText: 'إذا كان أقصى حمل متزامن > 2500 W أو حمل الإقلاع > 5000 W',
     thenText: 'فاختر جهد منظومة 48V لتقليل التيار المستمر والفواقد النحاسية وحجم الكوابل',
     rationale: 'رفع الجهد إلى 48V يخفض التيار إلى الربع مقارنة بـ 12V مما يقلل الحرارة وتكلفة الكوابل والقواطع.',
     condition: (wm) =>
       !wm.has('systemVoltage') &&
       wm.has('peakSurgeW') &&
-      (wm.getValue('peakLoadW') > 3200 || wm.getValue('dailyEnergyWh') > 7500 || wm.getValue('peakSurgeW') > 6000),
+      (wm.getValue('peakLoadW') > 2500 || wm.getValue('peakSurgeW') > 5000),
     action: (wm) => ({
       facts: [
         { key: 'systemVoltage', label: 'جهد المنظومة المختار', value: 48, unit: 'V DC', category: 'الجهد' },
@@ -193,13 +193,13 @@ export const KNOWLEDGE_BASE_RULES = [
     name: 'اختيار جهد المنظومة 24V للأحمال المتوسطة',
     category: 'جهد المنظومة',
     priority: 85,
-    ifText: 'إذا لم يُختر 48V وكان أقصى حمل > 1200 W أو الطاقة اليومية > 2500 Wh أو حمل الإقلاع > 2400 W',
+    ifText: 'إذا لم يُختر 48V وكان أقصى حمل متزامن > 1000 W أو حمل الإقلاع > 2000 W',
     thenText: 'فاختر جهد منظومة 24V لموازنة التكلفة وتقليل التيار المستمر إلى النصف مقارنة بـ 12V',
     rationale: 'نظام 24V هو الخيار القياسي الأمثل للمنازل المتوسطة دون تعقيد 48V.',
     condition: (wm) =>
       !wm.has('systemVoltage') &&
       wm.has('peakSurgeW') &&
-      (wm.getValue('peakLoadW') > 1200 || wm.getValue('dailyEnergyWh') > 2500 || wm.getValue('peakSurgeW') > 2400),
+      (wm.getValue('peakLoadW') > 1000 || wm.getValue('peakSurgeW') > 2000),
     action: (wm) => ({
       facts: [
         { key: 'systemVoltage', label: 'جهد المنظومة المختار', value: 24, unit: 'V DC', category: 'الجهد' },
@@ -214,20 +214,20 @@ export const KNOWLEDGE_BASE_RULES = [
     name: 'اختيار جهد المنظومة 12V للأحمال الصغيرة',
     category: 'جهد المنظومة',
     priority: 80,
-    ifText: 'إذا لم يُختر 48V أو 24V وكان أقصى حمل ≤ 1200 W والطاقة اليومية ≤ 2500 Wh',
+    ifText: 'إذا كان أقصى حمل متزامن ≤ 1000 W وحمل الإقلاع ≤ 2000 W، مهما كانت الطاقة اليومية',
     thenText: 'فاختر جهد منظومة 12V لسهولة التوسع البسيط وانخفاض تكلفة البدء',
     rationale: 'للأحمال الخفيفة يكفي نظام 12V باستخدام بطارية واحدة وكوابل قصيرة قياسية.',
     condition: (wm) =>
       !wm.has('systemVoltage') &&
       wm.has('peakSurgeW') &&
-      wm.getValue('peakLoadW') <= 1200 &&
-      wm.getValue('dailyEnergyWh') <= 2500,
+      wm.getValue('peakLoadW') <= 1000 &&
+      wm.getValue('peakSurgeW') <= 2000,
     action: (wm) => ({
       facts: [
         { key: 'systemVoltage', label: 'جهد المنظومة المختار', value: 12, unit: 'V DC', category: 'الجهد' },
         { key: 'voltageReason', label: 'سبب اختيار الجهد', value: 'حمل صغير اقتصادي يناسبه نظام 12V القياسي', unit: '', category: 'الجهد' }
       ],
-      explanation: `انخفاض الحمل الأقصى (${wm.getValue('peakLoadW')} W) والطاقة اليومية (${wm.getValue('dailyEnergyWh')} Wh) يسمح باعتماد نظام 12V بسيط واقتصادي.`
+      explanation: `أقصى حمل متزامن (${wm.getValue('peakLoadW')} W) وحمل الإقلاع (${wm.getValue('peakSurgeW')} W) صغيران، فيكفي نظام 12V؛ الطاقة اليومية (${wm.getValue('dailyEnergyWh')} Wh) تؤثر في سعة البطارية وعدد الألواح لا في جهد المنظومة وحده.`
     })
   },
 
@@ -310,12 +310,25 @@ export const KNOWLEDGE_BASE_RULES = [
       const effB = wm.getValue('batteryEfficiency');
       const effInv = INVERTER_EFFICIENCY;
 
-      const requiredNominalWh = (eDaily * days) / (effInv * effB * dod);
+      const requiredNominalWh = (eDaily * days) / (effInv * dod); // كفاءة البطارية تُحسب في الشحن/الألواح لا تُضاعف هنا
       const requiredAh = requiredNominalWh / vSys;
 
       const seriesUnits = vSys / 12;
-      const unitAh = requiredAh <= 140 ? 100 : 200;
-      const parallelStrings = Math.max(1, Math.ceil(requiredAh / unitAh));
+      // وحدات قياسية أدق حتى لا يقفز البنك إلى ضعف الحاجة عند التقريب
+      const unitOptions = [50, 100, 150, 200, 250, 300];
+      let unitAh = 200;
+      let parallelStrings = Math.max(1, Math.ceil(requiredAh / unitAh));
+      let bestActualAh = parallelStrings * unitAh;
+      for (const option of unitOptions) {
+        const strings = Math.max(1, Math.ceil(requiredAh / option));
+        const actual = strings * option;
+        // أقرب سعة مع تفضيل عدد وحدات أقل عند تقارب السعة
+        if (actual + strings * 2 < bestActualAh + parallelStrings * 2) {
+          bestActualAh = actual;
+          unitAh = option;
+          parallelStrings = strings;
+        }
+      }
       const actualBankAh = parallelStrings * unitAh;
       const actualBankKwh = (actualBankAh * vSys) / 1000;
       const total12vUnits = seriesUnits * parallelStrings;
@@ -338,7 +351,7 @@ export const KNOWLEDGE_BASE_RULES = [
           { key: 'batteryUsableKwh', label: 'الطاقة القابلة للاستخدام فعليًا', value: r2(usableBankKwh), unit: 'kWh', category: 'البطارية' },
           { key: 'batteryConfigText', label: 'تكوين الربط المقترح', value: configText, unit: '', category: 'البطارية' }
         ],
-        explanation: `حُسبت السعة الاسمية = (${Math.round(eDaily)} × ${days}) ÷ (${effInv} × ${effB} × ${dod}) = ${r2(requiredNominalWh / 1000)} kWh (${r1(requiredAh)} Ah عند ${vSys}V)، ورُقيت إلى ${actualBankAh} Ah (${configText}).`
+        explanation: `حُسبت السعة الاسمية = (${Math.round(eDaily)} × ${days}) ÷ (${effInv} × ${dod}) = ${r2(requiredNominalWh / 1000)} kWh (${r1(requiredAh)} Ah عند ${vSys}V)، وقُرّبت لأقرب بنك قياسي ${actualBankAh} Ah (${configText}) دون مضاعفة الحاجة.`
       };
     }
   },
@@ -581,7 +594,7 @@ export const KNOWLEDGE_BASE_RULES = [
     category: 'الميزانية',
     priority: 60,
     ifText: 'إذا اكتمل تحجيم الألواح والإنفرتر والبطاريات ومنظم الشحن',
-    thenText: 'فاحسب الميزانية التقديرية موزعة على الألواح والبطاريات والإنفرتر والمنظم وملحقات التركيب (18%)',
+    thenText: 'فاحسب الميزانية التقديرية بأسعار سوق صنعاء المرجعية موزعة على الألواح والبطاريات والإنفرتر والمنظم وملحقات التركيب (10%)',
     rationale: 'التقدير الأولي يساعد المستخدم على مقارنة الخيارات (مثل ليثيوم مقابل رصاص) والتخطيط المالي.',
     condition: (wm) =>
       wm.has('installedPvW') &&
@@ -597,12 +610,12 @@ export const KNOWLEDGE_BASE_RULES = [
       const ccType = wm.getValue('controllerType');
       const ccA = wm.getValue('controllerAmps');
 
-      const panelsCost = Math.round(pvW * 0.28);
+      const panelsCost = Math.round(pvW * 0.16); // سعر لوح سوق صنعاء المرجعي
       const batteriesCost = Math.round(battKwh * costPerKwh);
-      const inverterCost = Math.round(90 + invW * 0.14);
+      const inverterCost = Math.round(50 + invW * 0.06); // سعر إنفرتر سوق صنعاء المرجعي
       const controllerCost = ccType === 'MPPT'
-        ? Math.max(65, Math.round(ccA * 2.2))
-        : Math.max(25, Math.round(ccA * 0.9));
+        ? Math.max(35, Math.round(ccA * 1.2))
+        : Math.max(20, Math.round(ccA * 0.7));
       const hardwareSubtotal = panelsCost + batteriesCost + inverterCost + controllerCost;
       const bosCost = Math.round(hardwareSubtotal * BOS_PERCENTAGE);
       const totalCost = hardwareSubtotal + bosCost;
@@ -618,11 +631,11 @@ export const KNOWLEDGE_BASE_RULES = [
           { key: 'costBatteriesUsd', label: 'تكلفة البطاريات التقديرية', value: batteriesCost, unit: 'USD', category: 'الميزانية' },
           { key: 'costInverterUsd', label: 'تكلفة الإنفرتر التقديرية', value: inverterCost, unit: 'USD', category: 'الميزانية' },
           { key: 'costControllerUsd', label: 'تكلفة منظم الشحن التقديرية', value: controllerCost, unit: 'USD', category: 'الميزانية' },
-          { key: 'costBosUsd', label: 'الكوابل والقواعد والقواطع والتركيب (18%)', value: bosCost, unit: 'USD', category: 'الميزانية' },
+          { key: 'costBosUsd', label: 'الكوابل والقواعد والقواطع والتركيب (10%)', value: bosCost, unit: 'USD', category: 'الميزانية' },
           { key: 'estimatedCostUsd', label: 'إجمالي الميزانية التقديرية', value: totalCost, unit: 'USD', category: 'الميزانية' },
           { key: 'estimated10YrCostUsd', label: 'التكلفة التقديرية على مدى 10 سنوات', value: tenYearCost, unit: 'USD', category: 'الميزانية' }
         ],
-        explanation: `إجمالي التكلفة التقديرية ${totalCost} USD (الألواح: $${panelsCost}، البطاريات: $${batteriesCost}، الإنفرتر: $${inverterCost}، المنظم: $${controllerCost}، التركيب والملحقات: $${bosCost}).`
+        explanation: `إجمالي التكلفة التقديرية ${totalCost} USD بأسعار مرجعية من عروض شركات طاقة شمسية في صنعاء (ديسمبر 2026): الألواح $${panelsCost}، البطاريات $${batteriesCost}، الإنفرتر $${inverterCost}، المنظم $${controllerCost}، التركيب والملحقات $${bosCost}. السعر النهائي يختلف بالمـاركة والضمان وسعر الصرف.`
       };
     }
   },
